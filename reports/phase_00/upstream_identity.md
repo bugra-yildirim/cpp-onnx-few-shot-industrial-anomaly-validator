@@ -1,4 +1,4 @@
-git status# PromptAD Upstream Identity
+# PromptAD Upstream Identity
 
 Project: PromptAD
 Role: Official upstream / reference implementation
@@ -12,6 +12,7 @@ Pinned commit:
 
 Pinned at:
 2026-08-15T00:11:48+03:00
+
 License:
 Unlicense / public-domain dedication
 
