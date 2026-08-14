@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local Python environments
+.venv/
+venv/
+
+# Secrets / local environment variables
+.env
+.env.*
+!.env.example
+
+# Datasets and large generated artifacts
+data/
+datasets/
+checkpoints/
+artifacts/
+
+# C++ / CMake local build outputs
+build/
+CMakeUserPresets.json
+
+# OS / editor noise
+.DS_Store
