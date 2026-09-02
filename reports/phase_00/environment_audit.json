@@ -1,0 +1,62 @@
+{
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.33.2-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "python": {
+    "version": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+    "executable": "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "prefix": "/home/halit/miniforge3/envs/promptad-repro",
+    "implementation": "CPython"
+  },
+  "cpu": {
+    "model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "logical_cpu_count": 16
+  },
+  "torch_cuda": {
+    "torch_version": "2.3.0+cu118",
+    "cuda_runtime": "11.8",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "gpus": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    ]
+  },
+  "nvidia": {
+    "available": true,
+    "driver_version": "596.36",
+    "reported_cuda_version": "13.2"
+  },
+  "packages": {
+    "numpy": "1.26.4",
+    "opencv": "4.9.0",
+    "onnx": "1.16.0",
+    "onnxruntime": "1.17.3",
+    "onnxruntime_providers": [
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ],
+    "torch": "2.3.0+cu118",
+    "torchvision": "0.18.0+cu118",
+    "torchaudio": "2.3.0+cu118",
+    "diffusers": "0.27.2",
+    "transformers": "4.40.1",
+    "timm": "0.9.16",
+    "open_clip_torch": "2.24.0",
+    "huggingface_hub": "0.22.2",
+    "accelerate": "0.29.3",
+    "scikit_learn": "1.4.2",
+    "scikit_image": "0.23.2",
+    "pandas": "2.2.2",
+    "scipy": "1.13.0",
+    "protobuf": "4.25.3"
+  },
+  "git": {
+    "project_sha": "0866bde37f6b4b41e6ea9ee6bedbd803d4506465",
+    "project_dirty": false,
+    "upstream_sha": "0f86ce0dc1ed59007d51348d8d566aed31360cf9",
+    "upstream_dirty": false
+  }
+}
