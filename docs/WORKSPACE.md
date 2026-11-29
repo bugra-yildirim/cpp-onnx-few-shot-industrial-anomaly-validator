@@ -27,6 +27,11 @@ git -C third_party/PromptAD rev-parse HEAD
 Host Python is not the Linux repro interpreter. Recovery helpers use a separate
 bundled interpreter and do not prove project runtime compatibility.
 
+For host-only document inspection, OC-001 verified that the bundled Codex Python
+has `pypdf`; absence from the system PATH does not establish absence of all PDF
+tools. Its machine-specific executable and the read-only probe are recorded in
+`tasks/OC-001-readonly-review-pilot.md`. This is not a project dependency install.
+
 ## Ubuntu: execution after startup is restored
 
 Resume instructions below are **not verified runtime commands in this session**:

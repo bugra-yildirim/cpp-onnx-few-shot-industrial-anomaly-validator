@@ -40,6 +40,8 @@ plan's original Linux source-location preference; other architecture/gates stay.
 - Continue the first unfinished task in PROJECT_STATUS; do not repeat proven work.
 - Do not spawn sub-agents unless the user or a separately applicable instruction
   explicitly requests delegation. These files also support future independent agents.
+- For authorized OpenCode delegation, read `docs/AGENT_WORKFLOW.md`: the read-only
+  pilot is verified, while persistent async coordination remains proposed only.
 - Make small changes on short-lived branches. Local meaningful commits are
   appropriate after verification. Push, merge, release and destructive/system
   changes require the applicable explicit user authorization.

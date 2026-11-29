@@ -5,6 +5,7 @@
 | [PROJECT_STATUS](PROJECT_STATUS.md) | Phase, WP evidence, blockers, next task |
 | [HANDOFF](HANDOFF.md) | Resume instructions for another agent |
 | [WORKSPACE](WORKSPACE.md) | Paths, shells, environment and data/build locations |
+| [AGENT_WORKFLOW](AGENT_WORKFLOW.md) | Verified OpenCode pilot and proposed async task coordination |
 | [ARCHITECTURE](ARCHITECTURE.md) | Locked technical design and phase boundaries |
 | [ADR-0001](adr/0001-windows-workspace-wsl-execution.md) | Accepted Windows checkout / WSL execution decision |
 | [UPSTREAM](UPSTREAM.md) | Pinned revision and modification policy |

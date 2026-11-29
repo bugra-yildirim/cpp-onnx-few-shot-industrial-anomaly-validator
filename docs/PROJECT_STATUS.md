@@ -65,6 +65,16 @@ does not complete Python/C++ foundations or Phase 0.
 Live Python/PyTorch/CUDA/upstream smoke, project pytest/Ruff and CMake/CTest are
 **NOT RUN** in recovery/setup. Learning scores remain unassigned.
 
+## External-agent trial (separate from phase gates)
+
+The user authorized a Codex -> OpenCode/Evren trial. OC-001 completed read-only
+delegation, deterministic probe comparison and final-report retrieval, with no
+worker source changes. Overall verdict: PASS WITH LIMITATIONS (permission-path
+refinement, empty-tools provider compatibility, latency and aggregate call budget).
+See [controller review](../reports/agent_runs/OC-001/controller_review.md) and
+[workflow proposal](AGENT_WORKFLOW.md). Durable async queue/coordinator and scoped
+source editing are not implemented/tested by this pilot. Phase/gate states stay.
+
 ## Resume sequence
 
 1. Coordinate pending boot repair and restart with the user. Diagnosed setting:

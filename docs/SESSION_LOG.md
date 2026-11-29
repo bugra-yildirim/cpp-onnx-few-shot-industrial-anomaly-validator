@@ -27,3 +27,24 @@ staged-file review and Git whitespace/status checks. Actual machine-readable
 results are in `reports/recovery_2026-11-29/workspace_setup.json`. Runtime, pytest,
 Ruff, CMake/CTest and CI were not run. No push, merge, dependency install, boot
 change or restart. Next: resolve WSL startup, then WP0.3 verifier and WP0.4/0.5.
+
+## 2026-11-29 - Authorized OpenCode read-only delegation trial
+
+Inspected the user's completed independent PromptAD review, including its earlier
+text chunks. Confirmed known audit findings; qualified BOM/EOL and document-count
+claims with deterministic observations. Created OC-001 and a read-only probe,
+dispatched to a separate explicit-location OpenCode Plan session with the same
+Evren model, and independently matched the returned probe JSON.
+
+Corrected initial absolute-path permission matching to repo-relative allowlists.
+Finalization exposed the provider's empty-tools HTTP 400; one narrow read tool
+resolved it. Worker final marker/outcome succeeded; hash checks found no change
+across 52 parent and 156 upstream files. Overall PASS WITH LIMITATIONS: aggregate
+tool budget across retries exceeded target; source editing/runtime not tested.
+Actual final report and selected telemetry: `reports/agent_runs/OC-001/`.
+
+User then reported that Evren sometimes takes ten minutes per response. Recorded
+an async one-executor queue/coordinator proposal with separate RPC/job deadlines,
+persistent state, duplicate prevention and independent review. It is not yet
+implemented or enabled. No OS, environment, upstream, push/merge or learning-gate
+change; the Phase 0 WSL blocker and next technical task remain unchanged.

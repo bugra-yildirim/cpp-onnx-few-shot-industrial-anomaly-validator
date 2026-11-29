@@ -1,0 +1,166 @@
+{
+  "recorded_at_utc": "2026-11-29T19:15:39.442953+00:00",
+  "task": "OC-001",
+  "scope": "Read-only OpenCode delegation trial, not implementation or runtime validation",
+  "baseline_head": "61c46808c2915fbb253d7da1000b18f870867aa0",
+  "prior_review_session": "ses_dd783cfe7ffeQ2P71Ys41wD91C",
+  "prior_review_location": "C:/Users/Halit/Documents/Default Project",
+  "session_id": "ses_dd74eac0bffeGmMMdrBBw8hoUK",
+  "location": {
+    "directory": "D:\\Github\\PromptAD_Lite"
+  },
+  "agent": "plan",
+  "model": {
+    "id": "deepseek-v4.1-flash",
+    "providerID": "evren",
+    "variant": "default"
+  },
+  "opencode_version": "2.4.2",
+  "transport": "Installed OpenCode CLI api command -> existing desktop server",
+  "server_outcome": "succeeded",
+  "completion_marker": "OC-001 COMPLETE",
+  "controller_verdict": "PASS_WITH_LIMITATIONS",
+  "checks": {
+    "probe_output_matches_independent_controller_run": true,
+    "source_integrity": {
+      "project": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "files_checked": 52
+      },
+      "upstream": {
+        "added": [],
+        "removed": [],
+        "modified": [],
+        "files_checked": 156
+      }
+    },
+    "bom_parser_cases": [
+      {
+        "file": "host_evidence.json",
+        "utf8_bom": false,
+        "utf8_string_parser": "PASS",
+        "utf8_sig_parser": "PASS"
+      },
+      {
+        "file": "host_evidence_admin.json",
+        "utf8_bom": true,
+        "utf8_string_parser": "JSONDecodeError",
+        "utf8_sig_parser": "PASS"
+      }
+    ],
+    "document_scope": {
+      "definition": "README.md + RECOVERY_STATUS.md + docs/**/*.md except supplied historical handoff",
+      "files": [
+        "README.md",
+        "RECOVERY_STATUS.md",
+        "docs/ARCHITECTURE.md",
+        "docs/DATASETS.md",
+        "docs/ERROR_LEDGER.md",
+        "docs/HANDOFF.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/README.md",
+        "docs/RISKS.md",
+        "docs/SESSION_LOG.md",
+        "docs/UPSTREAM.md",
+        "docs/WORKSPACE.md",
+        "docs/adr/0001-windows-workspace-wsl-execution.md",
+        "docs/coding_standard.md",
+        "docs/learning/phase_00_workspace_notes_tr.md",
+        "docs/reference/README.md",
+        "docs/verification/verification_matrix.md"
+      ],
+      "markdown_count": 17,
+      "relative_link_count": 47
+    },
+    "audit_source": {
+      "worktree_bytes": 4971,
+      "committed_blob_bytes": 4784,
+      "equal_after_crlf_to_lf": true
+    },
+    "pdf": {
+      "sha256": "1918a67699ea86df712abd3e1ec82d9687ce7568020f261029b307cbc95184b4",
+      "pages": 67,
+      "extraction": "PASS",
+      "pages_read_in_pilot": [
+        11,
+        12
+      ]
+    }
+  },
+  "controller_rounds": [
+    {
+      "round": 1,
+      "tool_calls": 7,
+      "completed_tools": 2,
+      "rejected_tools": 5,
+      "model_errors": [
+        {
+          "type": "aborted",
+          "message": "Step interrupted"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "tool_calls": 9,
+      "completed_tools": 9,
+      "rejected_tools": 0,
+      "model_errors": [
+        {
+          "type": "aborted",
+          "message": "Step interrupted"
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "tool_calls": 0,
+      "completed_tools": 0,
+      "rejected_tools": 0,
+      "model_errors": [
+        {
+          "type": "provider.invalid-request",
+          "message": "`tools` must not be an empty array. Either provide at least one tool or omit the field entirely. (parameter=tools)"
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "tool_calls": 0,
+      "completed_tools": 0,
+      "rejected_tools": 0,
+      "model_errors": []
+    }
+  ],
+  "limitations": [
+    "Only read-only delegation was tested; scoped source editing and autonomous acceptance were not tested.",
+    "Original 12-call target was exceeded in aggregate across controlled retries; enforce a persisted total budget in a future coordinator.",
+    "Slow final generation was interrupted for a short finalization request; long-provider workflows should use longer job deadlines, not short RPC wait timeouts.",
+    "No complete Master PDF review, WSL/runtime/pytest/Ruff/CMake/CTest/CI or Learning Gate validation in this pilot."
+  ],
+  "compatibility_findings": [
+    {
+      "id": "OC-BRIDGE-001",
+      "observation": "Absolute Windows read resources did not match; repository-relative read resources succeeded.",
+      "treatment": "Use tested relative path allowlists."
+    },
+    {
+      "id": "OC-BRIDGE-002",
+      "observation": "Evren request failed with provider.invalid-request HTTP 400 when all tools were denied: tools must not be an empty array.",
+      "treatment": "Retained only read AGENTS.md permission for finalization; final succeeded."
+    },
+    {
+      "id": "OC-BRIDGE-003",
+      "observation": "Previous interrupted outcome remained visible while new work was active.",
+      "treatment": "Wait for actual idle, inspect latest message/outcome and task completion marker."
+    }
+  ],
+  "raw_transcript_policy": "Raw exports, including reasoning, remain ignored under tmp; only final text and selected telemetry retained here.",
+  "worker_final_message_id": "msg_228b90c2700191V3SGZWIqqjns",
+  "runtime_tests": "NOT RUN",
+  "learning_gate": "PENDING",
+  "os_settings_changed": false,
+  "remote_push_merge_release": false
+}

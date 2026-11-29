@@ -41,6 +41,15 @@ remains user-first. Fault probes are offline mocked observations, not a passing
 project suite. Python/C++ smoke and CI remain unimplemented/unrun. Do not close
 Phase 0 or start Phase 1 from workspace setup alone.
 
+## OpenCode coordination update
+
+An authorized read-only OC-001 trial succeeded in a dedicated correctly located
+OpenCode Plan session using the user's existing Evren model. Read
+`docs/AGENT_WORKFLOW.md` and `reports/agent_runs/OC-001/controller_review.md` before
+reusing that route. The user reports responses may take ten minutes; short status
+waits must not cancel jobs. Durable task queue/automatic review is proposed only.
+No critical implementation, runtime check or Learning Gate was completed.
+
 ## End-of-session duty
 
 Record actual changes/results in SESSION_LOG and PROJECT_STATUS. Refresh this
