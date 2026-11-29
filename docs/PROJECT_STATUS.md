@@ -13,7 +13,8 @@ verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
 execution_blocker: user-controlled Windows restart pending; Auto configured, WSL runtime unverified
-boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified; no automatic restart
+boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
+windows_restart_authorization: APPROVED explicitly by user 2026-11-30; restart requested, post-boot validation pending
 engineering_gate: BLOCKED
 validation_gate: PENDING
 learning_gate: PENDING
@@ -125,8 +126,9 @@ No restart occurred. WSL/runtime acceptance remains pending after the user resta
 At the user's request, a pre-restart retry after the repair still returned the
 same HCS error; [actual output](../reports/resume_2026-11-30/wsl_after_repair_before_restart.json).
 
-1. Wait for the user-controlled Windows restart. Do not repeat the applied boot
-   repair or restart automatically. After restart, check WSL startup first.
+1. The user explicitly requested Windows restart after the failed pre-restart
+   retry. Resume after startup by checking WSL first; do not repeat boot repair
+   or issue another restart from this historical authorization.
 2. Use `/mnt/d/Github/PromptAD_Lite` and existing Linux `promptad-repro`; verify
    Git, upstream and runtime first.
 3. Complete [WP0.3 contract/learning task](../recovery/NEXT_WORK_PACKAGE.md).

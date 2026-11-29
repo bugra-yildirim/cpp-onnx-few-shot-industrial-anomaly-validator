@@ -29,8 +29,9 @@ develop there or automate two-way synchronization.
 The 2026-11-30 startup recheck reproduced `HCS_E_HYPERV_NOT_INSTALLED` before
 repair. The user then explicitly authorized checking/changing the boot setting.
 Elevated current-entry read confirmed Off; set Auto returned 0; readback confirmed
-Auto. See reports/resume_2026-11-30/boot_repair.json. No restart occurred: wait for
-the user to restart, then recheck WSL. Do not repeat repair or restart automatically.
+Auto. See reports/resume_2026-11-30/boot_repair.json. The user subsequently
+explicitly requested Windows restart after a failed pre-restart retry. On resume,
+recheck WSL first. Do not repeat boot repair or restart from historical approval.
 Prior feature/firmware evidence was enabled; packages/features were not changed.
 
 After startup: follow WORKSPACE.md; verify runtime/Git from the new path; complete

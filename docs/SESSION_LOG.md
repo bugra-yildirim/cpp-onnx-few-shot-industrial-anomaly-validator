@@ -175,3 +175,11 @@ Tried `wsl.exe -d Ubuntu --exec /bin/true` after the verified Auto change, witho
 restarting Windows. Exit 4294967295; same HCS_E_HYPERV_NOT_INSTALLED error.
 Saved reports/resume_2026-11-30/wsl_after_repair_before_restart.json. No further
 setting changes or runtime validation; user restart remains the resume point.
+
+## 2026-11-30 - Explicit user request to restart Windows
+
+User instructed restarting Windows after the failed pre-restart WSL check.
+Recorded the resume point before initiating a one-time restart request. Use no
+forced application-closing option. After startup, check WSL and existing shared
+checkout/repro interpreter/CUDA before WP0.3. Do not repeat the applied boot
+setting or restart merely by replaying this historical authorization.
