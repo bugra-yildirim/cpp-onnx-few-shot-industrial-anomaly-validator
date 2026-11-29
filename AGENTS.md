@@ -38,6 +38,10 @@ plan's original Linux source-location preference; other architecture/gates stay.
 - Check `git status --short --branch` and upstream HEAD/status first. Preserve
   user changes; never clean/reset/stash them merely to obtain green status.
 - Continue the first unfinished task in PROJECT_STATUS; do not repeat proven work.
+- Default implementation is direct Codex work in this chat, including code and
+  WSL tests; see `docs/adr/0003-direct-codex-execution.md`. The current plan update
+  is documentation only: wait for the user's "başla" before WP0.3 implementation.
+  OpenCode/Evren is optional and separately agreed; do not auto-enqueue on start.
 - Do not spawn sub-agents unless the user or a separately applicable instruction
   explicitly requests delegation. These files also support future independent agents.
 - For authorized OpenCode delegation, read `docs/AGENT_WORKFLOW.md`: the read-only
@@ -53,6 +57,9 @@ plan's original Linux source-location preference; other architecture/gates stay.
 
 - Critical logic is user-first: purpose -> contract -> prediction -> user
   implementation -> test -> fault/debug -> transfer/recall -> evidence.
+- The user has delegated WP0.3 engineering implementation; do not ask for that
+  same authorization again. Keep deferred user learning evidence/debt separate
+  and unassessed; this delegation does not pass the Learning Gate.
 - Boilerplate, mechanical configuration and documentation may be agent-assisted.
 - Never infer mastery from working code or assign scores without user evidence.
   Explain/Trace/Implement/Debug and recall remain PENDING until assessed.

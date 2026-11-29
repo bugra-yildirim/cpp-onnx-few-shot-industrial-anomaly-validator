@@ -254,3 +254,25 @@ records explicit cancellation/review; it is not an environment/goal diagnosis.
 No tests, verifier or later work package completed. Wait for explicit resume,
 then review cancellation and issue a new bounded task without repeating the
 already delegated engineering authorization. Phase gates remain unchanged.
+
+## 2026-11-30 - Adopt direct Codex execution; wait for start command
+
+User chose implementation directly in this chat and requested a plan update,
+with execution only after a subsequent "başla". Added accepted ADR-0003 and
+delivery plan v2. Codex now owns design/code/tests/WSL acceptance directly;
+external Evren review is optional and separately agreed. Retained queue, config,
+contracts and historical reports without reactivation, deletion or new jobs.
+
+Aligned AGENTS, status/handoff, workspace/workflow, documentation index, prior
+plan pointers and WP0.3 resume/learning notes. On "başla", complete D1 verifier
+and fixtures directly with separate acceptance oracles and real WSL evidence;
+no new task ID, fixture-only worker or repeat learning authorization is needed.
+User learning remains PENDING; the source/architecture/gates and later delivery
+scope are unchanged. This session made documentation changes only: no verifier,
+test execution, installation, experiment or external model request. Wait for the
+explicit start command before implementation.
+
+Documentation verification: changed tracked files are Markdown only; local links
+resolve and diff whitespace check passes. Verifier/test files remain absent;
+runtime records contain no queued/running/dispatched external job and OC-006's
+remote lease is inactive. No application or coordinator test suite was rerun.

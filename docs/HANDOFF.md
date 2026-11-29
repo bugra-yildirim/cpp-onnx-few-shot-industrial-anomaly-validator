@@ -43,18 +43,22 @@ Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; compl
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
 Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
 
-Latest request: PAUSE and tidy the session. OC-006 was explicitly interrupted;
-remote_may_be_active is false and watcher is stopped. No verifier or test file
-was produced. The queue's BLOCKED means cancellation/review, not a new environment
-failure. See reports/agent_runs/OC-006/controller_review.md and its retained draft
-oracle/real Git identity evidence. Do not start another job until explicit resume.
+Latest request: update the plan for direct Codex implementation here, then wait
+for the user's "başla". See docs/planning/PHASE_00_DELIVERY_PLAN.md v2 and
+docs/adr/0003-direct-codex-execution.md. Documentation only until that command.
 
-D1 approval persists. The user subsequently delegated engineering judgment;
-agent-led verifier implementation is authorized on resume without repeating the
-learning-permission question. Learning evidence/debt remains PENDING, with no
-scores or claimed user attempt. Review cancellation, then use a new task ID/clean
-baseline for actual verifier plus fixtures. No later delivery, installation,
-remote write or phase transition belongs to this package.
+On "başla", implement verifier and focused fixtures directly, validate with WSL,
+separately derived acceptance cases and the real clean upstream, then record and
+commit the result. The user delegated engineering; do not repeat that permission
+or require the deferred exercise before coding. Learning debt stays PENDING.
+Use reports/agent_runs/OC-006/controller_probe_draft.py as an unexecuted draft,
+not a passing test. No later delivery/install/remote write/phase transition is
+part of D1. Do not create a new OpenCode task for this direct work.
+
+OC-006 remains cancelled with no source deliverable and remote inactive. Its
+BLOCKED queue state is historical cancellation, not a direct-execution blocker.
+Watcher stays stopped. Keep queue/contracts/evidence; external review is optional
+and separately agreed, never automatically triggered by "başla".
 
 ## Learning and verification
 
@@ -84,8 +88,8 @@ or Learning Gate. Initial Linux import/CUDA smoke is separately recorded above.
 Read `docs/planning/GENERAL_PLAN_REVIEW.md` before authoring the next code task.
 It is PROPOSED for user discussion, not a phase/scope change or an authorized
 implementation plan. OC-003 read-only critique was recovered in full and assessed.
-DeepSeek v4.1 remains preferred; independent reading can accompany controller
-analysis, while the installed queue retains one executor and no concurrent writes.
+The initial DeepSeek executor policy is superseded by ADR-0003: Codex implements
+directly, with optional external review and one active writer per checkout.
 The report-collection correction is now accepted; see the trial result below.
 WP0.3 still requires Linux readiness and the user-first contract. Do not alter
 WSL settings from generic continuation or planning authorization alone.

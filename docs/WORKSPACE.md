@@ -55,6 +55,11 @@ the known-defective audit before reviewing its failure/output handling.
 
 ## Project-local agent queue
 
+Default work is direct Codex design/code/tests in this chat with WSL project
+execution; see ADR-0003. The queue below is retained and inactive. Do not start
+or enqueue it for the user's generic "başla" command. External work is optional
+and separately agreed; current implementation waits for that start command.
+
 Use `scripts/agent_queue.ps1 status`, `start`, `stop`, and `doctor` for the installed
 host coordinator. Read [AGENT_WORKFLOW](AGENT_WORKFLOW.md) before defining/enqueueing
 tasks. Runtime state is ignored in `.agent_state/`; final reports are versioned.

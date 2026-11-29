@@ -9,6 +9,12 @@ Do not run development or install packages in the extracted forensic snapshot.
 Existing pinning and provenance are verified. This task adds the missing
 verifier; it does not reinitialize, update, fetch or repin PromptAD.
 
+Current execution: Codex implements directly in this chat and validates in WSL
+under docs/adr/0003-direct-codex-execution.md. Wait for the user's "başla" before
+code/tests. No new OpenCode job is needed. The user delegated agent-led engineering;
+do not require repeating that permission or the deferred learning exercise before
+implementation. Keep actual user learning assessment PENDING until evidenced.
+
 ## Contract
 
 - Project-owned entry point: `scripts/verify_upstream.py`.

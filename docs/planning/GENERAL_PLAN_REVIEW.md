@@ -6,8 +6,10 @@ authorize implementation or replace the controlled source. ADR-0001/0002 remain.
 
 Historical discussion snapshot: WSL startup/import/CUDA readiness and the writing
 trial were subsequently verified. Model/data feasibility remains open. The current
-Phase 0 implementation proposal is [delivery plan v1](PHASE_00_DELIVERY_PLAN.md),
-awaiting explicit user approval; do not replay resolved prerequisites below.
+Phase 0 route is [delivery plan v2](PHASE_00_DELIVERY_PLAN.md): direct Codex
+implementation under ADR-0003, waiting for the user's "başla". Initial default
+external-executor assumptions below are historical. Do not replay resolved
+prerequisites or external jobs from this draft.
 
 ## Purpose and deliverable
 
@@ -125,8 +127,9 @@ negative fixtures are appropriate; an elaborate secret testing service is not re
 Codex owns problem framing, architecture, scientific protocol, task decomposition,
 contracts, acceptance oracles, independent review and evidence-based decisions.
 OpenCode CLI/API is the dispatch interface, not the application execution OS.
-DeepSeek v4.1 remains the default executor for bounded code, fixtures, tests,
-mechanical refactors and documentation within a reviewed contract.
+The initial review proposed DeepSeek v4.1 for bounded implementation. ADR-0003
+supersedes that assignment: Codex implements directly; DeepSeek is retained only
+for separately agreed optional review or external work.
 
 Coding complexity alone does not determine learning ownership. Critical selectors,
 preprocessing/layout, metrics, C++ ownership and parity need user prediction,

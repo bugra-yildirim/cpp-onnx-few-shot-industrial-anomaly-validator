@@ -1,6 +1,8 @@
 # ADR-0002: Project-local asynchronous OpenCode queue
 
 Status: Accepted
+Current use: retained optional infrastructure; default executor assignment
+superseded by [ADR-0003](0003-direct-codex-execution.md) on 2026-11-30.
 Date: 2026-11-29
 Authority: user explicitly requested installing the proposed coordination setup
 in this project after the pilot and latency discussion.

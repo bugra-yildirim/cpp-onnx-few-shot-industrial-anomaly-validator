@@ -1,5 +1,13 @@
 # Project-local OpenCode coordinator
 
+Current policy (2026-11-30): retained optional infrastructure, not the default
+implementation route. [ADR-0003](adr/0003-direct-codex-execution.md) assigns code,
+tests and WSL acceptance directly to Codex in this chat. The current session
+updates documentation only and waits for the user's "başla". That command starts
+direct D1 work; it does not authorize queue startup or an external task. Keep the
+watcher stopped unless external work is separately agreed. The commands below
+document the optional queue, not actions required to resume the project.
+
 Installed: 2026-11-29, for this PromptAD-Lite checkout. The user authorized this
 setup; individual jobs still need an explicit controller-authored task. Workers
 never accept, commit, push or merge their own work or change OS settings.
@@ -115,8 +123,8 @@ enqueue preserved the job. See [installation evidence](../reports/agent_runs/OC-
 OC-004/005 exercised live two-file editing: the first candidate required revision
 despite its passing suite; OC-005 was independently ACCEPTED with 30 tests and
 9/9 controller cases. See [trial conclusion](../reports/agent_runs/OC-005/controller_validation.md).
-The watcher is currently stopped; explicitly start it for the next authorized
-task to load accepted code. One writing executor and manual review remain policy.
+The watcher is currently stopped; start it only for a separately agreed external
+task. One writing executor and manual review remain optional-queue policy.
 No WSL/model runtime/CI or Learning Gate is passed by these host checks.
 
 This chat can author/review tasks but is not automatically woken after ending a

@@ -1,11 +1,13 @@
-# Remaining Phase 0 delivery plan v1
+# Remaining Phase 0 delivery plan v2
 
 Date: 2026-11-30 (Europe/Istanbul).
-Status: **D1 APPROVED FOR EXECUTION** on 2026-11-30.
-Authority: user accepted the proposal and instructed completing the first package.
-Current execution is limited to D1 and is now PAUSED at the user's request.
+Status: **UPDATED; WAITING FOR USER "başla"**.
+Authority: user chose direct Codex execution and requested updating the plan
+before a later start command. This session changes documentation only.
+Current implementation scope remains D1; it has not started under this revision.
 D2-D6 remain the subsequent roadmap, not work to start in this package.
 The user delegated engineering implementation; learning evidence remains pending.
+Execution decision: [ADR-0003](../adr/0003-direct-codex-execution.md).
 
 ## Objective and scope
 
@@ -23,7 +25,8 @@ remain late. No later-phase work starts through this approval.
 
 ## Verified starting point
 
-At planning, Git HEAD is `4a7579d`; parent and pinned upstream are clean.
+The original plan used `4a7579d`; v2 starts from the paused `3c4d822` checkpoint.
+Parent and pinned upstream are clean at this update. Use Git for current HEAD.
 WSL starts; the shared checkout, existing repro activation, six package imports
 and a CUDA tensor calculation pass. See [live evidence](../../reports/resume_2026-11-30/post_restart_check.json).
 The OpenCode writing trial is independently accepted after one revision: 30
@@ -34,6 +37,10 @@ trial. Remaining work is in [PROJECT_STATUS](../PROJECT_STATUS.md). Verifier is
 absent; audit has three recorded defects; application package/build/CI/lock/R0
 are unfinished. pytest/Ruff are unavailable and compiler/CMake tools were not
 found on activated PATH. These observations do not prove absence from all storage.
+
+OC-006 produced no verifier/test file before interruption. Keep its historical
+stop record and unexecuted controller oracle draft; no new OpenCode job or repeated
+coordination trial is a prerequisite for D1.
 
 ## Delivery sequence and acceptance
 
@@ -48,17 +55,17 @@ found on activated PATH. These observations do not prove absence from all storag
 
 This orders dependencies, not calendar days. Each delivery ends with a compact
 result report and evidence; routine accepted local work can then continue under
-the approved scope. A delivery may contain several narrow worker tasks. Do not
-combine verifier, audit, package, CMake and CI into one large prompt.
+the approved scope. Codex implements each package directly in bounded changes.
+Keep verifier, audit, package, CMake and CI as separate acceptance units.
 
 ## D1: concrete first implementation contract
 
 Use [the existing WP0.3 contract](../../recovery/NEXT_WORK_PACKAGE.md), with these
 proposed concrete boundaries:
 
-- Worker writes only `scripts/verify_upstream.py` and
-  `tests/foundation/test_verify_upstream.py`. Controller updates upstream docs,
-  status, evidence and learning records separately after execution/review.
+- Codex implements `scripts/verify_upstream.py` and
+  `tests/foundation/test_verify_upstream.py` directly, then updates upstream docs,
+  status, evidence and learning records after acceptance.
 - Standard library and local Git only. Default project root comes from the script
   location; `--project-root PATH` permits isolated fixture checks. Read the
   expected gitlink from the committed parent tree, not a second hard-coded SHA.
@@ -80,14 +87,14 @@ python scripts/verify_upstream.py
 These are future commands, **NOT RUN**: the files do not yet exist. The initial
 suite uses unittest because pytest is not installed. WP0.6 can discover the same
 cases with pytest; do not duplicate/rewrite working tests merely for tooling.
-The controller adds independent fixtures, checks actual return codes and diff,
+Codex adds separately derived fixtures, checks actual return codes and diff,
 and verifies the original upstream SHA/cleanliness before acceptance.
 
-Before worker implementation of critical checks, the user predicts the
-parent-repo fallback/failed-command result and attempts a small equivalent
-check. Preserve that contribution and commit the reviewed starting point before
-enqueueing, because writing jobs need a clean checkout. No complete critical
-solution is supplied in this planning document.
+The user has already delegated the engineering implementation. Do not make the
+same exercise/authorization a prerequisite again. On "başla", review the existing
+12-case oracle draft, implement verifier and focused tests directly, validate in
+WSL, correct any failures, and record the engineering outcome and learning debt
+separately. The draft has never run and must not be treated as passing evidence.
 
 ## Environment, tooling and D2-D5 decisions
 
@@ -98,7 +105,7 @@ Keep `promptad-repro`; do not create `promptad-dev` before the reproduction
 baseline lock. Phase 0's environment snapshot is not the Phase 1 model/protocol
 baseline lock.
 
-For D2, specify report fields and required/optional/error severity before dispatch.
+For D2, specify report fields and required/optional/error severity before implementation.
 Failed Git cannot become clean; missing nvidia-smi must be reported; absent
 optional packages must not abort collection. A broken installed dependency is
 an error, not silently classified as absent. Required failures make the audit
@@ -129,24 +136,24 @@ do not install from an unvalidated lock to call it reproducible.
 
 ## Ownership and operating policy
 
-Codex owns architecture, contracts, expected outcomes, task scope, dependency
-decisions, independent Linux acceptance, evidence and local commits. OpenCode
-with `evren/deepseek-v4.1-flash` implements bounded code/tests/mechanical changes.
-The user owns critical prediction, small implementation, explanation/debug and
-recall evidence. Agent code alone never passes learning.
+Codex owns architecture, contracts, expected outcomes, implementation, tests,
+dependency decisions, WSL acceptance, evidence and local commits directly here.
+Evren/DeepSeek v4.1 is an optional second opinion or separately agreed bounded
+task. No external worker is a default implementation step. Keep the existing
+queue/configuration/history intact but inactive; no enqueue, watcher start,
+new external task ID or added model hop is needed for D1.
 
-One writing worker, existing queue/deadlines and manual acceptance remain. The
-worker edits the shared checkout and receives only exact permitted shell commands;
-the controller validates in WSL. No broad shell grants to compensate for latency.
-Do not require repeated whole-repo audits or send duplicate prompts for slow
-responses. Independent reading can accompany controller work; multiple writers,
-new model hops and another coordinator trial are outside this plan.
+One active writer per checkout remains. The user owns learning assessment and
+recall evidence; delegated engineering does not demonstrate user mastery.
+Independent acceptance means separately derived expected results, negative Git
+fixtures, reference commands and regression evidence. When the same Codex agent
+implements and reviews, do not describe this as independent model/peer review.
 
-For every task: controller contract/oracle -> user-first step when critical ->
-bounded worker implementation -> worker evidence -> independent review ->
-ACCEPTED or explicit correction task -> records and local commit. Failed checks,
-unexpected source changes or unclear environment changes stop that task for
-diagnosis; they do not permit resetting user work or weakening the gate.
+Direct work sequence: define contract/oracle -> implement bounded change -> run
+focused Linux tests -> check independent fixtures/real checkout -> fix defects
+and rerun affected checks -> inspect diff -> update records -> local commit ->
+concise delivery report. No fixture-only worker round is required. Failed checks
+or unexpected changes require diagnosis, never reset of user work or weaker gates.
 
 ## Learning, closure and approval boundary
 
@@ -162,14 +169,14 @@ risks/deviations and learning evidence. Existing 30 host tests do not replace
 application Python/C++ smoke. Phase 0 remains IN_PROGRESS until its gates and
 Master review are complete; a checkpoint/tag is not fabricated from file presence.
 
-Original requested approval: staged local implementation of D1-D5 and preparation of D6,
-including the minimal audited tooling additions above. Routine in-scope fixes,
-tests and local commits need no repeated approval. User learning interaction is
-still required. Push/merge/publication, unrelated OS changes, Phase 1 experiments
-and Phase 0 closure/tag remain subject to their separate concrete review or
-authorization. The original planning session performed documentation only.
-Subsequent instruction started D1. OC-006 was fixture-only; while it ran the user
-delegated agent-led engineering instead of submitting a learning attempt. On
-explicit resume, that delegation permits the verifier implementation, with
-learning debt still separate. OC-006 was then interrupted at the user's pause
-request with no source deliverable; review its stop record before a new task.
+Current scope: D1 engineering is approved, but the user requires the later
+"başla" command before implementation. On that command, complete D1 directly
+and report its actual result. D2-D6 remain subsequent deliveries, not automatic
+scope expansion within D1. Routine in-scope fixes, tests and local commits need
+no repeated approval. D1 needs no dependency installation or external dispatch.
+
+Preserve the existing learning delegation and record debt separately. Real user
+assessment is still required for phase closure. Push/merge/publication, unrelated
+OS changes, Phase 1 experiments and Phase 0 closure/tag retain their separate
+review/authorization. This revision starts no code, test execution, installation,
+worker or experiment. The queued-task cancellation remains historical evidence.

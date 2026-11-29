@@ -13,7 +13,9 @@ verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
 implementation_approval: D1/WP0.3 APPROVED; user delegated agent-led engineering, learning assessment pending
-work_state: PAUSED at explicit user request; watcher stopped and remote OC-006 interrupted
+work_state: WAITING_FOR_USER_BASLA; plan update only, no implementation until start command
+implementation_mode: direct Codex design/code/tests in this chat; WSL execution
+external_agents: optional separately agreed review; OpenCode watcher remains stopped
 execution_blocker: none for WP0.3; remaining foundation checks are open
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
 windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
@@ -98,8 +100,9 @@ Host tooling does not complete WP0.6/0.7/0.8 or resolve WSL.
 
 The user requested a general roadmap review before choosing a short code trial.
 See [proposed review](planning/GENERAL_PLAN_REVIEW.md). Codex retains conceptual/
-scientific decision ownership; OpenCode DeepSeek v4.1 remains the default bounded
-executor. OC-003 supplied independent read-only critique; no source/model work
+scientific decision ownership. OpenCode DeepSeek v4.1 was the initial bounded
+executor; direct Codex is now default under [ADR-0003](adr/0003-direct-codex-execution.md).
+OC-003 supplied independent read-only critique; no source/model work
 was delegated. The draft distinguishes decisions needed now from measurements
 deliberately deferred to later phases. WP0.3 remains the candidate first project
 trial, with Linux acceptance/learning still explicit.
@@ -110,16 +113,16 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-Work is PAUSED at the user's explicit request. OC-006 was interrupted, remote
-inactivity confirmed and watcher stopped; no source/test file was produced.
-Read [stop record](../reports/agent_runs/OC-006/controller_review.md). Wait for
-an explicit resume before coding or dispatching another job.
+The user chose direct Codex execution and requested the plan update before a
+later "başla" command. [Delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) and
+[ADR-0003](adr/0003-direct-codex-execution.md) record the change. This session is
+documentation only; wait for that start command before code/tests/installations.
 
-The user approved D1/WP0.3 and then delegated implementation judgment rather than
-submitting the requested learning exercise. Agent-led engineering is authorized
-on resume; no repeated permission request for that choice is needed. Learning
-evidence/debt stays PENDING. Review the cancelled queue state and author a fresh
-task ID against a clean baseline. Later deliveries are outside this package.
+On "başla", complete D1/WP0.3 directly in this chat with focused tests and WSL
+acceptance. Review the retained draft oracle, which has not run. No new OpenCode
+task, queue review, fixture-only worker or repeated implementation permission is
+needed. OC-006 is historical cancellation evidence, remote inactive and watcher
+stopped. Learning evidence/debt stays PENDING; later deliveries are outside D1.
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission

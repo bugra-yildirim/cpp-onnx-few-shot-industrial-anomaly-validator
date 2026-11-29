@@ -20,3 +20,9 @@ uygulamasını devretti. Bu, kullanıcı denemesi veya mastery kanıtı değildi
 Devam istendiğinde agent-led uygulama yapılabilir; öğrenme borcu/değerlendirmesi
 PENDING kalır. Aynı yetki tekrar sorulmaz. Sonrasında kullanıcı ara istedi;
 aktif fixture görevi durduruldu ve henüz verifier/test kodu oluşmadı.
+
+Son karar: Kodlama ve testler bu sohbet üzerinden Codex ile yapılacak; Evren
+yalnızca ayrıca kararlaştırılan isteğe bağlı inceleme için korunuyor. Plan v2 ve
+ADR-0003 güncellendi. Kullanıcı “başla” demeden uygulama başlamayacak. Mühendislik
+yetkisi korunuyor; önceki mini alıştırma tekrar şart koşulmayacak ve öğrenme
+kanıtı olmadan PASS/puan verilmeyecek.
