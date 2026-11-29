@@ -1,0 +1,82 @@
+{
+  "id": "OC-005",
+  "baseline_head": "d365c35cf8009b9230d90c707cc8d9c8776ae174",
+  "session_id": "ses_a1299df413f1480db61dce6f7e2dea82",
+  "message_id": "msg_0357e90b9d2040e68a96fecdafc95fb9",
+  "status": "REVIEW_READY",
+  "started_at": 1795984135.9149137,
+  "updated_at": 1795984349.4075842,
+  "server_outcome": "succeeded",
+  "tool_calls": 11,
+  "changes": {
+    "changed_files": [
+      "scripts/opencode_coordinator.py",
+      "tests/coordination/test_opencode_coordinator.py"
+    ],
+    "outside_allowed_paths": [],
+    "git_metadata_changes": []
+  },
+  "last_error": null,
+  "remote_may_be_active": false,
+  "rpc_errors": 0,
+  "tools": [
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "edit",
+      "status": "completed"
+    },
+    {
+      "name": "shell",
+      "status": "completed"
+    },
+    {
+      "name": "edit",
+      "status": "completed"
+    },
+    {
+      "name": "shell",
+      "status": "completed"
+    }
+  ],
+  "scope": "Worker evidence only; not controller acceptance or project gate evidence",
+  "resolved_settings": {
+    "schema_version": 1,
+    "poll_seconds": 30,
+    "rpc_timeout_seconds": 25,
+    "soft_deadline_seconds": 600,
+    "hard_deadline_seconds": 1800,
+    "max_tool_calls": 16,
+    "model": {
+      "providerID": "evren",
+      "id": "deepseek-v4.1-flash",
+      "variant": "default"
+    }
+  }
+}

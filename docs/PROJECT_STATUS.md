@@ -1,6 +1,6 @@
 # Project status
 
-Updated: 2026-11-29 (Europe/Istanbul). Single current progress source.
+Updated: 2026-11-30 (Europe/Istanbul). Single current progress source.
 
 ```yaml
 project: cpp-onnx-few-shot-industrial-anomaly-validator
@@ -81,9 +81,12 @@ ACCEPTED with no source changes or duplicate generation. State survived watcher
 restart. See [installation evidence](../reports/agent_runs/OC-002/installation.json).
 OC-004 subsequently exercised live two-file editing. Its 28 tests passed, but
 independent acceptance found two terminal-response edge failures: REVISION_REQUIRED.
-See [validation](../reports/agent_runs/OC-004/controller_validation.md). OC-005 is
-the bounded correction contract. Automatic review is not installed. Host tooling
-does not complete WP0.6/0.7/0.8 or resolve WSL.
+See [initial validation](../reports/agent_runs/OC-004/controller_validation.md).
+OC-005 corrected both failures and is ACCEPTED: 30 tests and nine independent
+controller cases passed; both new regressions fail on the previous candidate.
+See [final acceptance](../reports/agent_runs/OC-005/controller_validation.md).
+The watcher is stopped, with no active job. Automatic review is not installed.
+Host tooling does not complete WP0.6/0.7/0.8 or resolve WSL.
 
 ## Planning discussion (not implementation authorization)
 
@@ -95,18 +98,25 @@ was delegated. The draft distinguishes decisions needed now from measurements
 deliberately deferred to later phases. WP0.3 remains the candidate first project
 trial, with Linux acceptance/learning still explicit.
 
-OC-REPORT-001 is PARTIAL after OC-004: continuation text is retained, but terminal
-selection requires correction. Full OC-003 text remains preserved. No bug/phase
-closure is claimed before OC-005 independent acceptance.
+OC-REPORT-001 is RESOLVED after OC-005 independent acceptance. Full OC-003 and
+initial OC-004 evidence remain preserved. This closes a host-tool defect, not
+the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
 files were prepared and then explicitly executed at the user's request. OC-004
-is REVISION_REQUIRED; complete the OC-005 host tooling correction/review first,
-then resume the Linux-dependent sequence below. Gates and boot authorization
-remain unchanged.
+remains REVISION_REQUIRED historically; its explicit follow-up OC-005 is ACCEPTED.
+The tooling trial is complete. Resume the Linux-dependent sequence below; gates
+and boot authorization remain unchanged.
+
+2026-11-30 recheck: outside the managed sandbox, WSL enumerates Ubuntu as stopped
+WSL2, but `/bin/true` still fails with `HCS_E_HYPERV_NOT_INSTALLED`.
+[Evidence](../reports/resume_2026-11-30/wsl_startup.json). Initial sandbox
+enumeration access denial was an execution restriction, not proof of distro loss.
+The diagnosed boot setting comes from the prior elevated read-only audit; no
+boot configuration was changed during this recheck.
 
 1. Coordinate pending boot repair and restart with the user. Diagnosed setting:
    `hypervisorlaunchtype Off`; targeted administrator repair:

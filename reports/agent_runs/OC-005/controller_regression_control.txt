@@ -1,0 +1,30 @@
+test_textless_terminal_error_after_marker_never_reaches_review (regression_tests.CoordinatorTests.test_textless_terminal_error_after_marker_never_reaches_review) ... FAIL
+test_empty_terminal_stop_preserves_prior_text_and_reaches_review (regression_tests.CoordinatorTests.test_empty_terminal_stop_preserves_prior_text_and_reaches_review) ... FAIL
+
+======================================================================
+FAIL: test_textless_terminal_error_after_marker_never_reaches_review (regression_tests.CoordinatorTests.test_textless_terminal_error_after_marker_never_reaches_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Github\PromptAD_Lite\tests\coordination\test_opencode_coordinator.py", line 229, in test_textless_terminal_error_after_marker_never_reaches_review
+    self.assertEqual(self.queue.tick()["status"], "FAILED")
+AssertionError: 'REVIEW_READY' != 'FAILED'
+- REVIEW_READY
++ FAILED
+
+
+======================================================================
+FAIL: test_empty_terminal_stop_preserves_prior_text_and_reaches_review (regression_tests.CoordinatorTests.test_empty_terminal_stop_preserves_prior_text_and_reaches_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Github\PromptAD_Lite\tests\coordination\test_opencode_coordinator.py", line 243, in test_empty_terminal_stop_preserves_prior_text_and_reaches_review
+    self.assertEqual(self.queue.tick()["status"], "REVIEW_READY")
+AssertionError: 'FAILED' != 'REVIEW_READY'
+- FAILED
++ REVIEW_READY
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.066s
+
+FAILED (failures=2)
+CONTROL: expected exactly 2 regression failures against d365c35; PASS

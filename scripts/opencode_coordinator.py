@@ -389,16 +389,18 @@ class Coordinator:
             return
         # Collect ordered visible text after OUR prompt, including length-truncated
         # continuation blocks. Reasoning/tool parts are never report text.
-        text_blocks = [m for m in relevant if m.get("type") == "assistant"
-                       and any(p.get("type") == "text" for p in m.get("content", []))]
-        terminal = text_blocks[-1] if text_blocks else None
+        assistants = [m for m in relevant if m.get("type") == "assistant"]
+        # The actual terminal assistant decides completion even without visible text.
+        terminal = assistants[-1] if assistants else None
+        text_blocks = [m for m in assistants
+                       if any(p.get("type") == "text" for p in m.get("content", []))]
         text = "\n".join(p.get("text", "") for m in text_blocks
                          for p in m.get("content", []) if p.get("type") == "text")
         job["changes"] = self.changes(job)
         job["server_outcome"] = idle.get("outcome", info.get("outcome"))
         if job["changes"]["outside_allowed_paths"] or job["changes"]["git_metadata_changes"]:
             self.event(job, "BLOCKED", "Unexpected source/Git changes; preserved for review, never reset")
-        # An earlier stop does not excuse a later incomplete terminal text block.
+        # An earlier stop does not excuse a later incomplete terminal response.
         elif (job["server_outcome"] != "succeeded" or terminal is None
               or terminal.get("finish") != "stop"
               or job["spec"]["completion_marker"] not in text):

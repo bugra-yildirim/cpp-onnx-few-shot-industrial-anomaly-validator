@@ -1,6 +1,6 @@
 # Error ledger
 
-Updated: 2026-11-29. Historical evidence is retained; no application bug fix is
+Updated: 2026-11-30. Historical evidence is retained; no application bug fix is
 claimed by workspace organization.
 
 | ID | Problem / root cause | Detection | Fix / regression | Status |
@@ -27,14 +27,18 @@ text blocks from the authorized session. Full critique was recovered in
 `reports/agent_runs/OC-003/full_review.md`; no reasoning was retained. Original
 automatic report is preserved for reproduction. Model source files were unchanged.
 
-Status: OPEN. Before a writing trial, add a focused length -> continuation -> stop
-fixture and collect all relevant final-response text after our prompt while still
-requiring a successful terminal reply/marker. Avoid accidentally collecting old
-task replies, reasoning or treating an unfinished length-only output as complete.
-No code/test fix in this planning discussion; no automatic acceptance was bypassed.
+Status: RESOLVED by independently accepted OC-005. The original requirement was
+ordered continuation collection while requiring successful terminal reply/marker,
+excluding old task/private text and rejecting incomplete output. Initial planning
+made no source fix; subsequent implementation evidence is recorded below.
 
 Execution update: OC-004 retained continuation text and added four regressions;
-28 tests pass independently. Status now PARTIAL, not resolved: controller oracle
-passes 7/9 because terminal selection ignores textless assistant messages.
-See `reports/agent_runs/OC-004/controller_validation.md`. OC-005 requires actual
-terminal-assistant validation and two permanent regressions before acceptance.
+28 tests passed independently, but controller oracle passed only 7/9 because
+terminal selection ignored textless assistant messages. OC-004 was explicitly
+REVISION_REQUIRED; see `reports/agent_runs/OC-004/controller_validation.md`.
+
+Closure: OC-005 selects the actual last assistant independently of visible text.
+30 tests and 9/9 independent controller cases passed. The new textless-error and
+empty-stop regressions both fail against the previous candidate. Evidence and
+ACCEPTED review: `reports/agent_runs/OC-005/controller_validation.md`. Historical
+reports remain unchanged; this resolution passes no application or learning gate.

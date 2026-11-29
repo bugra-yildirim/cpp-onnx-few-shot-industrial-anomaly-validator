@@ -1,7 +1,7 @@
 # Phase 0 preparation and bounded trial
 
-Date: 2026-11-29 (Europe/Istanbul).
-Status: PREPARED. No worker has been dispatched in this preparation session.
+Prepared: 2026-11-29; updated: 2026-11-30 (Europe/Istanbul).
+Status: Step A ACCEPTED through OC-005; Step B BLOCKED on WSL startup.
 The general roadmap remains a discussion draft. This plan does not close gates
 or approve boot changes, dependency replacement, push, merge or release.
 
@@ -77,3 +77,14 @@ At trial end, record correctness, scope compliance, elapsed time, tool calls,
 controller corrections and user learning separately. These determine whether to
 expand delegation. No new models, multiple writing workers or broad model
 experiments are required. Phase 0 remains IN_PROGRESS during preparation.
+
+## Recorded trial result
+
+OC-004 required revision after 28 passing tests but only 7/9 controller cases.
+OC-005 corrected terminal-message selection: 30 tests and 9/9 independent cases
+passed. Both new regressions fail on the prior candidate. The two worker runs
+took about 13 minutes 12 seconds combined, excluding controller work/inter-task
+waiting. See [acceptance and limits](../../reports/agent_runs/OC-005/controller_validation.md).
+Keep bounded tasks and independent review; do not enable parallel writers from
+this single result. The watcher is stopped. Linux startup still fails on the
+2026-11-30 recheck; proceed with Step B before required WP0.3 Linux acceptance.

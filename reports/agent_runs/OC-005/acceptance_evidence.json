@@ -1,0 +1,27 @@
+{
+  "recorded_date": "2026-11-30",
+  "timezone": "Europe/Istanbul",
+  "task": "OC-005",
+  "acceptance": "ACCEPTED",
+  "evidence_origin": "Previous trial; no new suite execution on resume",
+  "worker_elapsed_seconds": 213.49,
+  "worker_tool_calls": 11,
+  "controller_suite_tests": 30,
+  "controller_oracle_cases": 9,
+  "regression_control_expected_failures": 2,
+  "watcher": "stopped",
+  "evidence_sha256": {
+    "controller_tests.txt": "ca53166a03dcf553573fe9c032a03470dd326593ae06c39ec04b09a50086de38",
+    "controller_oracle.json": "be664020b3a01d043c4b47968cffb2b30f7cfb248ba3c2e0d72be8a05c4f6aca",
+    "controller_regression_control.txt": "9ff9c7258ac9f37f4449149bf6674f3ec13a0fd5b4f24f10c53c45467b5b1945"
+  },
+  "tested_source_sha256": {
+    "scripts/opencode_coordinator.py": "2552bffc8f5fcf4fa92d78f0a1d9f990e9685dd6148d8b96dab1341264111343",
+    "tests/coordination/test_opencode_coordinator.py": "c90fa3b9a15b7c2eee5ae5c96054a5005ebce146dfdb84a84a44b817b9e0cd0a"
+  },
+  "recorded_source_sha256": {
+    "scripts/opencode_coordinator.py": "47185fc276a56dc20af0da60195919bfe4ed462f197c0edd43ca3d52a3c72008",
+    "tests/coordination/test_opencode_coordinator.py": "c90fa3b9a15b7c2eee5ae5c96054a5005ebce146dfdb84a84a44b817b9e0cd0a"
+  },
+  "post_test_change": "One source comment clarified; reconstructed tested bytes and unchanged AST verified on resume"
+}

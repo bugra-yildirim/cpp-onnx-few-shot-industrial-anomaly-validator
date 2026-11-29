@@ -1,6 +1,6 @@
 # Agent handoff
 
-Updated: 2026-11-29. Read root AGENTS.md and PROJECT_STATUS.md first.
+Updated: 2026-11-30. Read root AGENTS.md and PROJECT_STATUS.md first.
 
 ## Active workspace
 
@@ -28,7 +28,8 @@ develop there or automate two-way synchronization.
 WSL startup fails with `HCS_E_HYPERV_NOT_INSTALLED`. Elevated read-only evidence
 proves features Enabled, firmware virtualization true, `hypervisorlaunchtype Off`.
 Boot change/restart still need explicit user coordination; folder setup approval
-did not authorize these system actions.
+did not authorize these system actions. The 2026-11-30 outside-sandbox startup
+recheck reproduced the same HCS error; see reports/resume_2026-11-30/wsl_startup.json.
 
 After startup: follow WORKSPACE.md; verify runtime/Git from the new path; complete
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
@@ -50,8 +51,10 @@ reusing that route. The user reports responses may take ten minutes; short statu
 waits must not cancel jobs. The user then authorized installing the task queue:
 `scripts/agent_queue.ps1 status` is its entry point. State is local/ignored under
 `.agent_state/`; the watcher is explicitly started and reports are versioned.
-OC-002 was independently ACCEPTED; 24 host tests pass. Read ADR-0002 and the
-workflow before enqueueing new tasks. Automatic review is not installed.
+OC-002 was independently ACCEPTED with the original 24 host tests. OC-005 now
+closes the writing trial: 30 tests and nine independent cases passed. The watcher
+is stopped and no jobs are active. Read ADR-0002/workflow before enqueueing and
+start explicitly to load the final collector. Automatic review is not installed.
 No critical implementation, application runtime check or Learning Gate was completed.
 
 ## General planning review
@@ -61,19 +64,22 @@ It is PROPOSED for user discussion, not a phase/scope change or an authorized
 implementation plan. OC-003 read-only critique was recovered in full and assessed.
 DeepSeek v4.1 remains preferred; independent reading can accompany controller
 analysis, while the installed queue retains one executor and no concurrent writes.
-Finish the recorded report-collection correction before further project writing.
-Do not start WP0.3 implementation or alter WSL settings from planning alone.
+The report-collection correction is now accepted; see the trial result below.
+WP0.3 still requires Linux readiness and the user-first contract. Do not alter
+WSL settings from generic continuation or planning authorization alone.
 
-## Phase 0 trial preparation
+## Phase 0 trial result
 
 The user requested preparation to resume Phase 0 and place the short trial there.
 Read `docs/planning/PHASE_00_EXECUTION_PLAN.md`. The user subsequently authorized
 execution. OC-004 made bounded edits and passed 28 tests, but independent 7/9
-oracle evidence requires revision. See its controller_validation.md and OC-005
-contract. Resume the two-file host correction/review, then Linux readiness/WP0.3
-and the user-first learning contract. Restart the watcher to load updated code.
-This preparation does not accept every general-roadmap proposal or authorize
-boot repair/restart. Keep application, host-tool and learning evidence separate.
+oracle evidence required revision. OC-005 fixed the actual terminal-message
+selection; 30 tests and 9/9 independent cases passed, and both new regressions
+failed on the previous candidate. ACCEPTED before the pause; evidence/docs
+finalized on resume. See reports/agent_runs/OC-005/controller_validation.md.
+Resume Linux readiness/WP0.3 and the user-first learning contract. This result
+does not accept every general-roadmap proposal or authorize boot repair/restart.
+Keep application, host-tool and learning evidence separate.
 
 ## End-of-session duty
 

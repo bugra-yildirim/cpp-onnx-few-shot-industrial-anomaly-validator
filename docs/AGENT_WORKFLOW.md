@@ -104,14 +104,19 @@ redacted; that is not a complete secret scanner.
 
 ## Evidence and boundaries
 
-24 deterministic host tests cover lost ACK/duplicate IDs, restart, slow responses,
+30 deterministic host tests cover lost ACK/duplicate IDs, restart, slow responses,
 RPC errors, stale completion, locks, path/scope, deadlines/budgets, atomic state and
-manual acceptance. Run `python -X utf8 -m unittest discover -s tests/coordination -v`.
+manual acceptance, visible continuation collection and actual terminal-message
+validation. Run `python -X utf8 -m unittest discover -s tests/coordination -v`.
 
 OC-002 live smoke passed enqueue -> background worker -> REVIEW_READY -> independent
 ACCEPTED, with no source changes or duplicate generation. Stop/start and duplicate
 enqueue preserved the job. See [installation evidence](../reports/agent_runs/OC-002/installation.json).
-Live scoped editing remains untested; mutation/permission behavior is fixture-tested.
+OC-004/005 exercised live two-file editing: the first candidate required revision
+despite its passing suite; OC-005 was independently ACCEPTED with 30 tests and
+9/9 controller cases. See [trial conclusion](../reports/agent_runs/OC-005/controller_validation.md).
+The watcher is currently stopped; explicitly start it for the next authorized
+task to load accepted code. One writing executor and manual review remain policy.
 No WSL/model runtime/CI or Learning Gate is passed by these host checks.
 
 This chat can author/review tasks but is not automatically woken after ending a

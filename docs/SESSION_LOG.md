@@ -123,3 +123,31 @@ REVISION_REQUIRED, preserving partial work and all evidence. Prepared OC-005
 with two explicit regressions and the same narrow source/test boundary. Stopped
 the old loaded watcher after remote idle; restart before correction. The bug
 remains PARTIAL, Phase 0 gates/WSL/learning remain unchanged.
+
+## 2026-11-30 - Resume and finalize accepted OC-005 trial
+
+User resumed after explicitly pausing. Reconciled pending source/test changes,
+runtime ACCEPTED state and the prior controller review; preserved all user work.
+OC-005 completed in 213.49 seconds with 11 tool calls, no RPC errors or scope/Git
+metadata drift. Before the pause, independent checks passed 30 tests and 9/9
+oracle cases; both new regressions failed on the previous candidate as expected.
+Archived those actual outputs and source/evidence hashes; no suite or provider
+task was repeated just for resumption. Clarified one source comment only.
+
+Updated status/handoff/workflow/trial plan/error ledger; OC-REPORT-001 is resolved
+for its host-tool contract. The initial OC-004 rejection remains historical.
+Watcher confirmed stopped and all remote leases inactive. No parallel writer or
+automatic review installed; bounded DeepSeek execution plus independent Codex
+acceptance remains the policy.
+
+WSL enumeration first hit managed-sandbox access denial. Outside that sandbox,
+Ubuntu WSL2 is registered/stopped; `/bin/true` reproduced the HCS virtualization
+startup error (exit 4294967295). Saved reports/resume_2026-11-30/wsl_startup.json.
+Prior elevated evidence diagnosed hypervisorlaunchtype Off; no boot settings,
+restart, packages or Linux environment were changed. WP0.3/Linux readiness and
+user learning remain next; Phase 0 engineering/validation/learning gates unchanged.
+
+Resume checks: `git diff --check`, 27 local Markdown links, evidence hashes,
+reconstructed tested source bytes and comment-only AST equality passed. No
+functional edit was added after the accepted tests. Recorded the concrete boot
+repair proposal separately; it remains unexecuted pending explicit authorization.

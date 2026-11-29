@@ -13,6 +13,11 @@ deadline/budget stops, manual acceptance, locks and atomic state failure. Fixtur
 are confined to the repository's ignored tmp/coordinator_tests path and verified
 before cleanup. No provider calls, WSL invocation or dependency install occurs.
 
+The suite now has 30 tests, including truncated-continuation report retention,
+old/private-text exclusion and textless terminal completion/error behavior.
+OC-005 acceptance also used nine independent controller cases retained under
+reports/agent_runs/OC-004/controller_probe.py; these are separate from this suite.
+
 On this managed Windows Codex environment, TemporaryDirectory fixture ACLs were
 unusable inside the sandbox; the successful run used sandbox escalation with
 the same bounded fixture paths. This is separate from application permissions.

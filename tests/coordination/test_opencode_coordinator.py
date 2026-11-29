@@ -214,6 +214,36 @@ class CoordinatorTests(unittest.TestCase):
         report = (self.root / "reports/agent_runs/OC-TEST/worker_report.md").read_text()
         self.assertIn("first visible half\ncontinuation OC-TEST COMPLETE", report)
 
+    def test_textless_terminal_error_after_marker_never_reaches_review(self):
+        job = self.start_job()
+        session = self.client.sessions[job["session_id"]]
+        session["messages"].extend([
+            {"id": "assistant-stop", "type": "assistant", "finish": "stop",
+             "content": [{"type": "text", "text": "earlier reply OC-TEST COMPLETE"}]},
+            {"id": "assistant-error", "type": "assistant", "finish": "error", "error": "provider failed",
+             "content": []},
+        ])
+        session["active"] = False
+        session["info"]["outcome"] = "succeeded"
+        session["messages"].append({"id": "idle-final", "type": "idle", "outcome": "succeeded"})
+        self.assertEqual(self.queue.tick()["status"], "FAILED")
+        self.assertNotEqual(self.queue.get(job["id"])["status"], "REVIEW_READY")
+
+    def test_empty_terminal_stop_preserves_prior_text_and_reaches_review(self):
+        job = self.start_job()
+        session = self.client.sessions[job["session_id"]]
+        session["messages"].extend([
+            {"id": "assistant-length", "type": "assistant", "finish": "length",
+             "content": [{"type": "text", "text": "truncated but complete OC-TEST COMPLETE"}]},
+            {"id": "assistant-empty-stop", "type": "assistant", "finish": "stop", "content": []},
+        ])
+        session["active"] = False
+        session["info"]["outcome"] = "succeeded"
+        session["messages"].append({"id": "idle-final", "type": "idle", "outcome": "succeeded"})
+        self.assertEqual(self.queue.tick()["status"], "REVIEW_READY")
+        report = (self.root / "reports/agent_runs/OC-TEST/worker_report.md").read_text()
+        self.assertIn("truncated but complete OC-TEST COMPLETE", report)
+
     def test_old_response_and_reasoning_or_tool_payloads_are_excluded(self):
         job = self.start_job()
         session = self.client.sessions[job["session_id"]]
