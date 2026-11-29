@@ -1,0 +1,110 @@
+{
+  "recorded_at_utc": "2026-11-29T17:44:08.964086+00:00",
+  "scope": "Host workspace promotion and documentation verification only; not Linux runtime validation",
+  "workspace": "D:\\Github\\PromptAD_Lite",
+  "wsl_workspace": "/mnt/d/Github/PromptAD_Lite",
+  "pre_setup_checkpoint": "bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0",
+  "pre_commit_head": "bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0",
+  "checks": {
+    "baseline_is_ancestor": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "project_fsck": {
+      "exit_code": 0,
+      "stdout": "dangling blob 5a826231cb0f8ac120b1924cb1b59272e4518eb4\ndangling blob e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "stderr": ""
+    },
+    "upstream_fsck": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "upstream_head": {
+      "exit_code": 0,
+      "stdout": "0f86ce0dc1ed59007d51348d8d566aed31360cf9",
+      "stderr": ""
+    },
+    "upstream_status": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "upstream_root": {
+      "exit_code": 0,
+      "stdout": "D:/Github/PromptAD_Lite/third_party/PromptAD",
+      "stderr": ""
+    },
+    "gitlink": {
+      "exit_code": 0,
+      "stdout": "160000 commit 0f86ce0dc1ed59007d51348d8d566aed31360cf9\tthird_party/PromptAD",
+      "stderr": ""
+    },
+    "branch": {
+      "exit_code": 0,
+      "stdout": "chore/workspace-handoff",
+      "stderr": ""
+    },
+    "whitespace": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "ignored_snapshot": {
+      "exit_code": 0,
+      "stdout": "tmp/recovery_2026-11-29/home/halit/projects/cpp-onnx-few-shot-industrial-anomaly-validator/.git/HEAD",
+      "stderr": ""
+    }
+  },
+  "preserved_baseline_file_hashes": [
+    ".gitmodules",
+    "LICENSE",
+    "NOTICE",
+    "reports/phase_00/environment_audit.json",
+    "reports/phase_00/upstream_identity.md",
+    "scripts/audit_environment.py",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "controlled_reference_sha256": {
+    "PAD-ENG-PLAN-v2.0.pdf": "1918a67699ea86df712abd3e1ec82d9687ce7568020f261029b307cbc95184b4",
+    "CODEX_HANDOFF_2026-11-29.md": "2c3a8d212bed80c56ab7610a5baa80b61c0f873daa5f44d1c8379d7ec4253c79"
+  },
+  "markdown_files_checked": 17,
+  "local_links_checked": 47,
+  "python_3_10_grammar_files_checked": [
+    "recovery\\diagnose_audit.py",
+    "recovery\\inspect_snapshot.py",
+    "scripts\\audit_environment.py"
+  ],
+  "json_files_parsed_including_this_report": 8,
+  "protected_original_ubuntu_disk": {
+    "bytes": 16198402048,
+    "last_write_time": "2026-11-08T03:27:48.7081923+03:00",
+    "modified_by_setup": false
+  },
+  "not_run": [
+    "Live WSL/Python/PyTorch/CUDA smoke",
+    "Ruff/pytest",
+    "CMake/CTest",
+    "GitHub Actions"
+  ],
+  "boot_setting_changed": false,
+  "windows_restarted": false,
+  "push_merge_release_performed": false,
+  "result": "PASS within workspace/documentation scope",
+  "intentional_baseline_text_edits": [
+    "README.md",
+    ".gitignore",
+    ".gitattributes"
+  ],
+  "controlled_reference_git_policy": "Historical handoff is -text -whitespace to preserve supplied bytes and intentional Markdown line breaks; other files retain whitespace checking",
+  "staged_review": {
+    "files": 43,
+    "snapshot_or_upstream_paths_staged": false,
+    "controlled_reference_index_hashes_match": true,
+    "staged_whitespace_check": "PASS; archival handoff retains path-specific original whitespace",
+    "limited_credential_pattern_hits": 0,
+    "security_scan_limit": "Only selected common credential patterns checked; not a comprehensive secret/dependency audit"
+  }
+}

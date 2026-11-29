@@ -1,0 +1,62 @@
+{
+  "mode": "offline mocked diagnostic; not project test suite",
+  "findings": [
+    {
+      "id": "AUDIT-001",
+      "scenario": "all Git commands exit 128",
+      "expected": "explicit error or unknown status; never clean",
+      "observed": {
+        "project_sha": "",
+        "project_dirty": false,
+        "upstream_sha": "",
+        "upstream_dirty": false
+      },
+      "status": "DEFECT_REPRODUCED"
+    },
+    {
+      "id": "AUDIT-002",
+      "scenario": "nvidia-smi executable missing",
+      "expected": "structured unavailable result; audit continues",
+      "observed": {
+        "exception": "FileNotFoundError",
+        "message": "nvidia-smi"
+      },
+      "status": "DEFECT_REPRODUCED"
+    },
+    {
+      "id": "CONTROL-001",
+      "scenario": "nvidia-smi exits nonzero",
+      "expected": "available=false",
+      "observed": {
+        "available": false,
+        "driver_version": null,
+        "reported_cuda_version": null
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "CONTROL-002",
+      "scenario": "successful Git commands with dirty project",
+      "expected": "project_dirty=true; upstream_dirty=false",
+      "observed": {
+        "project_sha": "project-sha",
+        "project_dirty": true,
+        "upstream_sha": "upstream-sha",
+        "upstream_dirty": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "AUDIT-003",
+      "scenario": "optional ML package absent",
+      "expected": "record absence; continue audit",
+      "unconditional_imports": [
+        "cv2",
+        "numpy",
+        "onnx",
+        "onnxruntime"
+      ],
+      "status": "STATIC_FINDING"
+    }
+  ]
+}

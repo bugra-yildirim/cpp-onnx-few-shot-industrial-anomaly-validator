@@ -1,0 +1,56 @@
+# Next work package: complete WP0.3 recurring upstream verification
+
+Prerequisite: restore WSL startup and recheck the active shared worktree at
+`/mnt/d/Github/PromptAD_Lite` (Windows `D:\Github\PromptAD_Lite`). The old Linux
+checkout is retained only as recovery history; see `docs/WORKSPACE.md` and ADR-0001.
+Do not run development or install packages in the extracted forensic snapshot.
+
+Existing pinning and provenance are verified. This task adds the missing
+verifier; it does not reinitialize, update, fetch or repin PromptAD.
+
+## Contract
+
+- Project-owned entry point: `scripts/verify_upstream.py`.
+- Read the expected gitlink from the project's committed tree; do not create a
+  second independent hard-coded SHA that can drift from the committed pin.
+- Validate the submodule path and registration, initialization, its own Git
+  repository identity, actual HEAD, and tracked/untracked dirty state.
+- An empty submodule directory must fail: `git -C path rev-parse` can otherwise
+  discover the parent repository and return a misleading success.
+- Nonzero subprocess status, missing executable and timeout are explicit errors,
+  never an empty clean state. Do not mutate either worktree or Git configuration.
+- Success: clear expected/actual SHA summary, clean status and exit 0.
+- Failure: actionable diagnostic and nonzero exit; no automatic repair.
+- Use standard-library-only code; no ML import required for Git verification.
+
+## Verification plan
+
+Use temporary local Git repositories, no network and no real upstream changes.
+Cover matching initialized/clean submodule, absent/uninitialized path, parent-Git
+fallback, wrong SHA, tracked modification, untracked file and command failure.
+Document the contract and exact verification command/results. Preserve any
+unexpected user change instead of cleaning it to make a test pass.
+
+## Learning-first handoff (Turkish)
+
+Durum: **PENDING**. Explain/Trace/Implement/Debug puanları değerlendirilmedi.
+
+**TEMEL / BİLİNMELİ:** `git status` başarısız olduğunda boş stdout, clean kanıtı
+değildir. Komutun return code'u, repository kimliği ve beklenen revision birlikte
+doğrulanmalıdır. Submodule pinning mevcut bağımlılığı değiştirmeden tekrar
+doğrulayabilmeyi sağlar.
+
+Canlı ortam geri geldikten sonraki kullanıcı görevi:
+
+1. Tahmin: boş bir `third_party/PromptAD` klasöründe `git rev-parse HEAD`
+   hangi repository'yi bulabilir ve bu neden risklidir?
+2. Contract: başarılı komut ile başarısız komutun çıktısını küçük bir dictionary
+   ile ayır; Git failure için `dirty=False` üretme.
+3. Küçük eşdeğer kontrolü önce kendin yaz; geçici fixture üzerinde normal/bozuk
+   durumları dene. Gerekirse kavramsal ipucu, sonra kısmi iskelet kullanılır.
+4. Transfer: mevcut audit scriptinin `collect_git_info()` akışına aynı kuralı
+   uygula; hata kök nedenini açıkla ve regression testinin neyi yakaladığını anlat.
+5. Sonraki oturum ve faz sonunda cold recall/from-scratch kanıtını kaydet.
+
+Kritik mantığın tam çözümü bu recovery kaydında verilmedi. Çalışan test veya
+AI üretimi kod tek başına Learning Gate PASS anlamına gelmez.

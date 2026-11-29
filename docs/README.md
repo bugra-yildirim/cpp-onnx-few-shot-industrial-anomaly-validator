@@ -1,0 +1,21 @@
+# Documentation index
+
+| Document | Read it for |
+|---|---|
+| [PROJECT_STATUS](PROJECT_STATUS.md) | Phase, WP evidence, blockers, next task |
+| [HANDOFF](HANDOFF.md) | Resume instructions for another agent |
+| [WORKSPACE](WORKSPACE.md) | Paths, shells, environment and data/build locations |
+| [ARCHITECTURE](ARCHITECTURE.md) | Locked technical design and phase boundaries |
+| [ADR-0001](adr/0001-windows-workspace-wsl-execution.md) | Accepted Windows checkout / WSL execution decision |
+| [UPSTREAM](UPSTREAM.md) | Pinned revision and modification policy |
+| [DATASETS](DATASETS.md) | Scope, path/provenance rules and unverified setup |
+| [Coding standard](coding_standard.md) | Engineering and verification conventions |
+| [Verification matrix](verification/verification_matrix.md) | Phase 0 requirement/evidence tracking |
+| [ERROR_LEDGER](ERROR_LEDGER.md) | Known bugs and outstanding fixes |
+| [RISKS](RISKS.md) | Current risks, mitigation and reopening conditions |
+| [SESSION_LOG](SESSION_LOG.md) | Append-only meaningful session history |
+| [Learning notes](learning/phase_00_workspace_notes_tr.md) | Turkish learning context; assessments explicit |
+| [Controlled references](reference/README.md) | Exact source plan and historical handoff |
+
+Root [AGENTS.md](../AGENTS.md) is the entry point. PROJECT_STATUS is authoritative
+for current progress; other documents explain decisions, evidence or history.

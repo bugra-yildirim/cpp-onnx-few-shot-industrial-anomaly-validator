@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-11-29",
+  "repository": "bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator",
+  "main_sha": "bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0",
+  "main_commit_url": "https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/commit/bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0",
+  "main_commit_message": "Record Phase 0 environment audit",
+  "statuses": [],
+  "pull_request_workflow_runs": [],
+  "limitation": "The workflow wrapper returns PR-triggered runs on its first page only. Empty results are not proof that every workflow/event/history is empty, and are not a green CI result."
+}

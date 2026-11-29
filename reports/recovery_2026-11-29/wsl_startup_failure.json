@@ -1,0 +1,11 @@
+{
+  "observed_on": "2026-11-29",
+  "command": "wsl -d Ubuntu -- bash -lc '<read-only identity/OS/repository probes>'",
+  "exit_code": 1,
+  "linux_commands_executed": false,
+  "error_code": "Wsl/Service/CreateInstance/CreateVm/HCS/HCS_E_HYPERV_NOT_INSTALLED",
+  "context": "Observed after sandbox escalation; separate from the earlier sandbox E_ACCESSDENIED enumeration failure.",
+  "diagnosis": "Subsequent UAC-elevated read-only host inspection found both required Windows features Enabled, firmware virtualization enabled, and current boot loader hypervisorlaunchtype Off.",
+  "repair_executed": false,
+  "windows_restart_executed": false
+}

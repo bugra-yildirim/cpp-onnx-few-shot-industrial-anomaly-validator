@@ -3,3 +3,6 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
 *.ps1 text eol=crlf
+
+# Preserve the supplied historical handoff byte-for-byte, including Markdown breaks.
+docs/reference/CODEX_HANDOFF_2026-11-29.md -text -whitespace

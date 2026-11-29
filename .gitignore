@@ -25,3 +25,7 @@ CMakeUserPresets.json
 
 # OS / editor noise
 .DS_Store
+
+# Host recovery snapshots and generated previews; never a development checkout
+/tmp/
+/output/

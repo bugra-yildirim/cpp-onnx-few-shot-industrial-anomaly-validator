@@ -1,110 +1,79 @@
-# Few-Shot Industrial Anomaly Detection — ONNX / C++
+# PromptAD-Lite - Few-Shot Industrial Anomaly Deployment Validator
 
-Engineering-focused project for reproducible few-shot industrial anomaly detection, PromptAD reproduction, ONNX deployment, and C++ runtime validation.
+Research-to-deployment engineering project: reproduce official PromptAD on MVTec
+AD and VisA, evaluate representative normal support selection, develop a
+deployment-oriented PromptAD-Lite variant, and validate inference with ONNX
+Runtime and Modern C++17.
 
-## Project Goals
+PromptAD-Lite is this project's working variant, not an official PromptAD release.
+The target is a validated research/engineering prototype. No production-line,
+safety-critical or certification claim is made.
 
-1. Reproduce the official PromptAD baseline in a controlled environment.
-2. Develop project-owned lightweight anomaly-detection components separately from upstream code.
-3. Export validated inference models to ONNX.
-4. Validate inference behavior and deployment from C++.
+## Start here
 
-The project follows a learning-first and evidence-driven engineering workflow.
+- [Agent instructions](AGENTS.md)
+- [Current project status](docs/PROJECT_STATUS.md) - single current progress record
+- [Resume handoff](docs/HANDOFF.md)
+- [Workspace and execution guide](docs/WORKSPACE.md)
+- [Documentation index](docs/README.md)
 
-## Current Status
+## Workspace and current phase
 
-Phase 0 — Engineering Foundation
+The active checkout is `D:\Github\PromptAD_Lite`, also accessible from Ubuntu at
+`/mnt/d/Github/PromptAD_Lite`. Source, tests, reports and agent documents live in
+this one checkout. Execute and validate primarily in WSL2/Ubuntu; native Windows
+execution trials are deferred until the Linux pipeline is verified.
 
-Completed so far:
+The project is in **Phase 0 - Engineering Foundation**. Existing upstream pinning,
+environment creation and a historical audit are preserved. Python/C++ skeletons
+and CI are still unfinished. Linux runtime checks are blocked by a Windows
+hypervisor launch setting; see the status record. No model reproduction results
+or successful phase closure are claimed.
 
-- WSL2 / Linux development baseline audit
-- Git repository foundation and hygiene
-- Official PromptAD upstream verification
-- PromptAD pinned as a Git submodule
-- Exact upstream revision recorded
-- Upstream license and provenance recorded
-- GitHub repository initialized and synchronized
+Datasets, environments, caches and large model/build artifacts stay outside the
+checkout on Linux storage. [ADR-0001](docs/adr/0001-windows-workspace-wsl-execution.md)
+records the accepted source-location decision and its I/O trade-off.
 
-Current next step:
+## Architecture
 
-- promptad-repro reproduction environment
+Pinned official PromptAD -> upstream-faithful reproduction -> baseline lock ->
+project-owned support selection and Lite ablations -> final candidate lock ->
+ONNX visual encoder and versioned text/gallery artifacts -> Python ORT parity ->
+C++17/ORT CPU validation, parity and benchmark.
 
-Later Phase 0 work:
+Preprocessing stays outside ONNX under a shared versioned contract. Training losses
+and prompt-learning graphs are not part of C++ runtime. Critical modules require
+engineering evidence and demonstrated user understanding. See
+[architecture](docs/ARCHITECTURE.md) and [controlled sources](docs/reference/README.md).
 
-- environment audit
-- Python engineering skeleton
-- C++ / CMake foundation
-- minimal CI
-- engineering documentation and reproducibility records
+## Repository areas
 
-## Repository Structure
+| Path | Purpose |
+|---|---|
+| `src/`, `scripts/` | Project-owned Python code and engineering utilities |
+| `cpp/`, `tests/`, `configs/` | Runtime, verification and experiment configuration |
+| `environments/` | Environment specifications and exact snapshots |
+| `third_party/PromptAD/` | Pinned official upstream; read-only by convention |
+| `docs/`, `reports/` | Decisions, learning, current status and evidence |
+| `recovery/` | Host/snapshot diagnostics, not runtime validation |
+| `tmp/` | Ignored local snapshots and generated previews |
 
-Main project areas:
+Several foundation directories are placeholders, not implemented components.
+Use PROJECT_STATUS for completion evidence and WORKSPACE for available commands.
 
-- src/ — project-owned Python code
-- cpp/ — project-owned C++ code
-- configs/ — versioned configuration
-- environments/ — environment specifications and snapshots
-- scripts/ — engineering and reproducibility utilities
-- tests/ — Python tests, fixtures, and golden evidence
-- docs/ — engineering documentation and ADRs
-- reports/ — phase evidence and reports
-- third_party/PromptAD/ — official PromptAD upstream submodule
+## Upstream and licensing
 
-## Official PromptAD Upstream
+Official [PromptAD](https://github.com/FuNz-0/PromptAD), CVPR 2024,
+is pinned at `0f86ce0dc1ed59007d51348d8d566aed31360cf9`.
+See [upstream provenance](docs/UPSTREAM.md).
 
-Official repository:
+For a fresh clone:
 
-https://github.com/FuNz-0/PromptAD
-
-Local path:
-
-third_party/PromptAD
-
-Pinned revision:
-
-0f86ce0dc1ed59007d51348d8d566aed31360cf9
-
-The upstream source is treated as read-only by convention.
-
-Project-owned logic must remain outside third_party/PromptAD.
-
-Detailed provenance is recorded in:
-
-reports/phase_00/upstream_identity.md
-
-## Clone With Submodules
-
-Clone the repository with its pinned PromptAD dependency using:
-
+```bash
 git clone --recurse-submodules https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator.git
+```
 
-For an existing clone:
-
-git submodule update --init --recursive
-
-## Licensing
-
-Project-owned code is licensed under:
-
-PolyForm Noncommercial License 1.0.0
-
-See LICENSE and NOTICE.
-
-Third-party components retain their own licenses.
-
-PromptAD under third_party/PromptAD is not relicensed by this project and remains subject to its upstream license.
-
-See THIRD_PARTY_NOTICES.md.
-
-## Engineering Principle
-
-The repository intentionally separates:
-
-Official upstream reference
-→ controlled reproduction
-→ project-owned implementation
-→ ONNX deployment
-→ C++ validation
-
-Reproducibility includes code revision, upstream revision, environment, configuration, protocol identity, and verification evidence.
+Project-owned code uses PolyForm Noncommercial License 1.0.0; see [LICENSE](LICENSE)
+and [NOTICE](NOTICE). PromptAD retains its own license and attribution; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Dataset/pretrained-weight
+redistribution permissions must be checked separately.

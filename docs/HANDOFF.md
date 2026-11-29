@@ -1,0 +1,48 @@
+# Agent handoff
+
+Updated: 2026-11-29. Read root AGENTS.md and PROJECT_STATUS.md first.
+
+## Active workspace
+
+Use `D:\Github\PromptAD_Lite` (Ubuntu: `/mnt/d/Github/PromptAD_Lite`). This is a
+real checkout with the original history. Setup branch: `chore/workspace-handoff`.
+Use Git for current HEAD/status. Original remote:
+`https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator.git`.
+
+The original `/home/halit/projects/cpp-onnx-few-shot-industrial-anomaly-validator`
+and ignored `tmp/recovery_2026-11-29/` snapshot remain recovery sources. Do not
+develop there or automate two-way synchronization.
+
+## Session result
+
+- Recovered original six-commit history and initialized PromptAD metadata/gitlink.
+- Established central source/docs workspace and user-approved location ADR.
+- Added agent entry, current status, controlled sources, learning, error/risk/session
+  records and engineering documentation foundations.
+- Preserved original source/audit and the WSL environment.
+- Windows-native runtime trials deferred until Linux validation.
+- No boot repair, Windows restart, dependency installation, push or merge.
+
+## Blocker and next task
+
+WSL startup fails with `HCS_E_HYPERV_NOT_INSTALLED`. Elevated read-only evidence
+proves features Enabled, firmware virtualization true, `hypervisorlaunchtype Off`.
+Boot change/restart still need explicit user coordination; folder setup approval
+did not authorize these system actions.
+
+After startup: follow WORKSPACE.md; verify runtime/Git from the new path; complete
+`recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
+Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
+
+## Learning and verification
+
+Learning Gate PENDING; Explain/Trace/Implement/Debug unassessed. Critical logic
+remains user-first. Fault probes are offline mocked observations, not a passing
+project suite. Python/C++ smoke and CI remain unimplemented/unrun. Do not close
+Phase 0 or start Phase 1 from workspace setup alone.
+
+## End-of-session duty
+
+Record actual changes/results in SESSION_LOG and PROJECT_STATUS. Refresh this
+handoff when the blocker/resume point changes. Retain historical evidence and use
+ADRs for material decisions. Check user changes before writing or committing.

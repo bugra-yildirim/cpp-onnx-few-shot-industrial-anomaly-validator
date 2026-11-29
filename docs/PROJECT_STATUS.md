@@ -1,0 +1,78 @@
+# Project status
+
+Updated: 2026-11-29 (Europe/Istanbul). Single current progress source.
+
+```yaml
+project: cpp-onnx-few-shot-industrial-anomaly-validator
+current_phase: Phase 0 - Engineering Foundation
+phase_status: IN_PROGRESS
+workspace: D:/Github/PromptAD_Lite
+primary_execution: Ubuntu WSL2 at /mnt/d/Github/PromptAD_Lite
+windows_native_trials: deferred until Linux validation
+verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
+upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
+next_work_package: WP0.3 recurring upstream verifier gap
+execution_blocker: hypervisorlaunchtype Off
+boot_repair_authorization: PENDING; workspace setup is not boot-change/restart approval
+engineering_gate: BLOCKED
+validation_gate: PENDING
+learning_gate: PENDING
+phase_report_R0: PENDING
+master_review_required_before_phase_1: true
+```
+
+## Baseline and workspace decision
+
+Six original commits, the remote and initialized pinned submodule were recovered
+without resetting or changing the original Ubuntu checkout. GitHub main matched
+`bf49d26` at recovery. Setup branch: `chore/workspace-handoff`; no push/merge/release.
+Determine current HEAD using Git rather than a self-referential document hash.
+
+The user accepted the Windows source/docs workspace + WSL execution arrangement
+on 2026-11-29, deferring Windows-native execution tests until the end.
+[ADR-0001](adr/0001-windows-workspace-wsl-execution.md) records the change from the
+plan's Linux source-location preference. Agent entry, handoff, controlled sources
+and progress records now live in this checkout.
+
+## Work packages
+
+| WP | Status | Evidence | Next missing work |
+|---|---|---|---|
+| 0.1 Host/WSL audit | PARTIAL | Historical audit + elevated host evidence | Restore WSL; live PATH/toolchain/CUDA recheck |
+| 0.2 Repository/hygiene | PASS for recorded baseline | `a3c1218`; history preserved; setup evidence | Recheck through WSL; retain one active checkout |
+| 0.3 Official upstream | PARTIAL | `fdb5635`, `e42fbec`; gitlink/HEAD match; license/provenance | Recurring `scripts/verify_upstream.py`, no repinning |
+| 0.4 Repro environment | PARTIAL | Existing registered env; historical Python 3.10.21/torch 2.3.0+cu118 | Live compatibility/dependency-intent verification |
+| 0.5 Environment audit | PARTIAL | `0866bde`, `bf49d26`; two defects reproduced | User-first fixes/regression; optional imports; live rerun |
+| 0.6 Python foundation | OPEN | No package/pyproject/Ruff/pytest implementation | Skeleton and actual smoke checks |
+| 0.7 C++/CMake foundation | OPEN | No CMake targets/presets/smoke | Toolchain probe, Debug/Release + CTest |
+| 0.8 Minimal CI | OPEN | No workflow or successful CI evidence | Implement and observe actual successful jobs |
+| 0.9 Initial documentation | PARTIAL | Agent/docs index, ADR, upstream/dataset/standards and phase-0 matrix | Review against live env; relevant ADRs/learning evidence |
+| 0.10 Environment lock | OPEN | Inventory only, no working spec/lock | Verify compatibility, capture Conda AND pip |
+| 0.11 Phase closure | OPEN | No approved R0 closure or tag | Complete gates, R0 and Master review |
+
+Do not recreate the existing environment or repeat pinning. Workspace organization
+does not complete Python/C++ foundations or Phase 0.
+
+## Tests and evidence
+
+- [Recovery audit](../reports/recovery_2026-11-29/RECOVERY_AUDIT.md): historical findings/Git evidence.
+- [Snapshot evidence](../reports/recovery_2026-11-29/snapshot_evidence.json): Git checks, file hashes and package metadata.
+- [Fault probes](../reports/recovery_2026-11-29/audit_fault_probes.json): two defects, two passing controls, optional-import finding.
+- [Elevated diagnostics](../reports/recovery_2026-11-29/host_evidence_admin.json): features/firmware enabled, boot hypervisor Off.
+- [Remote evidence](../reports/recovery_2026-11-29/remote_evidence.json): main SHA match; no green CI established.
+- [Workspace verification](../reports/recovery_2026-11-29/workspace_setup.json): relocation, source hashes, Git integrity and docs checks.
+
+Live Python/PyTorch/CUDA/upstream smoke, project pytest/Ruff and CMake/CTest are
+**NOT RUN** in recovery/setup. Learning scores remain unassigned.
+
+## Resume sequence
+
+1. Coordinate pending boot repair and restart with the user. Diagnosed setting:
+   `hypervisorlaunchtype Off`; targeted administrator repair:
+   `bcdedit /set hypervisorlaunchtype Auto`.
+2. Use `/mnt/d/Github/PromptAD_Lite` and existing Linux `promptad-repro`; verify
+   Git, upstream and runtime first.
+3. Complete [WP0.3 contract/learning task](../recovery/NEXT_WORK_PACKAGE.md).
+   Revalidate WP0.4; repair WP0.5 with regression evidence.
+4. Continue WP0.6 onward in order. Update status/session/handoff after meaningful
+   work and keep all phase gates explicit.

@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-11-29T20:21:06.7214705+03:00",
+  "mode": "Read-only Windows host diagnostics; no repair performed",
+  "elevated": false,
+  "windows": "Microsoft Windows NT 10.0.19045.0",
+  "computer": {
+    "Manufacturer": "MONSTER",
+    "Model": "ABRA A7 V11.5",
+    "HypervisorPresent": false
+  },
+  "cpu": {
+    "Name": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "VirtualizationFirmwareEnabled": true,
+    "VMMonitorModeExtensions": true,
+    "SecondLevelAddressTranslationExtensions": true
+  },
+  "wsl_version": {
+    "output": "WSL version: 3.0.5.0\r\n\r\nKernel version: 6.18.58.1-1\r\n\r\nWSLg version: 1.0.79\r\n\r\nMSRDC version: 1.2.7391\r\n\r\nDirect3D version: 1.611.1-81528511\r\n\r\nDXCore version: 10.0.26100.1-240331-1435.ge-release\r\n\r\nWindows version: 10.0.19045.6466",
+    "exit_code": 0
+  },
+  "wsl_status": {
+    "output": "Default Distribution: Ubuntu\r\n\r\nDefault Version: 2",
+    "exit_code": 0
+  },
+  "wsl_distributions": {
+    "output": "NAME               STATE           VERSION\r\n\r\n* Ubuntu             Stopped         2\r\n\r\n  OpenClawGateway    Stopped         2\r\n\r\n  docker-desktop     Stopped         2",
+    "exit_code": 0
+  },
+  "gpu": {
+    "output": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4096 MiB, 596.36",
+    "exit_code": 0
+  },
+  "services": [
+    {
+      "Name": "LxssManager",
+      "Status": "Stopped"
+    },
+    {
+      "Name": "vmcompute",
+      "Status": "Running"
+    },
+    {
+      "Name": "WslService",
+      "Status": "Running"
+    }
+  ],
+  "administrative_checks": "PENDING: run this same read-only script in Administrator PowerShell to inspect feature and boot states",
+  "ubuntu_disk": {
+    "FullName": "C:\\Users\\Halit\\AppData\\Local\\wsl\\{badfb67f-adaf-4921-8604-f7ddbd3e42c1}\\ext4.vhdx",
+    "Length": 16198402048,
+    "LastWriteTime": "2026-11-08T03:27:48.7081923+03:00"
+  }
+}
