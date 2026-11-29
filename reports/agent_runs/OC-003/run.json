@@ -1,0 +1,75 @@
+{
+  "id": "OC-003",
+  "baseline_head": "d48dedd694df23f38933d083c8e263b7382b8313",
+  "session_id": "ses_3ff334989f22460daf7ceef52161010e",
+  "message_id": "msg_055ebb179af64ee5adf9849a77bd6295",
+  "status": "REVIEW_READY",
+  "started_at": 1795981739.7516403,
+  "updated_at": 1795982013.769069,
+  "server_outcome": "succeeded",
+  "tool_calls": 10,
+  "changes": {
+    "changed_files": [],
+    "outside_allowed_paths": [],
+    "git_metadata_changes": []
+  },
+  "last_error": null,
+  "remote_may_be_active": false,
+  "rpc_errors": 0,
+  "tools": [
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "error"
+    },
+    {
+      "name": "read",
+      "status": "error"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "error"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "completed"
+    },
+    {
+      "name": "read",
+      "status": "error"
+    }
+  ],
+  "scope": "Worker evidence only; not controller acceptance or project gate evidence",
+  "resolved_settings": {
+    "schema_version": 1,
+    "poll_seconds": 30,
+    "rpc_timeout_seconds": 25,
+    "soft_deadline_seconds": 600,
+    "hard_deadline_seconds": 1800,
+    "max_tool_calls": 12,
+    "model": {
+      "providerID": "evren",
+      "id": "deepseek-v4.1-flash",
+      "variant": "default"
+    }
+  }
+}

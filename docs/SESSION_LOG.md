@@ -71,3 +71,21 @@ service/login registration was created. Automatic Codex review and live writing
 worker validation remain outside this setup. ADR-0002/workflow/status/handoff
 updated. No dependencies, OS boot settings, upstream, application runtime or
 Learning Gate changed; WSL foundation work remains the next project task.
+
+## 2026-11-29 - General roadmap discussion before a bounded code trial
+
+User requested purpose/route/tool readiness review first, keeping conceptual
+ownership with Codex and preferring DeepSeek v4.1 for execution. Drafted
+`docs/planning/GENERAL_PLAN_REVIEW.md` as PROPOSED, preserving the controlled plan
+and accepted workspace/coordinator ADRs. Read selected Master sections and pinned
+loader/CLI/model code. Identified support-index vs training-seed and multiple
+resolution-stage distinctions to trace during reproduction, plus candidate-pool
+cost/fairness and independent acceptance requirements.
+
+OC-003 ran read-only through the installed queue alongside controller analysis.
+Its critique informed the draft; premature parameter freezing/new XAI scope were
+not adopted. The controller found that stop-only response collection omitted a
+length-truncated earlier text block; recovered full visible text, preserved the
+original report and opened OC-REPORT-001. No model/runtime/OS code was changed or
+implementation task launched. The first short project candidate remains WP0.3;
+the confirmed report collector defect is a prerequisite tooling correction.

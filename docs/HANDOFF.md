@@ -54,6 +54,16 @@ OC-002 was independently ACCEPTED; 24 host tests pass. Read ADR-0002 and the
 workflow before enqueueing new tasks. Automatic review is not installed.
 No critical implementation, application runtime check or Learning Gate was completed.
 
+## General planning review
+
+Read `docs/planning/GENERAL_PLAN_REVIEW.md` before authoring the next code task.
+It is PROPOSED for user discussion, not a phase/scope change or an authorized
+implementation plan. OC-003 read-only critique was recovered in full and assessed.
+DeepSeek v4.1 remains preferred; independent reading can accompany controller
+analysis, while the installed queue retains one executor and no concurrent writes.
+Fix the recorded report-collection omission before a writing trial. Do not start
+WP0.3 implementation or alter WSL settings from this planning session alone.
+
 ## End-of-session duty
 
 Record actual changes/results in SESSION_LOG and PROJECT_STATUS. Refresh this

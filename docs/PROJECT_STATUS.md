@@ -82,6 +82,20 @@ restart. See [installation evidence](../reports/agent_runs/OC-002/installation.j
 Scoped writing is fixture-tested but not live-tested. Automatic review is not
 installed. Host tooling does not complete WP0.6/0.7/0.8 or resolve WSL.
 
+## Planning discussion (not implementation authorization)
+
+The user requested a general roadmap review before choosing a short code trial.
+See [proposed review](planning/GENERAL_PLAN_REVIEW.md). Codex retains conceptual/
+scientific decision ownership; OpenCode DeepSeek v4.1 remains the default bounded
+executor. OC-003 supplied independent read-only critique; no source/model work
+was delegated. The draft distinguishes decisions needed now from measurements
+deliberately deferred to later phases. WP0.3 remains the candidate first project
+trial, with Linux acceptance/learning still explicit.
+
+Before a writing trial, address OC-REPORT-001 in ERROR_LEDGER: the stop-only
+collector omitted earlier length-truncated response text. Full OC-003 text was
+recovered for controller review; no implementation fix was made during planning.
+
 ## Resume sequence
 
 1. Coordinate pending boot repair and restart with the user. Diagnosed setting:

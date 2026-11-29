@@ -14,3 +14,21 @@ claimed by workspace organization.
 Evidence: [fault probes](../reports/recovery_2026-11-29/audit_fault_probes.json),
 [host diagnostics](../reports/recovery_2026-11-29/host_evidence_admin.json).
 Residual risk: probes are offline/mocked, not live Linux regression tests.
+
+## OC-REPORT-001 - Truncated reply continuation omitted from collected report
+
+Observed: 2026-11-29 during OC-003 general-plan critique. The session contained
+an assistant text reply with `finish=length` followed by a short `finish=stop`
+continuation. `Coordinator.poll()` collected only stop-finished text, so the
+automatic worker_report.md retained only the tail while the marker/outcome passed.
+
+Detection: controller inspected the incomplete report and exported only visible
+text blocks from the authorized session. Full critique was recovered in
+`reports/agent_runs/OC-003/full_review.md`; no reasoning was retained. Original
+automatic report is preserved for reproduction. Model source files were unchanged.
+
+Status: OPEN. Before a writing trial, add a focused length -> continuation -> stop
+fixture and collect all relevant final-response text after our prompt while still
+requiring a successful terminal reply/marker. Avoid accidentally collecting old
+task replies, reasoning or treating an unfinished length-only output as complete.
+No code/test fix in this planning discussion; no automatic acceptance was bypassed.
