@@ -151,3 +151,20 @@ Resume checks: `git diff --check`, 27 local Markdown links, evidence hashes,
 reconstructed tested source bytes and comment-only AST equality passed. No
 functional edit was added after the accepted tests. Recorded the concrete boot
 repair proposal separately; it remains unexecuted pending explicit authorization.
+
+## 2026-11-30 - Explicitly authorized hypervisor launch repair
+
+User explicitly approved administrator recheck and Off-to-Auto change, leaving
+restart under user control. Added a narrowly scoped recovery helper, parsed its
+PowerShell syntax successfully, and ran it through elevated Windows PowerShell.
+Read current entry: Off (exit 0). Set current-entry hypervisorlaunchtype Auto:
+exit 0. Readback: Auto (exit 0). Evidence saved as
+reports/resume_2026-11-30/boot_repair.json, with elevated true, changed true and
+restart_performed false. No Windows features, packages or other boot settings
+were changed. No WSL-runtime pass is claimed before a real post-restart smoke.
+
+Updated status/handoff/error/risk/trial-plan records to distinguish applied
+configuration from pending user restart and Linux validation. Do not repeat the
+repair or trigger an automatic restart on resume. After the user's restart,
+verify WSL startup, shared Git path and existing repro interpreter/CUDA, then
+resume WP0.3's user-first contract. Phase gates remain unchanged.

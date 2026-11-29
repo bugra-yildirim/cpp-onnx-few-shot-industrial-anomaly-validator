@@ -5,7 +5,7 @@ claimed by workspace organization.
 
 | ID | Problem / root cause | Detection | Fix / regression | Status |
 |---|---|---|---|---|
-| ENV-RECOVERY-001 | Ubuntu cannot start: current boot configuration disables hypervisor launch | Elevated host evidence: features Enabled, firmware true, launch Off; HCS failure | Targeted Auto setting and coordinated restart pending approval; then WSL smoke | OPEN |
+| ENV-RECOVERY-001 | Ubuntu startup failed with hypervisor launch disabled | Elevated features/firmware enabled; Off and HCS failure | Approved Off-to-Auto applied/readback verified on 2026-11-30; user restart then WSL smoke pending | MITIGATING; runtime unverified |
 | AUDIT-001 | Git failure appears clean: return codes ignored, empty stdout converted to false | Mock exit 128 -> empty SHAs and both dirty flags false | User-first explicit error/unknown handling; permanent regression needed | OPEN |
 | AUDIT-002 | Missing nvidia-smi aborts audit: executable lookup raises before return-code handling | Mock FileNotFoundError escapes | Structured unavailable result; missing-executable regression needed | OPEN |
 | AUDIT-003 | Optional ML packages imported unconditionally | Source/AST shows top-level ONNX/ORT/OpenCV/NumPy imports | Verify absence handling; classify import failure vs real broken dependency | OPEN, static finding |

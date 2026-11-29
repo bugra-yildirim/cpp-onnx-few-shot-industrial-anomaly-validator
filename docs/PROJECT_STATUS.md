@@ -12,8 +12,8 @@ windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
-execution_blocker: hypervisorlaunchtype Off
-boot_repair_authorization: PENDING; workspace setup is not boot-change/restart approval
+execution_blocker: user-controlled Windows restart pending; Auto configured, WSL runtime unverified
+boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified; no automatic restart
 engineering_gate: BLOCKED
 validation_gate: PENDING
 learning_gate: PENDING
@@ -118,9 +118,13 @@ enumeration access denial was an execution restriction, not proof of distro loss
 The diagnosed boot setting comes from the prior elevated read-only audit; no
 boot configuration was changed during this recheck.
 
-1. Coordinate pending boot repair and restart with the user. Diagnosed setting:
-   `hypervisorlaunchtype Off`; targeted administrator repair:
-   `bcdedit /set hypervisorlaunchtype Auto`.
+Subsequent explicit user approval authorized the targeted repair. Elevated read
+confirmed current-entry Off; setting Auto succeeded (exit 0), and a second read
+confirmed Auto. [Repair evidence](../reports/resume_2026-11-30/boot_repair.json).
+No restart occurred. WSL/runtime acceptance remains pending after the user restarts.
+
+1. Wait for the user-controlled Windows restart. Do not repeat the applied boot
+   repair or restart automatically. After restart, check WSL startup first.
 2. Use `/mnt/d/Github/PromptAD_Lite` and existing Linux `promptad-repro`; verify
    Git, upstream and runtime first.
 3. Complete [WP0.3 contract/learning task](../recovery/NEXT_WORK_PACKAGE.md).

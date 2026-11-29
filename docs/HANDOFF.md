@@ -21,15 +21,17 @@ develop there or automate two-way synchronization.
   records and engineering documentation foundations.
 - Preserved original source/audit and the WSL environment.
 - Windows-native runtime trials deferred until Linux validation.
-- No boot repair, Windows restart, dependency installation, push or merge.
+- User-approved current-entry boot setting changed Off to Auto and verified.
+- No Windows restart, dependency installation, push or merge.
 
 ## Blocker and next task
 
-WSL startup fails with `HCS_E_HYPERV_NOT_INSTALLED`. Elevated read-only evidence
-proves features Enabled, firmware virtualization true, `hypervisorlaunchtype Off`.
-Boot change/restart still need explicit user coordination; folder setup approval
-did not authorize these system actions. The 2026-11-30 outside-sandbox startup
-recheck reproduced the same HCS error; see reports/resume_2026-11-30/wsl_startup.json.
+The 2026-11-30 startup recheck reproduced `HCS_E_HYPERV_NOT_INSTALLED` before
+repair. The user then explicitly authorized checking/changing the boot setting.
+Elevated current-entry read confirmed Off; set Auto returned 0; readback confirmed
+Auto. See reports/resume_2026-11-30/boot_repair.json. No restart occurred: wait for
+the user to restart, then recheck WSL. Do not repeat repair or restart automatically.
+Prior feature/firmware evidence was enabled; packages/features were not changed.
 
 After startup: follow WORKSPACE.md; verify runtime/Git from the new path; complete
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
@@ -78,7 +80,8 @@ selection; 30 tests and 9/9 independent cases passed, and both new regressions
 failed on the previous candidate. ACCEPTED before the pause; evidence/docs
 finalized on resume. See reports/agent_runs/OC-005/controller_validation.md.
 Resume Linux readiness/WP0.3 and the user-first learning contract. This result
-does not accept every general-roadmap proposal or authorize boot repair/restart.
+does not accept every general-roadmap proposal or authorize unrelated system
+changes/restart. The separately approved targeted boot repair is recorded above.
 Keep application, host-tool and learning evidence separate.
 
 ## End-of-session duty

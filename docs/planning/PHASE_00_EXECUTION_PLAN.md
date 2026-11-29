@@ -1,7 +1,7 @@
 # Phase 0 preparation and bounded trial
 
 Prepared: 2026-11-29; updated: 2026-11-30 (Europe/Istanbul).
-Status: Step A ACCEPTED through OC-005; Step B BLOCKED on WSL startup.
+Status: Step A ACCEPTED through OC-005; Step B awaits user restart after approved boot repair.
 The general roadmap remains a discussion draft. This plan does not close gates
 or approve boot changes, dependency replacement, push, merge or release.
 
@@ -88,3 +88,8 @@ waiting. See [acceptance and limits](../../reports/agent_runs/OC-005/controller_
 Keep bounded tasks and independent review; do not enable parallel writers from
 this single result. The watcher is stopped. Linux startup still fails on the
 2026-11-30 recheck; proceed with Step B before required WP0.3 Linux acceptance.
+
+Step B update: after explicit user approval, administrator read confirmed current
+boot entry Off, set Auto succeeded, and readback confirmed Auto. No restart was
+performed. Wait for the user's restart, then verify actual WSL/runtime readiness;
+do not count a configuration readback as Linux acceptance.

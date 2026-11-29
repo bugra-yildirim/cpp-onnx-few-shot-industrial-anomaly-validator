@@ -10,7 +10,7 @@ The prior elevated read-only audit recorded hypervisorlaunchtype Off with both
 Windows features enabled and firmware virtualization enabled. That boot setting
 was not re-read with administrator privileges in this recheck.
 
-Proposed next action, not executed: with explicit user authorization, re-read
+Historical proposal before authorization: with explicit user authorization, re-read
 the current boot entry as administrator and, if still Off, run
 `bcdedit /set hypervisorlaunchtype Auto`. Leave the Windows restart to the user
 at a suitable time. After their restart, repeat WSL startup and live shared-path,
@@ -20,3 +20,13 @@ change Windows features based only on the generic HCS error text.
 Authorization boundary: AGENTS.md explicitly distinguishes workspace approval
 from boot-setting changes/restart. Generic resumption completed the pending
 project records; it did not provide this separate system-change authorization.
+
+## Authorized repair result
+
+The user subsequently explicitly approved the targeted repair. The elevated
+helper recovery/Set-HypervisorLaunchAuto.ps1 read the current entry as Off,
+ran `bcdedit /set {current} hypervisorlaunchtype Auto` (exit 0), and confirmed
+Auto by readback. boot_repair.json retains before/set/after outputs. It confirms
+administrator context, successful setting change, and restart_performed false.
+No other boot settings, Windows features or packages were changed. Post-restart
+WSL smoke remains pending; the user controls restart timing.
