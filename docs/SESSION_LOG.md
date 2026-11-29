@@ -108,3 +108,18 @@ Preparation verification: `git diff --check` passed; an offline structural check
 validated task JSON, existing scoped paths, limits, marker and 37 local links.
 Queue status showed only OC-002/003 ACCEPTED, watcher running and no OC-004 job.
 These checks validate the preparation packet, not the unimplemented fix.
+
+## 2026-11-29 - OC-004 first writing trial and independent rejection
+
+User explicitly instructed executing the prepared trial. Enqueued once from
+clean `cc23509`; DeepSeek v4.1 completed in 578.18 seconds with 13 tool calls.
+Exactly two allowed files changed, no source-scope/Git metadata drift. Worker
+reproduced two failing regressions, then passed 28 tests; controller reran the
+suite successfully. One task-external Git command was denied, not authorized.
+
+Controller-authored transcript oracle improved from original 5/9 to candidate
+7/9. Textless terminal messages exposed false acceptance/rejection: reviewed
+REVISION_REQUIRED, preserving partial work and all evidence. Prepared OC-005
+with two explicit regressions and the same narrow source/test boundary. Stopped
+the old loaded watcher after remote idle; restart before correction. The bug
+remains PARTIAL, Phase 0 gates/WSL/learning remain unchanged.

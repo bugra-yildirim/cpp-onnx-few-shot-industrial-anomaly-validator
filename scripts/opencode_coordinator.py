@@ -387,13 +387,21 @@ class Coordinator:
         if idle is None:
             self.save(job)
             return
-        finals = [m for m in relevant if m.get("type") == "assistant" and m.get("finish") == "stop"]
-        text = "\n".join(p.get("text", "") for m in finals for p in m.get("content", []) if p.get("type") == "text")
+        # Collect ordered visible text after OUR prompt, including length-truncated
+        # continuation blocks. Reasoning/tool parts are never report text.
+        text_blocks = [m for m in relevant if m.get("type") == "assistant"
+                       and any(p.get("type") == "text" for p in m.get("content", []))]
+        terminal = text_blocks[-1] if text_blocks else None
+        text = "\n".join(p.get("text", "") for m in text_blocks
+                         for p in m.get("content", []) if p.get("type") == "text")
         job["changes"] = self.changes(job)
         job["server_outcome"] = idle.get("outcome", info.get("outcome"))
         if job["changes"]["outside_allowed_paths"] or job["changes"]["git_metadata_changes"]:
             self.event(job, "BLOCKED", "Unexpected source/Git changes; preserved for review, never reset")
-        elif job["server_outcome"] != "succeeded" or job["spec"]["completion_marker"] not in text:
+        # An earlier stop does not excuse a later incomplete terminal text block.
+        elif (job["server_outcome"] != "succeeded" or terminal is None
+              or terminal.get("finish") != "stop"
+              or job["spec"]["completion_marker"] not in text):
             errors = [m.get("error") for m in relevant if m.get("error")]
             job["last_error"] = clean_error(errors[-1] if errors else "Missing successful final response/marker")
             self.event(job, "FAILED", job["last_error"])

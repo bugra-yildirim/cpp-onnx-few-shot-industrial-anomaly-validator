@@ -1,0 +1,108 @@
+{
+  "subject": "D:\\Github\\PromptAD_Lite\\scripts\\opencode_coordinator.py",
+  "cases": [
+    {
+      "case": "continuation",
+      "expected": "REVIEW_READY",
+      "actual": "REVIEW_READY",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true,
+        "order": true
+      },
+      "pass": true
+    },
+    {
+      "case": "length_only",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "stop_then_length",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "unsuccessful_idle",
+      "expected": "FAILED",
+      "actual": "FAILED",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "active_worker",
+      "expected": "RUNNING",
+      "actual": "RUNNING",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "old_idle_only",
+      "expected": "RUNNING",
+      "actual": "RUNNING",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "missing_current_prompt",
+      "expected": "RUNNING",
+      "actual": "RUNNING",
+      "checks": {
+        "status": true,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": true
+    },
+    {
+      "case": "text_stop_then_empty_error",
+      "expected": "FAILED",
+      "actual": "REVIEW_READY",
+      "checks": {
+        "status": false,
+        "visible_text": true,
+        "no_private_or_old_text": true
+      },
+      "pass": false
+    },
+    {
+      "case": "length_then_empty_stop",
+      "expected": "REVIEW_READY",
+      "actual": "FAILED",
+      "checks": {
+        "status": false,
+        "visible_text": true,
+        "no_private_or_old_text": true,
+        "order": true
+      },
+      "pass": false
+    }
+  ],
+  "passed": 7,
+  "total": 9
+}

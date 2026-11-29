@@ -198,6 +198,70 @@ class CoordinatorTests(unittest.TestCase):
         self.queue.tick()
         self.assertEqual(len(self.client.sessions), 2)
 
+    def test_length_text_and_stop_continuation_are_both_reported_in_order(self):
+        job = self.start_job()
+        session = self.client.sessions[job["session_id"]]
+        session["messages"].extend([
+            {"id": "assistant-length", "type": "assistant", "finish": "length",
+             "content": [{"type": "text", "text": "first visible half"}]},
+            {"id": "assistant-stop", "type": "assistant", "finish": "stop",
+             "content": [{"type": "text", "text": "continuation OC-TEST COMPLETE"}]},
+        ])
+        session["active"] = False
+        session["info"]["outcome"] = "succeeded"
+        session["messages"].append({"id": "idle-final", "type": "idle", "outcome": "succeeded"})
+        self.assertEqual(self.queue.tick()["status"], "REVIEW_READY")
+        report = (self.root / "reports/agent_runs/OC-TEST/worker_report.md").read_text()
+        self.assertIn("first visible half\ncontinuation OC-TEST COMPLETE", report)
+
+    def test_old_response_and_reasoning_or_tool_payloads_are_excluded(self):
+        job = self.start_job()
+        session = self.client.sessions[job["session_id"]]
+        session["messages"][0:0] = [
+            {"id": "old-assistant", "type": "assistant", "finish": "stop",
+             "content": [{"type": "text", "text": "OLD RESPONSE TEXT"}]},
+            {"id": "old-idle", "type": "idle", "outcome": "succeeded"},
+        ]
+        session["messages"].extend([
+            {"id": "assistant-reasoning", "type": "assistant", "finish": "stop",
+             "content": [{"type": "reasoning", "text": "PRIVATE REASONING"}]},
+            {"id": "assistant-tools", "type": "assistant",
+             "content": [{"type": "tool", "name": "read", "text": "TOOL PAYLOAD",
+                          "state": {"status": "completed"}}]},
+            {"id": "assistant-final", "type": "assistant", "finish": "stop",
+             "content": [{"type": "text", "text": "current visible response OC-TEST COMPLETE"}]},
+            {"id": "idle-final", "type": "idle", "outcome": "succeeded"},
+        ])
+        session["active"] = False
+        session["info"]["outcome"] = "succeeded"
+        self.assertEqual(self.queue.tick()["status"], "REVIEW_READY")
+        report = (self.root / "reports/agent_runs/OC-TEST/worker_report.md").read_text()
+        self.assertIn("current visible response OC-TEST COMPLETE", report)
+        for excluded in ("OLD RESPONSE TEXT", "PRIVATE REASONING", "TOOL PAYLOAD"):
+            self.assertNotIn(excluded, report)
+
+    def test_earlier_stop_does_not_excuse_incomplete_terminal_response(self):
+        job = self.start_job()
+        session = self.client.sessions[job["session_id"]]
+        session["messages"].extend([
+            {"id": "assistant-early-stop", "type": "assistant", "finish": "stop",
+             "content": [{"type": "text", "text": "earlier reply OC-TEST COMPLETE"}]},
+            {"id": "assistant-length", "type": "assistant", "finish": "length",
+             "content": [{"type": "text", "text": "later truncated tail"}]},
+            {"id": "idle-final", "type": "idle", "outcome": "succeeded"},
+        ])
+        session["active"] = False
+        session["info"]["outcome"] = "succeeded"
+        self.assertEqual(self.queue.tick()["status"], "FAILED")
+        with self.assertRaises(QueueError):
+            self.queue.review(job["id"], "accepted", "Cannot accept incomplete terminal output")
+
+    def test_marker_with_unsuccessful_idle_never_reaches_review(self):
+        job = self.start_job()
+        self.client.finish(job["session_id"], outcome="interrupted")
+        self.assertEqual(self.queue.tick()["status"], "FAILED")
+        self.assertNotEqual(self.queue.get(job["id"])["status"], "REVIEW_READY")
+
     def test_missing_marker_and_truncated_reply_fail(self):
         for finish, text in [("stop", "not complete"), ("length", "OC-TEST COMPLETE")]:
             with self.subTest(finish=finish):

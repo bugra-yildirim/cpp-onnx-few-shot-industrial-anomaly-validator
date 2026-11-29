@@ -61,16 +61,17 @@ It is PROPOSED for user discussion, not a phase/scope change or an authorized
 implementation plan. OC-003 read-only critique was recovered in full and assessed.
 DeepSeek v4.1 remains preferred; independent reading can accompany controller
 analysis, while the installed queue retains one executor and no concurrent writes.
-Fix the recorded report-collection omission before a writing trial. Do not start
-WP0.3 implementation or alter WSL settings from this planning session alone.
+Finish the recorded report-collection correction before further project writing.
+Do not start WP0.3 implementation or alter WSL settings from planning alone.
 
 ## Phase 0 trial preparation
 
 The user requested preparation to resume Phase 0 and place the short trial there.
-Read `docs/planning/PHASE_00_EXECUTION_PLAN.md`. OC-004 report-collector fix has
-bounded prompt/JSON files under `tasks/`; it has NOT been enqueued or implemented.
-The next dispatch is a two-file host tooling trial, with independent acceptance,
-followed by the Linux readiness/WP0.3 sequence and user-first learning contract.
+Read `docs/planning/PHASE_00_EXECUTION_PLAN.md`. The user subsequently authorized
+execution. OC-004 made bounded edits and passed 28 tests, but independent 7/9
+oracle evidence requires revision. See its controller_validation.md and OC-005
+contract. Resume the two-file host correction/review, then Linux readiness/WP0.3
+and the user-first learning contract. Restart the watcher to load updated code.
 This preparation does not accept every general-roadmap proposal or authorize
 boot repair/restart. Keep application, host-tool and learning evidence separate.
 

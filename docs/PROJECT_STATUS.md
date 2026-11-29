@@ -79,8 +79,11 @@ task contracts, ignored state, launcher and 24 host tests are installed. OC-002
 passed live enqueue -> background execution -> REVIEW_READY -> independent
 ACCEPTED with no source changes or duplicate generation. State survived watcher
 restart. See [installation evidence](../reports/agent_runs/OC-002/installation.json).
-Scoped writing is fixture-tested but not live-tested. Automatic review is not
-installed. Host tooling does not complete WP0.6/0.7/0.8 or resolve WSL.
+OC-004 subsequently exercised live two-file editing. Its 28 tests passed, but
+independent acceptance found two terminal-response edge failures: REVISION_REQUIRED.
+See [validation](../reports/agent_runs/OC-004/controller_validation.md). OC-005 is
+the bounded correction contract. Automatic review is not installed. Host tooling
+does not complete WP0.6/0.7/0.8 or resolve WSL.
 
 ## Planning discussion (not implementation authorization)
 
@@ -92,17 +95,17 @@ was delegated. The draft distinguishes decisions needed now from measurements
 deliberately deferred to later phases. WP0.3 remains the candidate first project
 trial, with Linux acceptance/learning still explicit.
 
-Before a writing trial, address OC-REPORT-001 in ERROR_LEDGER: the stop-only
-collector omitted earlier length-truncated response text. Full OC-003 text was
-recovered for controller review; no implementation fix was made during planning.
+OC-REPORT-001 is PARTIAL after OC-004: continuation text is retained, but terminal
+selection requires correction. Full OC-003 text remains preserved. No bug/phase
+closure is claimed before OC-005 independent acceptance.
 
 ## Resume sequence
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
-files are prepared but **NOT ENQUEUED**. No source fix or new test run occurred
-in preparation. First run the bounded host coordinator fix/review; then resume
-the Linux-dependent project sequence below. Current gates and boot authorization
+files were prepared and then explicitly executed at the user's request. OC-004
+is REVISION_REQUIRED; complete the OC-005 host tooling correction/review first,
+then resume the Linux-dependent sequence below. Gates and boot authorization
 remain unchanged.
 
 1. Coordinate pending boot repair and restart with the user. Diagnosed setting:

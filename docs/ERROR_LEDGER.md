@@ -32,3 +32,9 @@ fixture and collect all relevant final-response text after our prompt while stil
 requiring a successful terminal reply/marker. Avoid accidentally collecting old
 task replies, reasoning or treating an unfinished length-only output as complete.
 No code/test fix in this planning discussion; no automatic acceptance was bypassed.
+
+Execution update: OC-004 retained continuation text and added four regressions;
+28 tests pass independently. Status now PARTIAL, not resolved: controller oracle
+passes 7/9 because terminal selection ignores textless assistant messages.
+See `reports/agent_runs/OC-004/controller_validation.md`. OC-005 requires actual
+terminal-assistant validation and two permanent regressions before acceptance.
