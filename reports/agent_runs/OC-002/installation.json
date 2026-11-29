@@ -1,0 +1,70 @@
+{
+  "recorded_at_utc": "2026-11-29T19:39:13.026165+00:00",
+  "scope": "Installed project-local host coordinator, not model runtime or phase closure",
+  "unit_tests": {
+    "command": "python -X utf8 -m unittest discover -s tests/coordination -v",
+    "tests_run": 24,
+    "failures": 0,
+    "errors": 0,
+    "observed_result": "PASS",
+    "uses_provider": false,
+    "long_delay_test": "Virtual-clock fixture; real ten-minute delay not forced",
+    "output_file": "coordinator_tests.txt"
+  },
+  "live_smoke": {
+    "task": "OC-002",
+    "session_id": "ses_20bce93d559c4792a03aef3461396729",
+    "message_id": "msg_c58e3b945de648c7ae77cbfaf24c4db6",
+    "server_outcome": "succeeded",
+    "controller_verdict": "ACCEPTED",
+    "location": {
+      "directory": "D:\\Github\\PromptAD_Lite"
+    },
+    "user_messages": 1,
+    "tool_calls": 0,
+    "changes": {
+      "changed_files": [],
+      "outside_allowed_paths": [],
+      "git_metadata_changes": []
+    },
+    "elapsed_to_collection_seconds": 31.168
+  },
+  "recovery_checks": {
+    "duplicate_enqueue_same_session": true,
+    "watcher_stop_start_preserved_accepted_job": true,
+    "no_duplicate_prompt_on_restart": true,
+    "native_api_reachable": true
+  },
+  "local_runtime": ".agent_state/ (ignored; no credentials copied)",
+  "limits": {
+    "schema_version": 1,
+    "model": {
+      "providerID": "evren",
+      "id": "deepseek-v4.1-flash",
+      "variant": "default"
+    },
+    "poll_seconds": 30,
+    "rpc_timeout_seconds": 25,
+    "soft_deadline_seconds": 600,
+    "hard_deadline_seconds": 1800,
+    "max_tool_calls": 24
+  },
+  "source_sha256": {
+    "scripts/opencode_coordinator.py": "e0afcf6198f898775b0c791857fea8bfd692dc2d81d30355020b0e7148ea2407",
+    "scripts/agent_queue.ps1": "a0f6991d67a67d0a8e6adebe7a36ca0cb8b556b83ba1e4bd7e172fb5b6311d6f",
+    "configs/opencode-coordinator.json": "d2330c6275c4f05cfebf42b6ae91e8b0680f0f4d59dc797a0ffda39266c7f76c",
+    "tests/coordination/test_opencode_coordinator.py": "9bec571eba1ff5135c57b4d58205deff2243ae46f06efeebb437bc661bd381ba"
+  },
+  "limits_of_verification": [
+    "Live writing worker not exercised; scoped edits fixture-tested",
+    "No application pytest/Ruff/CMake/CTest/WSL/CI run",
+    "Automatic reasoning/review not installed",
+    "Permissions/diff checks are not a full OS sandbox"
+  ],
+  "os_boot_changes": false,
+  "dependency_installs": false,
+  "upstream_source_changes": false,
+  "remote_push_merge_release": false,
+  "coordinator_source_at_live_dispatch_sha256": "c25ec1caba4e4d63d148ba7148ac2b6e7452912d53c648215d47051eb43c5b1c",
+  "source_verification_note": "Final source hashes above; live dispatch source hash separately recorded. Final additions (frozen job settings and path-policy refinements) verified by deterministic regression tests."
+}

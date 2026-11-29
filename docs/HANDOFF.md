@@ -47,8 +47,12 @@ An authorized read-only OC-001 trial succeeded in a dedicated correctly located
 OpenCode Plan session using the user's existing Evren model. Read
 `docs/AGENT_WORKFLOW.md` and `reports/agent_runs/OC-001/controller_review.md` before
 reusing that route. The user reports responses may take ten minutes; short status
-waits must not cancel jobs. Durable task queue/automatic review is proposed only.
-No critical implementation, runtime check or Learning Gate was completed.
+waits must not cancel jobs. The user then authorized installing the task queue:
+`scripts/agent_queue.ps1 status` is its entry point. State is local/ignored under
+`.agent_state/`; the watcher is explicitly started and reports are versioned.
+OC-002 was independently ACCEPTED; 24 host tests pass. Read ADR-0002 and the
+workflow before enqueueing new tasks. Automatic review is not installed.
+No critical implementation, application runtime check or Learning Gate was completed.
 
 ## End-of-session duty
 

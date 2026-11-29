@@ -49,6 +49,13 @@ Start Ubuntu with `wsl -d Ubuntu` from Windows. Record unexpected status or
 interpreter mismatch. Do not overwrite historical environment evidence by running
 the known-defective audit before reviewing its failure/output handling.
 
+## Project-local agent queue
+
+Use `scripts/agent_queue.ps1 status`, `start`, `stop`, and `doctor` for the installed
+host coordinator. Read [AGENT_WORKFLOW](AGENT_WORKFLOW.md) before defining/enqueueing
+tasks. Runtime state is ignored in `.agent_state/`; final reports are versioned.
+This tool reuses host Python and OpenCode, not the Linux repro interpreter.
+
 ## Filesystem and Git
 
 Windows source storage enables agent/editor access. Dataset/build/cache I/O stays

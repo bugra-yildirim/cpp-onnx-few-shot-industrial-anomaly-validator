@@ -1,99 +1,122 @@
-# Codex / OpenCode workflow
+# Project-local OpenCode coordinator
 
-Updated: 2026-11-29. **Read-only pilot verified; durable queue/coordinator proposed,
-not implemented or enabled.** This is not authorization for unattended delegation.
+Installed: 2026-11-29, for this PromptAD-Lite checkout. The user authorized this
+setup; individual jobs still need an explicit controller-authored task. Workers
+never accept, commit, push or merge their own work or change OS settings.
 
-## Proven connection
+## Components
 
-Installed OpenCode v2.4.2 supports structured API calls through its own CLI. The
-controller can create a session, submit a task, wait/read status, retrieve final
-output and review the repository. This uses the existing local desktop server
-and existing provider connection; no custom MCP server or credential copying was
-needed. [OC-001 evidence](../reports/agent_runs/OC-001/controller_review.md).
+| Path | Purpose |
+|---|---|
+| `scripts/opencode_coordinator.py` | Standard-library queue, dispatch, monitoring and review |
+| `scripts/agent_queue.ps1` | Windows launcher with hidden background start/status/stop |
+| `configs/opencode-coordinator.json` | Versioned model, timing and call ceilings |
+| `tasks/*.json` + `tasks/*.md` | Versioned machine permission contract + worker prompt |
+| `.agent_state/` | Ignored atomic job state, locks, heartbeat and logs |
+| `reports/agent_runs/<id>/` | Worker evidence and independent controller verdict |
+| `tests/coordination/` | Host tooling verification, separate from application tests |
 
-The existing user PromptAD review used `evren/deepseek-v4.1-flash`. The pilot used
-that same model with `plan`, explicit repository location and restricted session
-permissions. Passing this trial establishes read-only delegation, not arbitrary
-implementation reliability or automatic acceptance.
+Requires host Python 3.10+, Git and the existing native OpenCode CLI/server/provider.
+No packages, new provider credentials or custom MCP server are installed. Native
+CLI discovery checks PATH and the desktop CLI under APPDATA. Override with
+`PROMPTAD_OPENCODE_CLI` or Python CLI `--cli`; shell .cmd/.bat shims are rejected.
+Model: the user's existing `evren/deepseek-v4.1-flash`.
+This Windows host tooling does not change the WSL application execution decision.
 
-## Proposed async design for slow provider responses
+## Commands (PowerShell, repository root)
 
-The user reports that Evren responses sometimes take about ten minutes. Keep one
-active executor per repository and persist task state instead of tying correctness
-to a short foreground connection. OpenCode already owns durable sessions; a small
-local coordinator can manage the queue and status files without adding a database,
-custom MCP server or large orchestration framework initially.
-
-Suggested future structure:
-
-```text
-tasks/<task-id>.md                 # goal, baseline, allowed paths, tests, stop rules
-tasks/state/<task-id>.json         # state, session/message IDs, timestamps, budgets
-reports/agent_runs/<task-id>/      # final answer, tool/test evidence, controller verdict
+```powershell
+.\scripts\agent_queue.ps1 doctor
+.\scripts\agent_queue.ps1 status
+.\scripts\agent_queue.ps1 start
+.\scripts\agent_queue.ps1 enqueue tasks/OC-003.json
+.\scripts\agent_queue.ps1 review OC-003 accepted --note 'Actual independent checks/results'
+.\scripts\agent_queue.ps1 stop
 ```
 
-Suggested state machine:
+OC-003 is an example: create its JSON/prompt from TEMPLATE first. `start` verifies
+readiness and an OS lock prevents duplicate runners. No Windows service, scheduled
+task or login-startup entry is registered. Use `start` after a machine restart.
+`stop` stops the watcher, not an already submitted OpenCode worker. A later start
+resumes saved session/message IDs. Direct Python equivalents:
 
-`QUEUED -> RUNNING -> REVIEW_READY -> ACCEPTED | REVISION_REQUIRED`
+```powershell
+python -X utf8 scripts/opencode_coordinator.py run
+python -X utf8 scripts/opencode_coordinator.py run --watch
+python -X utf8 scripts/opencode_coordinator.py cancel OC-003
+```
 
-Failures are explicit: `BLOCKED`, `FAILED`, `TIMED_OUT`. A quiet period waiting for
-a slow response is not itself failure. No task is DONE only because its prompt
-was queued or its worker says it finished.
+`run` performs one bounded poll; `run --watch` keeps watching. Explicit cancel
+requests interruption and preserves source changes. Unknown remote state remains
+blocking. Finished reports cannot be cancelled/overwritten. Inspect FAILED,
+BLOCKED or TIMED_OUT evidence, then use `review ID revision_required --note 'reason'`
+once remote execution is known stopped. Corrective work needs a new task ID.
 
-Proposed starting time policy, pending implementation/measurement:
+## States, timing and recovery
 
-- Poll/wait calls: 30-60 seconds, returning control without cancelling the job.
-- Quiet provider delay: log last observed activity, do not claim its internal cause.
-- Soft job threshold: 10 minutes, status observation rather than automatic restart.
-- Hard job deadline: 30 minutes initially, with an explicit resumable outcome.
-- Do not retry merely because a response is slow; preserve session/message IDs
-  and check completion before any retry to avoid duplicate work or charges.
-- Allow one controlled corrective retry for a diagnosed configuration error;
-  persist total calls/time and the reason. Auth/permissions need user attention
-  when the authorized scope cannot resolve them.
+`QUEUED -> DISPATCHING -> RUNNING -> REVIEW_READY -> ACCEPTED | REVISION_REQUIRED`
 
-These are proposed controller defaults, not measured service guarantees. Changes
-to time/budget/provider policy should be recorded with evidence.
+Only one executor runs. Pending review or uncertain remote activity blocks the
+next dispatch. Job/session/message IDs are saved BEFORE side effects; uncertain
+submission retries reuse the same IDs through OpenCode's idempotent API. Running
+jobs are polled, never re-prompted due to slowness. Changed duplicate IDs and
+historical report ID reuse are rejected. State uses atomic JSON replacement.
 
-## Roles and execution contract
+- Status poll: 30 seconds; local RPC timeout: 25 seconds.
+- Soft threshold: ten minutes, warning only; total job deadline: 30 minutes.
+- Total tool ceiling: 24; task contracts can lower time/call ceilings.
+- Transport errors preserve IDs/state. Model failures require review; no automatic
+  generation retry. Hard deadlines/budget excess request interruption and record
+  whether remote activity might remain. An uncertain remote lease is not released.
 
-Codex/controller: break work into bounded meaningful packages, define acceptance,
-dispatch, independently inspect diff/tests, record verdict and update status.
-OpenCode/executor: carry out only its scoped task and return evidence. Plan for
-inspection; later Build sessions need explicit path/command limits. One writer at
-a time, with a known baseline and no automatic commit/push/merge by the worker.
+These limits accommodate reported ten-minute responses, not measured latency
+guarantees. Local polling/heartbeat does not send new model prompts. Explicit
+time/tool limits are checked at polling boundaries, so running work may overshoot
+between checks or while an interruption RPC is in flight; they are not provider-side
+token/cost caps. Unconfirmed interruption retains the remote lease. Explicit
+location.directory selects this checkout. Completion requires our message's idle
+event, successful final response, marker and source-scope check, not stale outcome
+metadata or a queued acknowledgement.
 
-Every task should include goal/non-goals, starting HEAD, allowed changes, actual
-verification commands, required evidence, output limits, time/step budget and stop
-conditions. Keep one session for related work within a WP; create a clean session
-with a short handoff when scope changes. Avoid repeated whole-project audits and
-tiny model jobs for checks that deterministic local tools can perform directly.
+## Task contract and scope
 
-Critical algorithms, contracts and debugging remain user-first. Delegation does
-not pass a Learning Gate. Agent-led critical implementation needs explicit scope
-and separate learning-debt evidence; mastery is not inferred from working code.
+Copy `tasks/TEMPLATE.md` and `tasks/TEMPLATE.json.example` to a new ID. Fields:
+schema version, ID, prompt path, baseline, read/write paths, exact shell commands,
+completion marker and optional lower deadline/tool ceiling. `baseline: current`
+resolves to an explicit HEAD on enqueue. HEAD drift blocks dispatch. Writing jobs
+require a clean reviewed tree; preserve user work instead of cleaning/stashing it.
 
-## Compatibility learned in the pilot
+Paths are exact repo-relative files or subtrees ending in `/**`. Absolute/traversal
+paths, Git internals, runtime state, upstream writes and symlink escapes are rejected.
+Specific upstream source reads may be granted for reference analysis.
+Plan is used for read-only jobs; write allowlists select Build. Edit/shell access
+must be explicit. Shell rules are literal single-line commands without glob
+metacharacters. Search, subagents and network remain denied by default; supply
+the relevant known paths. Keep a narrow AGENTS.md read tool exposed: this provider
+rejected an empty tools array in OC-001.
 
-- Specify `location.directory` on creation; the server default can be the user's
-  home or Default Project rather than the terminal's intended repository.
-- Tested read permissions use repo-relative resources such as `docs/**`, not
-  unverified absolute Windows path patterns.
-- Preserve at least a narrow read tool for this provider: an empty tools array
-  failed with HTTP 400 in the pilot. Do not remove restrictions broadly to fix it.
-- Prompt submission acknowledges queuing, not completion. Use actual idle/latest
-  messages plus a task marker; stale `interrupted` metadata was visible while a
-  resumed job was active.
-- Inspect the worker's real tool output and diff; do not accept a report alone.
-  Raw exports/reasoning stay ignored under `tmp/`; retain selected final evidence.
+Permissions/hash checks are defense in depth, not a full OS sandbox. Hashes cover
+tracked/nonignored files and pinned upstream. Ignored generated files and arbitrary
+effects of an authorized shell command are not fully sandboxed. Review exact
+commands. Unexpected changes are preserved and blocked, never reset. Reports
+retain final text/tool statuses, not raw reasoning. Common credential patterns are
+redacted; that is not a complete secret scanner.
 
-## Automation boundary
+## Evidence and boundaries
 
-This active Codex chat can dispatch and observe tasks. It is not automatically
-woken by an external OpenCode completion after ending its turn. Always-on dispatch
-or automatic review would need a separate local coordinator process and an
-explicit review mechanism. A first queue version can simply mark REVIEW_READY for
-review here; fully autonomous review is a later separately validated addition.
+24 deterministic host tests cover lost ACK/duplicate IDs, restart, slow responses,
+RPC errors, stale completion, locks, path/scope, deadlines/budgets, atomic state and
+manual acceptance. Run `python -X utf8 -m unittest discover -s tests/coordination -v`.
 
-Official interfaces: [OpenCode API](https://opencode.ai/docs/api/),
-[CLI](https://opencode.ai/docs/cli/), [agents](https://opencode.ai/docs/agents/).
+OC-002 live smoke passed enqueue -> background worker -> REVIEW_READY -> independent
+ACCEPTED, with no source changes or duplicate generation. Stop/start and duplicate
+enqueue preserved the job. See [installation evidence](../reports/agent_runs/OC-002/installation.json).
+Live scoped editing remains untested; mutation/permission behavior is fixture-tested.
+No WSL/model runtime/CI or Learning Gate is passed by these host checks.
+
+This chat can author/review tasks but is not automatically woken after ending a
+turn. The watcher continues and marks REVIEW_READY; automatic Codex reasoning/
+review is not installed. Critical implementation remains user-first. See ADR-0002.
+
+Interfaces: [API](https://opencode.ai/docs/api/), [CLI](https://opencode.ai/docs/cli/),
+[agents](https://opencode.ai/docs/agents/). Earlier [OC-001 evidence](../reports/agent_runs/OC-001/controller_review.md).

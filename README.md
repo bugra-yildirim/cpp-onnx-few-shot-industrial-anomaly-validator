@@ -15,6 +15,7 @@ safety-critical or certification claim is made.
 - [Current project status](docs/PROJECT_STATUS.md) - single current progress record
 - [Resume handoff](docs/HANDOFF.md)
 - [Workspace and execution guide](docs/WORKSPACE.md)
+- [Installed OpenCode task queue](docs/AGENT_WORKFLOW.md)
 - [Documentation index](docs/README.md)
 
 ## Workspace and current phase

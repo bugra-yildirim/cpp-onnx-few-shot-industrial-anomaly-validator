@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "OC-003",
+  "prompt_file": "tasks/OC-003.md",
+  "baseline": "current",
+  "read_paths": ["AGENTS.md", "docs/**"],
+  "write_paths": [],
+  "shell_commands": [],
+  "completion_marker": "OC-003 COMPLETE",
+  "max_tool_calls": 12
+}

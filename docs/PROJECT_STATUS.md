@@ -72,8 +72,15 @@ delegation, deterministic probe comparison and final-report retrieval, with no
 worker source changes. Overall verdict: PASS WITH LIMITATIONS (permission-path
 refinement, empty-tools provider compatibility, latency and aggregate call budget).
 See [controller review](../reports/agent_runs/OC-001/controller_review.md) and
-[workflow proposal](AGENT_WORKFLOW.md). Durable async queue/coordinator and scoped
-source editing are not implemented/tested by this pilot. Phase/gate states stay.
+[workflow](AGENT_WORKFLOW.md). Phase/gate states stay unchanged.
+
+The user subsequently authorized installation. The project-local coordinator,
+task contracts, ignored state, launcher and 24 host tests are installed. OC-002
+passed live enqueue -> background execution -> REVIEW_READY -> independent
+ACCEPTED with no source changes or duplicate generation. State survived watcher
+restart. See [installation evidence](../reports/agent_runs/OC-002/installation.json).
+Scoped writing is fixture-tested but not live-tested. Automatic review is not
+installed. Host tooling does not complete WP0.6/0.7/0.8 or resolve WSL.
 
 ## Resume sequence
 

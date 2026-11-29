@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "model": {"providerID": "evren", "id": "deepseek-v4.1-flash", "variant": "default"},
+  "poll_seconds": 30,
+  "rpc_timeout_seconds": 25,
+  "soft_deadline_seconds": 600,
+  "hard_deadline_seconds": 1800,
+  "max_tool_calls": 24
+}

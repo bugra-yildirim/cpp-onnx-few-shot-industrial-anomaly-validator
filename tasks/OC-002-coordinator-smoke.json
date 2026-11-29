@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "id": "OC-002",
+  "prompt_file": "tasks/OC-002-coordinator-smoke.md",
+  "baseline": "current",
+  "read_paths": ["AGENTS.md", "docs/**"],
+  "write_paths": [],
+  "shell_commands": [],
+  "completion_marker": "OC-002 COMPLETE",
+  "max_tool_calls": 12
+}

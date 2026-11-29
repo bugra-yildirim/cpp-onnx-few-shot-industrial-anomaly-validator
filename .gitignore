@@ -29,3 +29,6 @@ CMakeUserPresets.json
 # Host recovery snapshots and generated previews; never a development checkout
 /tmp/
 /output/
+
+# Project-local coordinator runtime state, locks and logs
+/.agent_state/

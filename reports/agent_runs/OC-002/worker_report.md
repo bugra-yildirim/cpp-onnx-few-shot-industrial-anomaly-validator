@@ -1,0 +1,1 @@
+OC-002 görevini D:\Github\PromptAD_Lite kapsamında onaylıyorum. Bu worker kendi sonucunu kabul etmez; sonrasında controller incelemesi yapılacaktır. Bu smoke test kapsamında hiçbir kaynak düzenlemesi, çalışma zamanı testi, işletim sistemi değişikliği veya öğrenme değerlendirmesi yapılmadı. OC-002 COMPLETE

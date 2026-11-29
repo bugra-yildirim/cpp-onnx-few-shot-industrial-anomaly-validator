@@ -1,0 +1,19 @@
+{
+  "id": "OC-002",
+  "baseline_head": "312c4fa6cb4c8228ca7d4ac81141b91ceadbc44d",
+  "session_id": "ses_20bce93d559c4792a03aef3461396729",
+  "message_id": "msg_c58e3b945de648c7ae77cbfaf24c4db6",
+  "status": "REVIEW_READY",
+  "started_at": 1795980633.7764516,
+  "updated_at": 1795980664.944216,
+  "server_outcome": "succeeded",
+  "tool_calls": 0,
+  "changes": {
+    "changed_files": [],
+    "outside_allowed_paths": [],
+    "git_metadata_changes": []
+  },
+  "last_error": null,
+  "tools": [],
+  "scope": "Worker evidence only; not controller acceptance or project gate evidence"
+}
