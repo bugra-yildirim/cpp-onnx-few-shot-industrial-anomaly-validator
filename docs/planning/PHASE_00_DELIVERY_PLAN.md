@@ -1,9 +1,10 @@
 # Remaining Phase 0 delivery plan v1
 
 Date: 2026-11-30 (Europe/Istanbul).
-Status: **PROPOSED - AWAITING USER APPROVAL**.
-Authority for this session: plan and documentation only. No implementation task,
-package installation, experiment or worker dispatch is authorized by this file.
+Status: **D1 APPROVED FOR EXECUTION** on 2026-11-30.
+Authority: user accepted the proposal and instructed completing the first package.
+Current execution is limited to D1. D2-D6 remain the subsequent roadmap, not work
+to start in this package. Approval does not remove user-first learning duties.
 
 ## Objective and scope
 
@@ -160,10 +161,12 @@ risks/deviations and learning evidence. Existing 30 host tests do not replace
 application Python/C++ smoke. Phase 0 remains IN_PROGRESS until its gates and
 Master review are complete; a checkpoint/tag is not fabricated from file presence.
 
-Requested approval: staged local implementation of D1-D5 and preparation of D6,
+Original requested approval: staged local implementation of D1-D5 and preparation of D6,
 including the minimal audited tooling additions above. Routine in-scope fixes,
 tests and local commits need no repeated approval. User learning interaction is
 still required. Push/merge/publication, unrelated OS changes, Phase 1 experiments
 and Phase 0 closure/tag remain subject to their separate concrete review or
-authorization. This session itself performs documentation only; no new job is
-enqueued and the watcher stays stopped.
+authorization. The original planning session performed documentation only.
+Subsequent user instruction now starts D1: fixture scaffolding may proceed while
+the controller requests the user prediction/attempt; critical implementation waits
+for that interaction. OC-006 is bounded to test scaffolding, not the verifier.

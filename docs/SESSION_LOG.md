@@ -225,3 +225,13 @@ Planning verification: local Markdown links resolved, diff whitespace check
 passed, tracked changes were documentation only, and future D1 source/test files
 remain absent. Queue status confirmed watcher stopped and no active new task.
 No implementation test command was run or reported as passing.
+
+## 2026-11-30 - Start approved D1 with user-first step and fixture preparation
+
+User accepted the plan and instructed completing the first package. Rechecked
+clean parent/upstream; pin unchanged. Recorded D1 approval without starting later
+deliveries. Requested two predictions and a small Git-result classification
+attempt; no user evidence or learning score exists yet. Authored OC-006 scoped
+to one test/fixture file, with Linux stdlib/Git tests and no critical verifier
+implementation while awaiting the interaction. No installation/remote write or
+real upstream change is included. Queue submission follows this clean checkpoint.

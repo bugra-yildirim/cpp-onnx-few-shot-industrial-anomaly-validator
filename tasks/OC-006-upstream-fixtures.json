@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "OC-006",
+  "prompt_file": "tasks/OC-006-upstream-fixtures.md",
+  "baseline": "current",
+  "read_paths": [
+    "AGENTS.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/HANDOFF.md",
+    "docs/adr/0001-windows-workspace-wsl-execution.md",
+    "docs/WORKSPACE.md",
+    "docs/UPSTREAM.md",
+    "docs/coding_standard.md",
+    "docs/planning/PHASE_00_DELIVERY_PLAN.md",
+    "recovery/NEXT_WORK_PACKAGE.md",
+    ".gitmodules",
+    "tests/foundation/test_verify_upstream.py"
+  ],
+  "write_paths": ["tests/foundation/test_verify_upstream.py"],
+  "shell_commands": [
+    "wsl.exe -d Ubuntu --exec /home/halit/miniforge3/envs/promptad-repro/bin/python -B -m unittest discover -s /mnt/d/Github/PromptAD_Lite/tests/foundation -p test_verify_upstream.py -v",
+    "wsl.exe -d Ubuntu --exec /home/halit/miniforge3/envs/promptad-repro/bin/python -B -m unittest discover -s /mnt/d/Github/PromptAD_Lite/tests/foundation -p test_verify_upstream.py -k GitFixtureTests -v"
+  ],
+  "completion_marker": "OC-006 COMPLETE",
+  "max_tool_calls": 24,
+  "hard_deadline_seconds": 1800
+}

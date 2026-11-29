@@ -43,12 +43,12 @@ Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; compl
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
 Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
 
-Latest request: design the remaining-work plan; production starts only after
-user approval. `docs/planning/PHASE_00_DELIVERY_PLAN.md` v1 is PROPOSED, not
-approved. Await that approval before D1 implementation/installation/dispatch.
-The watcher remains stopped. Approval scope proposed there is staged local
-Phase 0 work with learning interaction; remote writes and phase transition remain
-separately bounded. Do not infer plan approval from this handoff's existence.
+Latest request: the user accepted the plan and instructed completing the first
+package D1/WP0.3. A short user prediction/function attempt has been requested;
+learning remains pending. OC-006 may prepare offline Git fixtures/tests only;
+do not implement the critical verifier before the user-first interaction. See
+docs/planning/PHASE_00_DELIVERY_PLAN.md and recovery/NEXT_WORK_PACKAGE.md. No later
+delivery, installation, remote write or phase transition belongs to this package.
 
 ## Learning and verification
 
