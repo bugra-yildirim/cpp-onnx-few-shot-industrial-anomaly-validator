@@ -43,12 +43,18 @@ Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; compl
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
 Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
 
-Latest request: the user accepted the plan and instructed completing the first
-package D1/WP0.3. A short user prediction/function attempt has been requested;
-learning remains pending. OC-006 may prepare offline Git fixtures/tests only;
-do not implement the critical verifier before the user-first interaction. See
-docs/planning/PHASE_00_DELIVERY_PLAN.md and recovery/NEXT_WORK_PACKAGE.md. No later
-delivery, installation, remote write or phase transition belongs to this package.
+Latest request: PAUSE and tidy the session. OC-006 was explicitly interrupted;
+remote_may_be_active is false and watcher is stopped. No verifier or test file
+was produced. The queue's BLOCKED means cancellation/review, not a new environment
+failure. See reports/agent_runs/OC-006/controller_review.md and its retained draft
+oracle/real Git identity evidence. Do not start another job until explicit resume.
+
+D1 approval persists. The user subsequently delegated engineering judgment;
+agent-led verifier implementation is authorized on resume without repeating the
+learning-permission question. Learning evidence/debt remains PENDING, with no
+scores or claimed user attempt. Review cancellation, then use a new task ID/clean
+baseline for actual verifier plus fixtures. No later delivery, installation,
+remote write or phase transition belongs to this package.
 
 ## Learning and verification
 

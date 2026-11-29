@@ -1,0 +1,22 @@
+{
+  "gitlink": {
+    "exit_code": 0,
+    "stdout": "160000 commit 0f86ce0dc1ed59007d51348d8d566aed31360cf9\tthird_party/PromptAD",
+    "stderr": ""
+  },
+  "registration": {
+    "exit_code": 0,
+    "stdout": "third_party/PromptAD",
+    "stderr": ""
+  },
+  "upstream_root": {
+    "exit_code": 0,
+    "stdout": "/mnt/d/Github/PromptAD_Lite/third_party/PromptAD",
+    "stderr": ""
+  },
+  "superproject": {
+    "exit_code": 0,
+    "stdout": "/mnt/d/Github/PromptAD_Lite",
+    "stderr": ""
+  }
+}

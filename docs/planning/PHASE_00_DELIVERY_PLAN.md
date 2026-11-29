@@ -3,8 +3,9 @@
 Date: 2026-11-30 (Europe/Istanbul).
 Status: **D1 APPROVED FOR EXECUTION** on 2026-11-30.
 Authority: user accepted the proposal and instructed completing the first package.
-Current execution is limited to D1. D2-D6 remain the subsequent roadmap, not work
-to start in this package. Approval does not remove user-first learning duties.
+Current execution is limited to D1 and is now PAUSED at the user's request.
+D2-D6 remain the subsequent roadmap, not work to start in this package.
+The user delegated engineering implementation; learning evidence remains pending.
 
 ## Objective and scope
 
@@ -167,6 +168,8 @@ tests and local commits need no repeated approval. User learning interaction is
 still required. Push/merge/publication, unrelated OS changes, Phase 1 experiments
 and Phase 0 closure/tag remain subject to their separate concrete review or
 authorization. The original planning session performed documentation only.
-Subsequent user instruction now starts D1: fixture scaffolding may proceed while
-the controller requests the user prediction/attempt; critical implementation waits
-for that interaction. OC-006 is bounded to test scaffolding, not the verifier.
+Subsequent instruction started D1. OC-006 was fixture-only; while it ran the user
+delegated agent-led engineering instead of submitting a learning attempt. On
+explicit resume, that delegation permits the verifier implementation, with
+learning debt still separate. OC-006 was then interrupted at the user's pause
+request with no source deliverable; review its stop record before a new task.

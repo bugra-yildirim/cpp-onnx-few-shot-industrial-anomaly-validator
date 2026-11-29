@@ -12,7 +12,8 @@ windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
-implementation_approval: D1/WP0.3 APPROVED 2026-11-30; user-first critical step pending
+implementation_approval: D1/WP0.3 APPROVED; user delegated agent-led engineering, learning assessment pending
+work_state: PAUSED at explicit user request; watcher stopped and remote OC-006 interrupted
 execution_blocker: none for WP0.3; remaining foundation checks are open
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
 windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
@@ -109,12 +110,16 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-The user approved proceeding with the first package, D1/WP0.3. Read
-[delivery plan v1](planning/PHASE_00_DELIVERY_PLAN.md) and the existing user-first
-contract. A short prediction/small implementation was requested; evidence is
-pending. OC-006 prepares only offline fixture/tests while awaiting that response.
-It must not implement the critical verifier or claim WP0.3/Learning PASS. Later
-deliveries are not part of this first-package execution.
+Work is PAUSED at the user's explicit request. OC-006 was interrupted, remote
+inactivity confirmed and watcher stopped; no source/test file was produced.
+Read [stop record](../reports/agent_runs/OC-006/controller_review.md). Wait for
+an explicit resume before coding or dispatching another job.
+
+The user approved D1/WP0.3 and then delegated implementation judgment rather than
+submitting the requested learning exercise. Agent-led engineering is authorized
+on resume; no repeated permission request for that choice is needed. Learning
+evidence/debt stays PENDING. Review the cancelled queue state and author a fresh
+task ID against a clean baseline. Later deliveries are outside this package.
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission

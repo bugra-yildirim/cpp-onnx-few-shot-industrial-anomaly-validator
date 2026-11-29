@@ -235,3 +235,22 @@ attempt; no user evidence or learning score exists yet. Authored OC-006 scoped
 to one test/fixture file, with Linux stdlib/Git tests and no critical verifier
 implementation while awaiting the interaction. No installation/remote write or
 real upstream change is included. Queue submission follows this clean checkpoint.
+
+## 2026-11-30 - D1 delegation update and user-requested pause
+
+While OC-006 was running, the user delegated engineering judgment instead of
+answering the learning exercise. Agent-led implementation on resume is authorized;
+learning remains PENDING, no user attempt/mastery recorded. Prepared an independent
+12-case black-box oracle draft and read-only real Git identity reference while
+waiting. The draft was not executed because the verifier does not exist.
+
+User then explicitly requested pausing and tidying. Stopped the watcher and
+cancelled OC-006; remote inactivity confirmed. At cancellation: 656.85 seconds,
+8 read calls, zero RPC errors, no source changes or Git metadata drift. Three
+reads completed, four permission-denied directory/wrong-path reads, one absent
+future test read; no worker deliverable. Retained stop evidence, draft controller
+oracle and real identity output under reports/agent_runs/OC-006. Queue BLOCKED
+records explicit cancellation/review; it is not an environment/goal diagnosis.
+No tests, verifier or later work package completed. Wait for explicit resume,
+then review cancellation and issue a new bounded task without repeating the
+already delegated engineering authorization. Phase gates remain unchanged.

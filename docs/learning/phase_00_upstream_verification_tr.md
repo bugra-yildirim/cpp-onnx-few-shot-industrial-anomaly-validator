@@ -14,3 +14,9 @@ uygulanmasından önce şu mini alıştırma soruldu; henüz yanıt/deneme kayd�
 Yanıt beklerken yalnızca test/fixture iskeleti hazırlanabilir. Tam kritik çözüm
 verilmedi; kullanıcı kodu/yanıtı adına örnek kanıt üretilmedi. Explain/Trace/
 Implement/Debug, transfer ve sonraki cold recall değerlendirilmedi.
+
+Güncelleme: Kullanıcı “önerdiğinle devam et yetki sence” diyerek mühendislik
+uygulamasını devretti. Bu, kullanıcı denemesi veya mastery kanıtı değildir.
+Devam istendiğinde agent-led uygulama yapılabilir; öğrenme borcu/değerlendirmesi
+PENDING kalır. Aynı yetki tekrar sorulmaz. Sonrasında kullanıcı ara istedi;
+aktif fixture görevi durduruldu ve henüz verifier/test kodu oluşmadı.
