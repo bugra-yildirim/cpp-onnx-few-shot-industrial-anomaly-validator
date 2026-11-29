@@ -202,3 +202,26 @@ remain open. Marked startup defect/risk resolved, engineering gate PENDING rathe
 than startup-BLOCKED, and refreshed resume/workspace/trial records. WP0.3 remains
 the first missing implementation; user-first exercise and all learning gates
 are pending. No model training/inference, C++ smoke or CI was claimed.
+
+## 2026-11-30 - Remaining Phase 0 plan submitted for approval
+
+User requested a designed work plan and explicitly deferred production until
+approval. Read current records/source, Master Plan pages 11-12 and existing WP0.3
+contract. Prepared docs/planning/PHASE_00_DELIVERY_PLAN.md v1: D1 verifier, D2
+environment/audit, D3 Python foundation, D4 C++ loop, D5 CI/docs/snapshot and D6
+gate/R0 review. Specified D1 files, offline cases and Linux acceptance commands,
+user-first critical work, bounded DeepSeek execution and independent review.
+
+Proposed approval covers staged local D1-D5 and D6 preparation, with minimal
+audited pytest/Ruff/compiler/CMake additions. Preserve repro; no promptad-dev
+before baseline, no blind upgrades. Real CI and learning evidence remain required;
+remote writes and phase transition keep their separate authorization/review.
+Linked the plan in status/handoff/index, marked implementation approval PENDING
+and reconciled stale verification/draft readiness text with existing evidence.
+No code/tests/installations/experiments or worker dispatch occurred; queue remains
+stopped. This planning document is not its own execution authorization.
+
+Planning verification: local Markdown links resolved, diff whitespace check
+passed, tracked changes were documentation only, and future D1 source/test files
+remain absent. Queue status confirmed watcher stopped and no active new task.
+No implementation test command was run or reported as passing.

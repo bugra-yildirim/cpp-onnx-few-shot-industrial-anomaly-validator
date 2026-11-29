@@ -43,6 +43,13 @@ Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; compl
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
 Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
 
+Latest request: design the remaining-work plan; production starts only after
+user approval. `docs/planning/PHASE_00_DELIVERY_PLAN.md` v1 is PROPOSED, not
+approved. Await that approval before D1 implementation/installation/dispatch.
+The watcher remains stopped. Approval scope proposed there is staged local
+Phase 0 work with learning interaction; remote writes and phase transition remain
+separately bounded. Do not infer plan approval from this handoff's existence.
+
 ## Learning and verification
 
 Learning Gate PENDING; Explain/Trace/Implement/Debug unassessed. Critical logic

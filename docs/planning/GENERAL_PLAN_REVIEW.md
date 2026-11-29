@@ -4,6 +4,11 @@ Date: 2026-11-29. Status: **PROPOSED FOR USER DISCUSSION**.
 This reviews the existing Master Plan; it does not close a gate, start Phase 1,
 authorize implementation or replace the controlled source. ADR-0001/0002 remain.
 
+Historical discussion snapshot: WSL startup/import/CUDA readiness and the writing
+trial were subsequently verified. Model/data feasibility remains open. The current
+Phase 0 implementation proposal is [delivery plan v1](PHASE_00_DELIVERY_PLAN.md),
+awaiting explicit user approval; do not replay resolved prerequisites below.
+
 ## Purpose and deliverable
 
 Build an explainable, reproducible few-shot industrial anomaly-detection prototype:

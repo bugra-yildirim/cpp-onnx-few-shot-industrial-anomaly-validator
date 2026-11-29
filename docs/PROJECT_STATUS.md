@@ -12,6 +12,7 @@ windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
+implementation_approval: PENDING; Phase 0 delivery plan v1 presented for user approval
 execution_blocker: none for WP0.3; remaining foundation checks are open
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
 windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
@@ -107,6 +108,13 @@ initial OC-004 evidence remain preserved. This closes a host-tool defect, not
 the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
+
+The latest user request is planning only, with implementation after approval.
+Review [Phase 0 delivery plan v1](planning/PHASE_00_DELIVERY_PLAN.md) first.
+No new worker task, installation or implementation was launched in this planning
+session. Await plan approval, then start D1 with the existing user-first WP0.3
+contract. The remaining sequence below records dependencies, not permission to
+skip that approval or learning interaction.
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
