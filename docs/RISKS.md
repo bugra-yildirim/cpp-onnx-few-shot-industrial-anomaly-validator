@@ -5,7 +5,7 @@ later-phase parity/leakage/VRAM/security/release risks, which remain open.
 
 | ID | Risk / severity | Mitigation / evidence | Status / residual risk / revisit |
 |---|---|---|---|
-| R-ENV-01 | WSL unavailable / High | Approved Off-to-Auto applied/readback verified; preserve env/source; user restart pending | MITIGATING; no live runtime evidence until post-restart startup succeeds |
+| R-ENV-01 | WSL unavailable / High | Approved Off-to-Auto, restart, live WSL/shared-path/import/CUDA smoke passed | RESOLVED for startup; revisit if startup regresses; full env compatibility still pending |
 | R-REPRO-01 | Mixed pip/Conda package ownership / High | Conda setuptools 84 record vs installed 59.5 metadata; audit both managers before lock | OPEN; no blind reinstall; revisit during WP0.4/0.10 |
 | R-LEARN-01 | Agent-generated work not understood / Critical | Critical logic user-first; separate engineering/learning status | OPEN; no mastery scores until actual assessment |
 | R-FS-01 | Mounted Windows source I/O/mode/case differences / Medium | Heavy I/O on Linux; local LF/filemode settings; ADR-0001 | MITIGATING; measure workloads; revisit on actual tooling/performance failure |

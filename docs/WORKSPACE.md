@@ -32,9 +32,11 @@ has `pypdf`; absence from the system PATH does not establish absence of all PDF
 tools. Its machine-specific executable and the read-only probe are recorded in
 `tasks/OC-001-readonly-review-pilot.md`. This is not a project dependency install.
 
-## Ubuntu: execution after startup is restored
+## Ubuntu: verified startup and existing environment
 
-Resume instructions below are **not verified runtime commands in this session**:
+Post-restart checks on 2026-11-30 verified shared Git path/pin, existing Conda
+activation, Python 3.10.21/PyTorch 2.3.0+cu118 and CUDA tensor arithmetic. Evidence:
+reports/resume_2026-11-30/post_restart_check.json. Use the same path/environment:
 
 ```bash
 cd /mnt/d/Github/PromptAD_Lite
@@ -45,7 +47,9 @@ git -C third_party/PromptAD status --short
 python -c "import sys, torch; print(sys.executable); print(torch.__version__); print(torch.version.cuda); print(torch.cuda.is_available())"
 ```
 
-Start Ubuntu with `wsl -d Ubuntu` from Windows. Record unexpected status or
+Start Ubuntu with `wsl -d Ubuntu` from Windows. gcc/g++/cmake/ctest/ninja were not
+found on the activated PATH; pytest/Ruff were unavailable. Their later foundation
+setup remains open; no tools/packages were installed by this check. Record unexpected status or
 interpreter mismatch. Do not overwrite historical environment evidence by running
 the known-defective audit before reviewing its failure/output handling.
 

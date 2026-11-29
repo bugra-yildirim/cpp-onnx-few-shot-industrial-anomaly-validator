@@ -30,3 +30,17 @@ Auto by readback. boot_repair.json retains before/set/after outputs. It confirms
 administrator context, successful setting change, and restart_performed false.
 No other boot settings, Windows features or packages were changed. Post-restart
 WSL smoke remains pending; the user controls restart timing.
+
+## Post-restart validation
+
+After the user's explicit restart request and return, Ubuntu `/bin/true` exits 0.
+post_restart_check.json records the clean shared parent/upstream Git states,
+expected pinned upstream, existing Python 3.10.21, torch 2.3.0+cu118 and matching
+torchvision, NumPy/OpenCV/ONNX/ORT imports. CUDA 11.8 is available on the RTX
+3050 Ti; a CUDA tensor sum returns 6 and synchronization succeeds. Normal Conda
+activation selects the existing repro interpreter. No package/environment change.
+
+Activated PATH lacks gcc/g++/cmake/ctest/ninja; pytest/Ruff are unavailable. These
+are discovery observations, not proof that tools cannot exist elsewhere or a
+completed dependency audit. Upstream model inference/training, C++ and CI were
+not run. The startup issue is resolved; full foundation/learning gates remain open.

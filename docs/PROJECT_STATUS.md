@@ -12,10 +12,10 @@ windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
 next_work_package: WP0.3 recurring upstream verifier gap
-execution_blocker: user-controlled Windows restart pending; Auto configured, WSL runtime unverified
+execution_blocker: none for WP0.3; remaining foundation checks are open
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
-windows_restart_authorization: APPROVED explicitly by user 2026-11-30; restart requested, post-boot validation pending
-engineering_gate: BLOCKED
+windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
+engineering_gate: PENDING
 validation_gate: PENDING
 learning_gate: PENDING
 phase_report_R0: PENDING
@@ -39,13 +39,13 @@ and progress records now live in this checkout.
 
 | WP | Status | Evidence | Next missing work |
 |---|---|---|---|
-| 0.1 Host/WSL audit | PARTIAL | Historical audit + elevated host evidence | Restore WSL; live PATH/toolchain/CUDA recheck |
-| 0.2 Repository/hygiene | PASS for recorded baseline | `a3c1218`; history preserved; setup evidence | Recheck through WSL; retain one active checkout |
+| 0.1 Host/WSL audit | PARTIAL | Historical host audit; live WSL/shared-path/CUDA checks pass | Integrate live tool inventory into complete foundation audit |
+| 0.2 Repository/hygiene | PASS for recorded baseline and shared-path recheck | `a3c1218`; history preserved; WSL parent/upstream clean | Retain one active checkout |
 | 0.3 Official upstream | PARTIAL | `fdb5635`, `e42fbec`; gitlink/HEAD match; license/provenance | Recurring `scripts/verify_upstream.py`, no repinning |
-| 0.4 Repro environment | PARTIAL | Existing registered env; historical Python 3.10.21/torch 2.3.0+cu118 | Live compatibility/dependency-intent verification |
+| 0.4 Repro environment | PARTIAL | Live Python 3.10.21/torch 2.3.0+cu118 imports and CUDA arithmetic pass | Full compatibility/dependency-intent and Conda/pip ownership verification |
 | 0.5 Environment audit | PARTIAL | `0866bde`, `bf49d26`; two defects reproduced | User-first fixes/regression; optional imports; live rerun |
-| 0.6 Python foundation | OPEN | No package/pyproject/Ruff/pytest implementation | Skeleton and actual smoke checks |
-| 0.7 C++/CMake foundation | OPEN | No CMake targets/presets/smoke | Toolchain probe, Debug/Release + CTest |
+| 0.6 Python foundation | OPEN | No package/pyproject; pytest/Ruff unavailable in activated repro env | Skeleton and actual smoke checks |
+| 0.7 C++/CMake foundation | OPEN | No targets/presets; gcc/g++/cmake/ctest/ninja not on activated PATH | Toolchain setup, Debug/Release + CTest |
 | 0.8 Minimal CI | OPEN | No workflow or successful CI evidence | Implement and observe actual successful jobs |
 | 0.9 Initial documentation | PARTIAL | Agent/docs index, ADR, upstream/dataset/standards and phase-0 matrix | Review against live env; relevant ADRs/learning evidence |
 | 0.10 Environment lock | OPEN | Inventory only, no working spec/lock | Verify compatibility, capture Conda AND pip |
@@ -63,8 +63,11 @@ does not complete Python/C++ foundations or Phase 0.
 - [Remote evidence](../reports/recovery_2026-11-29/remote_evidence.json): main SHA match; no green CI established.
 - [Workspace verification](../reports/recovery_2026-11-29/workspace_setup.json): relocation, source hashes, Git integrity and docs checks.
 
-Live Python/PyTorch/CUDA/upstream smoke, project pytest/Ruff and CMake/CTest are
-**NOT RUN** in recovery/setup. Learning scores remain unassigned.
+Recovery/setup did not run live runtime checks. After restart, WSL startup,
+shared Git path/pin, existing environment activation, six package imports and
+CUDA tensor arithmetic **PASS**. [Actual evidence](../reports/resume_2026-11-30/post_restart_check.json).
+Upstream model smoke, project pytest/Ruff and CMake/CTest remain **NOT RUN**.
+No package/tool installation occurred. Learning scores remain unassigned.
 
 ## External-agent trial (separate from phase gates)
 
@@ -126,11 +129,13 @@ No restart occurred. WSL/runtime acceptance remains pending after the user resta
 At the user's request, a pre-restart retry after the repair still returned the
 same HCS error; [actual output](../reports/resume_2026-11-30/wsl_after_repair_before_restart.json).
 
-1. The user explicitly requested Windows restart after the failed pre-restart
-   retry. Resume after startup by checking WSL first; do not repeat boot repair
-   or issue another restart from this historical authorization.
-2. Use `/mnt/d/Github/PromptAD_Lite` and existing Linux `promptad-repro`; verify
-   Git, upstream and runtime first.
+Post-restart result: Ubuntu starts successfully; existing environment activation
+selects `/home/halit/miniforge3/envs/promptad-repro/bin/python`. CUDA is available
+on RTX 3050 Ti, and GPU sum `[1,2,3]` returns 6. Shared checkout/pin are correct
+and clean. The WSL startup blocker is resolved; this is not Phase 0 closure.
+
+1. Do not repeat boot repair/restart. Startup and initial runtime recheck passed.
+2. Keep using `/mnt/d/Github/PromptAD_Lite` and existing `promptad-repro`.
 3. Complete [WP0.3 contract/learning task](../recovery/NEXT_WORK_PACKAGE.md).
    Revalidate WP0.4; repair WP0.5 with regression evidence.
 4. Continue WP0.6 onward in order. Update status/session/handoff after meaningful

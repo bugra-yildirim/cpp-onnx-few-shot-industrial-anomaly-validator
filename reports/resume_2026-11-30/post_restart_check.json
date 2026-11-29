@@ -1,0 +1,121 @@
+{
+  "recorded_date": "2026-11-30",
+  "timezone": "Europe/Istanbul",
+  "startup": {
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "/bin/true"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "environment": {
+    "command": [
+      "wsl.exe",
+      "-d",
+      "Ubuntu",
+      "--exec",
+      "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+      "-B",
+      "-"
+    ],
+    "exit_code": 0,
+    "stderr": "",
+    "observations": {
+      "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "python": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+      "executable": "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+      "shared_checkout_exists": true,
+      "git": {
+        "root": {
+          "exit_code": 0,
+          "stdout": "/mnt/d/Github/PromptAD_Lite",
+          "stderr": ""
+        },
+        "head": {
+          "exit_code": 0,
+          "stdout": "a7bcbe2f0ac4e591f190b553953b5ba1788f6c4c",
+          "stderr": ""
+        },
+        "status": {
+          "exit_code": 0,
+          "stdout": "## chore/workspace-handoff",
+          "stderr": ""
+        },
+        "upstream_head": {
+          "exit_code": 0,
+          "stdout": "0f86ce0dc1ed59007d51348d8d566aed31360cf9",
+          "stderr": ""
+        },
+        "upstream_status": {
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "tools": {
+        "git": "/usr/bin/git",
+        "gcc": null,
+        "g++": null,
+        "cmake": null,
+        "ctest": null,
+        "ninja": null,
+        "nvidia-smi": "/usr/lib/wsl/lib/nvidia-smi"
+      },
+      "packages": {
+        "numpy": {
+          "version": "1.26.4"
+        },
+        "cv2": {
+          "version": "4.9.0"
+        },
+        "onnx": {
+          "version": "1.16.0"
+        },
+        "onnxruntime": {
+          "version": "1.17.3",
+          "providers": [
+            "AzureExecutionProvider",
+            "CPUExecutionProvider"
+          ]
+        },
+        "torch": {
+          "version": "2.3.0+cu118"
+        },
+        "torchvision": {
+          "version": "0.18.0+cu118"
+        }
+      },
+      "cuda": {
+        "available": true,
+        "torch_runtime": "11.8",
+        "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+        "memory_bytes": 4294443008,
+        "tensor_sum": 6,
+        "tensor_smoke_pass": true
+      }
+    }
+  },
+  "activated_environment_probe": {
+    "exit_code": 0,
+    "stderr": "",
+    "observations": {
+      "executable": "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+      "tools": {
+        "gcc": null,
+        "g++": null,
+        "cmake": null,
+        "ctest": null,
+        "ninja": null
+      },
+      "python_modules": {
+        "pytest": false,
+        "ruff": false
+      }
+    }
+  }
+}

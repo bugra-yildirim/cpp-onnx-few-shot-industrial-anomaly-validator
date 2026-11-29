@@ -22,9 +22,10 @@ develop there or automate two-way synchronization.
 - Preserved original source/audit and the WSL environment.
 - Windows-native runtime trials deferred until Linux validation.
 - User-approved current-entry boot setting changed Off to Auto and verified.
-- No Windows restart, dependency installation, push or merge.
+- Explicitly requested Windows restart followed by successful WSL/CUDA recheck.
+- No dependency installation, push or merge.
 
-## Blocker and next task
+## Resolved startup blocker and next task
 
 The 2026-11-30 startup recheck reproduced `HCS_E_HYPERV_NOT_INSTALLED` before
 repair. The user then explicitly authorized checking/changing the boot setting.
@@ -33,8 +34,12 @@ Auto. See reports/resume_2026-11-30/boot_repair.json. The user subsequently
 explicitly requested Windows restart after a failed pre-restart retry. On resume,
 recheck WSL first. Do not repeat boot repair or restart from historical approval.
 Prior feature/firmware evidence was enabled; packages/features were not changed.
+The post-restart check now passes: Ubuntu starts, shared checkout and upstream
+pin are correct/clean, existing repro activation/imports work, CUDA is available
+and GPU tensor arithmetic passes. Evidence:
+reports/resume_2026-11-30/post_restart_check.json. Do not repeat the repair/restart.
 
-After startup: follow WORKSPACE.md; verify runtime/Git from the new path; complete
+Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; complete
 `recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
 Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
 
@@ -58,7 +63,8 @@ OC-002 was independently ACCEPTED with the original 24 host tests. OC-005 now
 closes the writing trial: 30 tests and nine independent cases passed. The watcher
 is stopped and no jobs are active. Read ADR-0002/workflow before enqueueing and
 start explicitly to load the final collector. Automatic review is not installed.
-No critical implementation, application runtime check or Learning Gate was completed.
+The coordination trial itself completed no critical application implementation
+or Learning Gate. Initial Linux import/CUDA smoke is separately recorded above.
 
 ## General planning review
 

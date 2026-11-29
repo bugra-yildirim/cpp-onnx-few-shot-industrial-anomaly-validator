@@ -1,7 +1,7 @@
 # Phase 0 preparation and bounded trial
 
 Prepared: 2026-11-29; updated: 2026-11-30 (Europe/Istanbul).
-Status: Step A ACCEPTED through OC-005; Step B awaits user restart after approved boot repair.
+Status: Step A ACCEPTED; Step B startup/initial runtime checks PASS; WP0.3 learning/implementation next.
 The general roadmap remains a discussion draft. This plan does not close gates
 or approve boot changes, dependency replacement, push, merge or release.
 
@@ -93,3 +93,9 @@ Step B update: after explicit user approval, administrator read confirmed curren
 boot entry Off, set Auto succeeded, and readback confirmed Auto. No restart was
 performed. Wait for the user's restart, then verify actual WSL/runtime readiness;
 do not count a configuration readback as Linux acceptance.
+
+Post-restart update: actual Ubuntu startup, shared Git checkout/pin, existing
+Conda activation, package imports and CUDA tensor arithmetic now pass. Step B's
+startup blocker is resolved. Toolchain discovery found no gcc/g++/cmake/ctest/
+ninja on activated PATH; pytest/Ruff are unavailable. Their setup remains in
+WP0.6/0.7, not a completed foundation gate. Proceed with WP0.3's user-first task.

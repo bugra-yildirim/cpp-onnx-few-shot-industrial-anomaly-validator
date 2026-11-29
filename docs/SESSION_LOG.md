@@ -183,3 +183,22 @@ Recorded the resume point before initiating a one-time restart request. Use no
 forced application-closing option. After startup, check WSL and existing shared
 checkout/repro interpreter/CUDA before WP0.3. Do not repeat the applied boot
 setting or restart merely by replaying this historical authorization.
+
+## 2026-11-30 - Successful post-restart WSL and CUDA check
+
+User requested checking after restart. Ubuntu `/bin/true` returned 0. Existing
+repro Python executed live checks from the shared checkout; Git parent/upstream
+were clean, root /mnt/d/Github/PromptAD_Lite, upstream SHA matched the pin.
+Python 3.10.21, torch 2.3.0+cu118, torchvision 0.18.0+cu118, NumPy 1.26.4,
+OpenCV 4.9.0, ONNX 1.16.0 and ORT 1.17.3 imported successfully. ORT providers
+remain Azure/CPU. CUDA 11.8 is available on RTX 3050 Ti; GPU tensor sum [1,2,3]
+returned 6 and synchronization succeeded. Conda activation selects the existing
+promptad-repro interpreter. No package, environment or boot setting changed.
+
+Saved actual outputs in reports/resume_2026-11-30/post_restart_check.json.
+Activated PATH discovery found no gcc/g++/cmake/ctest/ninja; pytest/Ruff modules
+were unavailable. Full dependency ownership/compatibility and toolchain setup
+remain open. Marked startup defect/risk resolved, engineering gate PENDING rather
+than startup-BLOCKED, and refreshed resume/workspace/trial records. WP0.3 remains
+the first missing implementation; user-first exercise and all learning gates
+are pending. No model training/inference, C++ smoke or CI was claimed.

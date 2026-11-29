@@ -1,7 +1,8 @@
 # Next work package: complete WP0.3 recurring upstream verification
 
-Prerequisite: restore WSL startup and recheck the active shared worktree at
-`/mnt/d/Github/PromptAD_Lite` (Windows `D:\Github\PromptAD_Lite`). The old Linux
+Prerequisite satisfied 2026-11-30: WSL startup, active shared Git path/pin and
+initial repro/CUDA smoke passed; see reports/resume_2026-11-30/post_restart_check.json.
+Use `/mnt/d/Github/PromptAD_Lite` (Windows `D:\Github\PromptAD_Lite`). The old Linux
 checkout is retained only as recovery history; see `docs/WORKSPACE.md` and ADR-0001.
 Do not run development or install packages in the extracted forensic snapshot.
 
@@ -40,7 +41,7 @@ değildir. Komutun return code'u, repository kimliği ve beklenen revision birli
 doğrulanmalıdır. Submodule pinning mevcut bağımlılığı değiştirmeden tekrar
 doğrulayabilmeyi sağlar.
 
-Canlı ortam geri geldikten sonraki kullanıcı görevi:
+Canlı ortam geri geldi; sıradaki kullanıcı görevi:
 
 1. Tahmin: boş bir `third_party/PromptAD` klasöründe `git rev-parse HEAD`
    hangi repository'yi bulabilir ve bu neden risklidir?
