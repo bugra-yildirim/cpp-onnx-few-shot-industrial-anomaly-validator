@@ -64,6 +64,16 @@ analysis, while the installed queue retains one executor and no concurrent write
 Fix the recorded report-collection omission before a writing trial. Do not start
 WP0.3 implementation or alter WSL settings from this planning session alone.
 
+## Phase 0 trial preparation
+
+The user requested preparation to resume Phase 0 and place the short trial there.
+Read `docs/planning/PHASE_00_EXECUTION_PLAN.md`. OC-004 report-collector fix has
+bounded prompt/JSON files under `tasks/`; it has NOT been enqueued or implemented.
+The next dispatch is a two-file host tooling trial, with independent acceptance,
+followed by the Linux readiness/WP0.3 sequence and user-first learning contract.
+This preparation does not accept every general-roadmap proposal or authorize
+boot repair/restart. Keep application, host-tool and learning evidence separate.
+
 ## End-of-session duty
 
 Record actual changes/results in SESSION_LOG and PROJECT_STATUS. Refresh this

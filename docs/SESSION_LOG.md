@@ -89,3 +89,22 @@ length-truncated earlier text block; recovered full visible text, preserved the
 original report and opened OC-REPORT-001. No model/runtime/OS code was changed or
 implementation task launched. The first short project candidate remains WP0.3;
 the confirmed report collector defect is a prerequisite tooling correction.
+
+## 2026-11-29 - Prepare Phase 0 resumption and bounded writing trial
+
+User requested preparation and confirmed the trial belongs within Phase 0.
+Rechecked clean parent/upstream state and the pinned upstream SHA. Prepared
+`docs/planning/PHASE_00_EXECUTION_PLAN.md` and OC-004 prompt/JSON permissions:
+two-file host coordinator fix, regression cases specified before implementation,
+DeepSeek v4.1, existing deadlines and manual independent acceptance. Status,
+handoff and documentation index now link the preparation.
+
+No job was enqueued, application/tool implementation changed, or new suite run.
+WSL startup and boot authorization remain pending. WP0.3 remains the first missing
+project package after readiness; user-first learning and required Linux evidence
+are preserved. Overall Phase 0 gates and the general-roadmap draft stay unchanged.
+
+Preparation verification: `git diff --check` passed; an offline structural check
+validated task JSON, existing scoped paths, limits, marker and 37 local links.
+Queue status showed only OC-002/003 ACCEPTED, watcher running and no OC-004 job.
+These checks validate the preparation packet, not the unimplemented fix.

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "OC-004",
+  "prompt_file": "tasks/OC-004-report-collector-fix.md",
+  "baseline": "current",
+  "read_paths": [
+    "AGENTS.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/HANDOFF.md",
+    "docs/WORKSPACE.md",
+    "docs/AGENT_WORKFLOW.md",
+    "docs/ERROR_LEDGER.md",
+    "docs/adr/0001-windows-workspace-wsl-execution.md",
+    "docs/planning/PHASE_00_EXECUTION_PLAN.md",
+    "scripts/opencode_coordinator.py",
+    "tests/coordination/test_opencode_coordinator.py",
+    "tests/coordination/README.md",
+    "reports/agent_runs/OC-003/worker_report.md",
+    "reports/agent_runs/OC-003/full_review.md"
+  ],
+  "write_paths": [
+    "scripts/opencode_coordinator.py",
+    "tests/coordination/test_opencode_coordinator.py"
+  ],
+  "shell_commands": [
+    "python -X utf8 -m unittest discover -s tests/coordination -v"
+  ],
+  "completion_marker": "OC-004 COMPLETE",
+  "max_tool_calls": 24,
+  "hard_deadline_seconds": 1800
+}

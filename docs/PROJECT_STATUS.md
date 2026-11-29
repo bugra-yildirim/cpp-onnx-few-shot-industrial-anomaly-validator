@@ -98,6 +98,13 @@ recovered for controller review; no implementation fix was made during planning.
 
 ## Resume sequence
 
+Preparation for the Phase 0 trial is recorded in
+[execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
+files are prepared but **NOT ENQUEUED**. No source fix or new test run occurred
+in preparation. First run the bounded host coordinator fix/review; then resume
+the Linux-dependent project sequence below. Current gates and boot authorization
+remain unchanged.
+
 1. Coordinate pending boot repair and restart with the user. Diagnosed setting:
    `hypervisorlaunchtype Off`; targeted administrator repair:
    `bcdedit /set hypervisorlaunchtype Auto`.
