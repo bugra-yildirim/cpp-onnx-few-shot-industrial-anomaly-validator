@@ -122,6 +122,8 @@ Subsequent explicit user approval authorized the targeted repair. Elevated read
 confirmed current-entry Off; setting Auto succeeded (exit 0), and a second read
 confirmed Auto. [Repair evidence](../reports/resume_2026-11-30/boot_repair.json).
 No restart occurred. WSL/runtime acceptance remains pending after the user restarts.
+At the user's request, a pre-restart retry after the repair still returned the
+same HCS error; [actual output](../reports/resume_2026-11-30/wsl_after_repair_before_restart.json).
 
 1. Wait for the user-controlled Windows restart. Do not repeat the applied boot
    repair or restart automatically. After restart, check WSL startup first.

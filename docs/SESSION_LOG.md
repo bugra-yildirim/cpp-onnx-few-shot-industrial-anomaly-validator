@@ -168,3 +168,10 @@ configuration from pending user restart and Linux validation. Do not repeat the
 repair or trigger an automatic restart on resume. After the user's restart,
 verify WSL startup, shared Git path and existing repro interpreter/CUDA, then
 resume WP0.3's user-first contract. Phase gates remain unchanged.
+
+## 2026-11-30 - User-requested startup retry before restart
+
+Tried `wsl.exe -d Ubuntu --exec /bin/true` after the verified Auto change, without
+restarting Windows. Exit 4294967295; same HCS_E_HYPERV_NOT_INSTALLED error.
+Saved reports/resume_2026-11-30/wsl_after_repair_before_restart.json. No further
+setting changes or runtime validation; user restart remains the resume point.
