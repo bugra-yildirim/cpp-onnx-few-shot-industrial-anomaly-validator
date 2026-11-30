@@ -7,7 +7,7 @@
 | [WORKSPACE](WORKSPACE.md) | Paths, shells, environment and data/build locations |
 | [AGENT_WORKFLOW](AGENT_WORKFLOW.md) | Optional inactive queue, commands, limits and recovery; direct work is default |
 | [ARCHITECTURE](ARCHITECTURE.md) | Locked technical design and phase boundaries |
-| [Phase 0 delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) | Direct Codex sequence; D1 engineering delivered, D2 next |
+| [Phase 0 delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) | Direct Codex sequence; engineering complete, learning pending |
 | [General plan review](planning/GENERAL_PLAN_REVIEW.md) | Proposed purpose, route, readiness decisions and bounded first trial |
 | [Phase 0 trial and startup](planning/PHASE_00_EXECUTION_PLAN.md) | Completed coordination trial, restored startup and original execution sequence |
 | [ADR-0001](adr/0001-windows-workspace-wsl-execution.md) | Accepted Windows checkout / WSL execution decision |

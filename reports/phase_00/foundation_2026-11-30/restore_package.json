@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/home/halit/.cache/promptad-lite/repro-restore-2026-11-30/bin/python",
+    "-m",
+    "pip",
+    "install",
+    "--no-deps",
+    "."
+  ],
+  "returncode": 0,
+  "stdout": "Processing ./.\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Getting requirements to build wheel: started\n  Getting requirements to build wheel: finished with status 'done'\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: promptad-lite\n  Building wheel for promptad-lite (pyproject.toml): started\n  Building wheel for promptad-lite (pyproject.toml): finished with status 'done'\n  Created wheel for promptad-lite: filename=promptad_lite-0.0.1-py3-none-any.whl size=3692 sha256=8ae8e891c72260baee8c7c26e5251313eb69ae8c4b92c3b936966c540e406ae4\n  Stored in directory: /tmp/pip-ephem-wheel-cache-01pljx8s/wheels/81/e3/24/439b2b88048de4ba9c225e774e9eb4a82a267514e790c8cb58\nSuccessfully built promptad-lite\nInstalling collected packages: promptad-lite\nSuccessfully installed promptad-lite-0.0.1\n",
+  "stderr": ""
+}

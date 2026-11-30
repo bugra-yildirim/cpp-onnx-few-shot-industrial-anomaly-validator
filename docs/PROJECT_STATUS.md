@@ -11,24 +11,25 @@ primary_execution: Ubuntu WSL2 at /mnt/d/Github/PromptAD_Lite
 windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
-next_work_package: D5 remote CI authorization/validation, then D6 learning and closure review
+next_work_package: assess deferred Phase 0 learning/recall before phase closure and Phase 1
 implementation_approval: user authorized Phase 0 implementation on 2026-11-30
-work_state: D1-D4_ENGINEERING_COMPLETE; D5_PARTIAL; D6_OPEN
+work_state: ENGINEERING_VALIDATION_COMPLETE; LEARNING_PENDING
 implementation_mode: direct Codex design/code/tests in this chat; WSL execution
 external_agents: optional separately agreed review; OpenCode watcher remains stopped
 execution_blocker: none for WP0.3; remaining foundation checks are open
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
 windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
-engineering_gate: PENDING
-validation_gate: PENDING
+engineering_gate: PASS
+validation_gate: PASS
 learning_gate: PENDING
-phase_report_R0: PENDING
+phase_report_R0: COMPLETE with overall phase PARTIAL
 master_review_required_before_phase_1: true
+controlled_plan_review: recorded; user learning assessment outstanding
 ```
 
 ## Current Phase 0 result
 
-The user authorized full Phase 0 implementation. D2 audit fixes, D3 Python foundation and D4 C++ foundation now pass locally. D5 CI configuration and environment records are prepared. Remote CI is NOT RUN pending explicit push authorization. D6 user learning and closure review remain PENDING. See [R0 and actual evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
+The user authorized full Phase 0 implementation. D2 audit fixes, D3 Python foundation and D4 C++ foundation now pass locally. D5 CI and environment restoration pass. Remote CI now PASS after explicit user authorization. The [successful run](https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682) is recorded in R0. D6 controlled-plan review is recorded. User learning/recall remains PENDING. See [R0 and actual evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
 
 The source remains shared between Windows and WSL under ADR-0001. Existing repro environment was retained. Evren is inactive. The [phase plan](planning/PROJECT_PHASE_PLAN.md) remains the subsequent route, including the final simulated-board trial. Phase 1 is not started.
 
@@ -41,34 +42,20 @@ The source remains shared between Windows and WSL under ADR-0001. Existing repro
 | 0.5 Audit | PASS engineering | Eight regression cases, live report; historical reports preserved |
 | 0.6 Python foundation | PASS engineering | Installed package import, 26 pytest cases and Ruff pass |
 | 0.7 C++ foundation | PASS engineering | Debug/Release build and CTest pass |
-| 0.8 Minimal CI | PARTIAL | Workflow ready and local checks pass; actual remote run pending |
-| 0.9 Documentation | PARTIAL | R0 draft/commands/status updated; closure review pending |
-| 0.10 Environment records | PARTIAL | Intent and Conda/pip snapshots captured; fresh restoration NOT RUN |
-| 0.11 Closure | OPEN | Learning, remote CI and Master review pending |
+| 0.8 Minimal CI | PASS | All steps passed on GitHub Ubuntu 24.04 |
+| 0.9 Documentation | PASS engineering | R0, commands, risks and controlled-plan review recorded |
+| 0.10 Environment records | PASS engineering | Fresh separate restore, version match, dependency check, imports/CUDA and 26 tests pass |
+| 0.11 Closure | OPEN | Learning pending; controlled-plan review recorded |
 
 Live setuptools is 59.5.0 and pip-owned. No stale Conda metadata exists now. The historical ownership discrepancy did not reproduce. Tooling additions and Ubuntu compiler dependency updates are listed in R0.
 
-## Tests and evidence
+## Current evidence
 
-- [Recovery audit](../reports/recovery_2026-11-29/RECOVERY_AUDIT.md): historical findings/Git evidence.
-- [Snapshot evidence](../reports/recovery_2026-11-29/snapshot_evidence.json): Git checks, file hashes and package metadata.
-- [Fault probes](../reports/recovery_2026-11-29/audit_fault_probes.json): two defects, two passing controls, optional-import finding.
-- [Elevated diagnostics](../reports/recovery_2026-11-29/host_evidence_admin.json): features/firmware enabled, boot hypervisor Off.
-- [Remote evidence](../reports/recovery_2026-11-29/remote_evidence.json): main SHA match; no green CI established.
-- [Workspace verification](../reports/recovery_2026-11-29/workspace_setup.json): relocation, source hashes, Git integrity and docs checks.
-
-Recovery/setup did not run live runtime checks. After restart, WSL startup,
-shared Git path/pin, existing environment activation, six package imports and
-CUDA tensor arithmetic **PASS**. [Actual evidence](../reports/resume_2026-11-30/post_restart_check.json).
-Upstream model smoke, project pytest/Ruff and CMake/CTest remain **NOT RUN**.
-No package/tool installation occurred. Learning scores remain unassigned.
-
-D1/WP0.3 engineering now **PASS**: [acceptance evidence](../reports/phase_00/wp0_3_verifier_2026-11-30/README.md).
-The positive CLI test failed before implementation; afterward 18 focused Linux
-tests and 12 separately authored black-box cases passed, including real command
-timeout and unchanged fixture file hashes. The real pinned upstream passes.
-This is separate from the 30 host coordinator tests and from unbuilt package/C++
-smoke. Existing audit defects remain open; no learning or Phase 0 closure claimed.
+- [R0](../reports/phase_00/foundation_2026-11-30/R0.md) links environment, package, Python, C++ and CI evidence.
+- [Controlled-plan review](../reports/phase_00/foundation_2026-11-30/phase_review.md) records the foundation gate assessment.
+- [Upstream verifier](../reports/phase_00/wp0_3_verifier_2026-11-30/README.md) retains the initial 18-test/12-case acceptance.
+- [Recovery report](../reports/recovery_2026-11-29/RECOVERY_AUDIT.md) and [post-restart smoke](../reports/resume_2026-11-30/post_restart_check.json) retain earlier observations.
+- Full model training, dataset readiness and inference metrics belong to Phase 1 and are NOT RUN.
 
 ## External-agent trial (separate from phase gates)
 
@@ -110,6 +97,6 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-Finish the pending remote CI step after explicit user authorization to push the reviewed local branch. Record actual run results. Complete user learning/recall evidence and Master review before Phase 0 closure. Use [R0](../reports/phase_00/foundation_2026-11-30/R0.md) and the [foundation commands](verification/foundation_commands.md).
+The user explicitly authorized push and completion. The branch is on GitHub and CI passes. Engineering and validation are complete, including a separate fresh restoration. Phase 0 overall closure requires actual user learning evidence under the supplied AGENTS.md. No mastery scores are assigned. The controlled-plan engineering review is recorded in R0.
 
-Do not replay D1-D4, boot recovery or coordinator trials. Existing baseline/coordination descriptions above are historical observations. Current full-phase implementation authorization supersedes earlier D1-only scope notes. No Phase 1 experiment starts automatically.
+Do not replay boot recovery, coordinator trials or completed engineering checks. Use the existing repro environment for Phase 1 after the learning/phase review. Evren is inactive.

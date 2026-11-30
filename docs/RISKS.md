@@ -15,4 +15,4 @@ later-phase parity/leakage/VRAM/security/release risks, which remain open.
 
 Requirement traceability and actual acceptance evidence must precede closure.
 
-R0 residual risks remain open for remote CI, fresh environment restoration and user learning assessment. [Evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
+Remote CI and fresh environment restoration now pass. User learning assessment remains open. Revisit restoration after future dependency changes. [Evidence](../reports/phase_00/foundation_2026-11-30/R0.md).

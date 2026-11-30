@@ -27,8 +27,8 @@ execution trials are deferred until the Linux pipeline is verified.
 
 The project is in **Phase 0 - Engineering Foundation**. Existing upstream pinning,
 environment creation and historical evidence are preserved. WSL/CUDA, the repaired
-audit, Python tests and C++ Debug/Release checks pass. CI configuration is ready;
-actual remote validation and phase closure remain pending. See the
+audit, Python tests and C++ Debug/Release checks pass. GitHub CI and fresh environment restoration pass.
+The Phase 0 learning assessment remains pending. See the
 [foundation commands](docs/verification/foundation_commands.md) and
 [R0 evidence](reports/phase_00/foundation_2026-11-30/R0.md).
 

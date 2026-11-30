@@ -1,0 +1,12 @@
+{
+  "run_id": 46416384682,
+  "selected_log_lines": [
+    "foundation\tRun python -m pip install -r requirements/tooling.txt .\t2026-11-30T12:12:45.3310640Z   Created wheel for promptad-lite: filename=promptad_lite-0.0.1-py3-none-any.whl size=3692 sha256=a6b897c5f7b18df339cb04c5dcb5e30ba8103eb9fa9e6f51b380978daf402d91",
+    "foundation\tRun python -m pip install -r requirements/tooling.txt .\t2026-11-30T12:12:45.6944906Z Successfully installed exceptiongroup-1.3.2 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 promptad-lite-0.0.1 pytest-8.3.5 ruff-0.11.13 tomli-2.5.0 typing-extensions-4.16.0",
+    "foundation\tRun python -c \"import promptad_lite; print(promptad_lite.__version__)\"\t2026-11-30T12:12:45.7785414Z 0.0.1",
+    "foundation\tRun python -m ruff check .\t2026-11-30T12:12:45.8063596Z All checks passed!",
+    "foundation\tRun python -m pytest -q\t2026-11-30T12:12:47.5456104Z 26 passed in 1.60s",
+    "foundation\tRun ctest --preset debug\t2026-11-30T12:12:52.8909914Z 100% tests passed, 0 tests failed out of 1",
+    "foundation\tRun ctest --preset release\t2026-11-30T12:12:53.3461023Z 100% tests passed, 0 tests failed out of 1"
+  ]
+}

@@ -326,3 +326,11 @@ The user requested Phase 0 execution. Codex implemented D2-D4 directly and prepa
 Existing ML imports, both upstream help commands, pip check and CUDA arithmetic pass. Added tooling and Ubuntu compiler dependencies. Apt's required transaction also upgraded libc-bin, libc6, libc-gconv-modules-extra and locales. Conda/pip snapshots and human intent captured. Actual setuptools ownership is consistent at pip 59.5.0; historical conflict no longer reproduces.
 
 [R0](../reports/phase_00/foundation_2026-11-30/R0.md) links actual outputs and states remaining gates. Remote push/CI, fresh restoration, user learning and Master review remain pending. A short learning question was presented. No model run or Phase 1 work. No Evren dispatch.
+
+## 2026-11-30 | Authorized GitHub CI and final technical validation
+
+User explicitly authorized push and Phase 0 completion. Published codex/phase-00-foundation and observed successful GitHub run 46416384682. All 26 tests, Ruff, package import and C++ Debug/Release build/CTest passed on Ubuntu 24.04. CI evidence and selected actual log lines are recorded.
+
+Recreated the captured Conda packages under /home/halit/.cache/promptad-lite/repro-restore-2026-11-30, installed the pinned pip overlay and project there, and verified every pinned pip version matched. Fresh environment pip check, imports, GPU arithmetic, 26 tests and audit passed. Existing promptad-repro stays active.
+
+Completed the controlled-plan engineering review and refreshed R0/status/handoff/risks. Engineering and validation PASS; overall Phase 0 remains PARTIAL solely for unassessed user learning/recall under AGENTS.md. No invented mastery, phase tag, merge, release or Phase 1 work.
