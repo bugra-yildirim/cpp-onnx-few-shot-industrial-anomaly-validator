@@ -7,15 +7,15 @@ Prepared 2026-11-30 for user review. Implementation resumes on the user's instru
 - Use 1, 2 or 4 healthy support images of a product to adapt PromptAD offline. For a new image, return a defect score and a map showing suspect regions.
 - Establish a trustworthy Full reference, measure the effect of support selection, and find which simplifications save resources at an acceptable quality cost. Deliver a CPU application and check its portability on a simulated board.
 - Use [current status](../PROJECT_STATUS.md) for completed work and the [technical review](PROMPTAD_LITE_TECHNICAL_REVIEW.md) for source findings. Source and notes share one checkout. Large assets, environments and builds live on Linux outside it.
-- For each meaningful run, record code, environment, dataset/split, actual support IDs, seeds, settings and outputs. Close a phase with engineering checks, experimental evidence, user learning evidence, a report and updated decisions/risks. At critical steps the user predicts, implements or traces a small piece, diagnoses a fault and revisits it later. Record pending learning separately.
+- For each meaningful run, record code, environment, dataset/split, actual support IDs, seeds, settings and outputs. Close a phase with engineering checks, experimental evidence, a report and updated decisions/risks. [ADR-0004](../adr/0004-disable-learning-assessments.md) applies across all phases.
 
-## Phase 0 — Finish the working environment (in progress)
+## Phase 0 — Finish the working environment (closed)
 
 - **Input.** Verified upstream pin, working WSL/CUDA smoke, existing repro environment and recorded audit failures.
 - Compare upstream dependency needs with installed Conda/pip packages. Fix the audit's failed Git result, missing GPU utility and optional-package handling. Preserve earlier reports.
 - Complete the Python test/lint setup and a C++17 Debug/Release build with CTest. Capture exact package versions and run minimal CI.
-- **Check.** Reproduce each audit defect and verify its fix. Run the repaired audit in WSL, the Python and C++ checks, and observe actual CI results. Record outstanding learning and obtain closure review before Phase 1.
-- **Output.** R0, a reproducible environment and tested Python/C++ foundations. D2 is the first unfinished package in the [delivery plan](PHASE_00_DELIVERY_PLAN.md).
+- **Check.** Reproduce each audit defect and verify its fix. Run the repaired audit in WSL, the Python and C++ checks, and observe actual CI results. Obtain closure review before Phase 1.
+- **Output.** R0, a reproducible environment and tested Python/C++ foundations. Completed work is recorded in the [delivery plan](PHASE_00_DELIVERY_PLAN.md).
 
 ## Phase 1A — Prepare data and obtain the first model output
 
@@ -87,5 +87,5 @@ Prepared 2026-11-30 for user review. Implementation resumes on the user's instru
 ## Final delivery
 
 - **Input.** Source, application, model package and phase evidence including the board trial.
-- **Check.** Review requirements, learning evidence, risks, licenses and reproducibility. Exercise the documented demo and verify package integrity.
+- **Check.** Review requirements, risks, licenses and reproducibility. Exercise the documented demo and verify package integrity.
 - **Output.** R8, system card, installation/demo instructions, example maps, benchmark results, Docker demo, component inventory and versioned release assets. Remote publication follows explicit authorization.

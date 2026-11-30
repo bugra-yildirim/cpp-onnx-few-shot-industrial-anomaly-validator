@@ -4,7 +4,7 @@ Updated: 2026-11-30. Read root AGENTS.md and PROJECT_STATUS.md first.
 
 ## Active workspace
 
-Phase 0 implementation was authorized. D1-D5 engineering and validation pass. D6 has a recorded controlled-plan review and pending user learning/recall. See [R0](../reports/phase_00/foundation_2026-11-30/R0.md) for evidence. The user authorized push, the branch is published and GitHub CI passed. The remaining overall phase gate is actual user learning/recall evidence. The existing repro environment was retained. Evren stays inactive.
+Phase 0 is closed with owner approval. [R0](../reports/phase_00/foundation_2026-11-30/R0.md) records the technical evidence. [ADR-0004](adr/0004-disable-learning-assessments.md) disables user learning assessments project-wide. Phase 1A awaits a start instruction.
 
 Use `D:\Github\PromptAD_Lite` (Ubuntu: `/mnt/d/Github/PromptAD_Lite`). This is a
 real checkout with the original history. Current delivery branch: `codex/phase-00-foundation`.
@@ -21,4 +21,4 @@ Run the [foundation commands](verification/foundation_commands.md) in WSL when c
 
 Known audit defects are fixed with real before/after evidence. Environment snapshots are in environments/ and fresh restoration in a separate Linux cache prefix passed version comparison, imports, CUDA and all 26 tests. Existing source, recovery and historical reports are preserved.
 
-Do not repeat boot repair, restart, D1-D4 or external-agent trials. PROJECT_STATUS and R0 control the next action. CI results and the controlled-plan review are recorded. Code and passing tests do not assess user mastery. No Phase 1 or phase tag starts automatically.
+Do not repeat boot repair, restart, D1-D4 or external-agent trials. PROJECT_STATUS and R0 control the next action. CI results and the controlled-plan review are recorded. No Phase 1 or phase tag starts automatically.

@@ -334,3 +334,7 @@ User explicitly authorized push and Phase 0 completion. Published codex/phase-00
 Recreated the captured Conda packages under /home/halit/.cache/promptad-lite/repro-restore-2026-11-30, installed the pinned pip overlay and project there, and verified every pinned pip version matched. Fresh environment pip check, imports, GPU arithmetic, 26 tests and audit passed. Existing promptad-repro stays active.
 
 Completed the controlled-plan engineering review and refreshed R0/status/handoff/risks. Engineering and validation PASS; overall Phase 0 remains PARTIAL solely for unassessed user learning/recall under AGENTS.md. No invented mastery, phase tag, merge, release or Phase 1 work.
+
+## 2026-11-30 | Phase 0 closed
+
+The owner disabled user learning assessments for the entire project and approved Phase 0 closure. ADR-0004 records this change to the controlled plan. Engineering, validation, R0 and technical review are complete. The next planned work is Phase 1A.

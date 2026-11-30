@@ -37,5 +37,5 @@ Do not add implementation-mirroring tests for mechanical documentation edits.
 
 Every experiment records code/upstream/environment/resolved config, data protocol,
 seed/support manifest, artifacts/checksums, metrics/deviations and run status.
-Every phase keeps actual test evidence, learning results and report. Do not label
+Every phase keeps actual test evidence and a phase report. Do not label
 unrun checks PASS or empty CI status green.

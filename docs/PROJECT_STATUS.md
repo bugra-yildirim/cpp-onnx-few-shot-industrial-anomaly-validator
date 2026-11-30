@@ -5,31 +5,31 @@ Updated: 2026-11-30 (Europe/Istanbul). Single current progress source.
 ```yaml
 project: cpp-onnx-few-shot-industrial-anomaly-validator
 current_phase: Phase 0 - Engineering Foundation
-phase_status: IN_PROGRESS
+phase_status: CLOSED
 workspace: D:/Github/PromptAD_Lite
 primary_execution: Ubuntu WSL2 at /mnt/d/Github/PromptAD_Lite
 windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
-next_work_package: assess deferred Phase 0 learning/recall before phase closure and Phase 1
+next_work_package: Phase 1A dataset and weight inventory, on a separate start instruction
 implementation_approval: user authorized Phase 0 implementation on 2026-11-30
-work_state: ENGINEERING_VALIDATION_COMPLETE; LEARNING_PENDING
+work_state: PHASE_0_CLOSED
 implementation_mode: direct Codex design/code/tests in this chat; WSL execution
 external_agents: optional separately agreed review; OpenCode watcher remains stopped
-execution_blocker: none for WP0.3; remaining foundation checks are open
+execution_blocker: none for Phase 0 closure
 boot_repair_authorization: APPROVED 2026-11-30; current-entry Off-to-Auto applied and verified
 windows_restart_authorization: explicitly requested by user; post-restart WSL and CUDA smoke verified 2026-11-30
 engineering_gate: PASS
 validation_gate: PASS
-learning_gate: PENDING
-phase_report_R0: COMPLETE with overall phase PARTIAL
+learning_gate: DISABLED
+phase_report_R0: COMPLETE
 master_review_required_before_phase_1: true
-controlled_plan_review: recorded; user learning assessment outstanding
+controlled_plan_review: complete; closure approved by project owner
 ```
 
 ## Current Phase 0 result
 
-The user authorized full Phase 0 implementation. D2 audit fixes, D3 Python foundation and D4 C++ foundation now pass locally. D5 CI and environment restoration pass. Remote CI now PASS after explicit user authorization. The [successful run](https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682) is recorded in R0. D6 controlled-plan review is recorded. User learning/recall remains PENDING. See [R0 and actual evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
+The user authorized full Phase 0 implementation. D2 audit fixes, D3 Python foundation and D4 C++ foundation now pass locally. D5 CI and environment restoration pass. Remote CI now PASS after explicit user authorization. The [successful run](https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682) is recorded in R0. D6 is closed. The owner disabled learning assessments across all phases in [ADR-0004](adr/0004-disable-learning-assessments.md). See [R0 and actual evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
 
 The source remains shared between Windows and WSL under ADR-0001. Existing repro environment was retained. Evren is inactive. The [phase plan](planning/PROJECT_PHASE_PLAN.md) remains the subsequent route, including the final simulated-board trial. Phase 1 is not started.
 
@@ -45,7 +45,7 @@ The source remains shared between Windows and WSL under ADR-0001. Existing repro
 | 0.8 Minimal CI | PASS | All steps passed on GitHub Ubuntu 24.04 |
 | 0.9 Documentation | PASS engineering | R0, commands, risks and controlled-plan review recorded |
 | 0.10 Environment records | PASS engineering | Fresh separate restore, version match, dependency check, imports/CUDA and 26 tests pass |
-| 0.11 Closure | OPEN | Learning pending; controlled-plan review recorded |
+| 0.11 Closure | PASS | R0, technical review and owner approval recorded |
 
 Live setuptools is 59.5.0 and pip-owned. No stale Conda metadata exists now. The historical ownership discrepancy did not reproduce. Tooling additions and Ubuntu compiler dependency updates are listed in R0.
 
@@ -97,6 +97,4 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-The user explicitly authorized push and completion. The branch is on GitHub and CI passes. Engineering and validation are complete, including a separate fresh restoration. Phase 0 overall closure requires actual user learning evidence under the supplied AGENTS.md. No mastery scores are assigned. The controlled-plan engineering review is recorded in R0.
-
-Do not replay boot recovery, coordinator trials or completed engineering checks. Use the existing repro environment for Phase 1 after the learning/phase review. Evren is inactive.
+Phase 0 is closed. Phase 1A starts on user instruction with the MVTec AD, VisA and pretrained weight inventory in WSL.

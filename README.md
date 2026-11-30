@@ -25,10 +25,10 @@ The active checkout is `D:\Github\PromptAD_Lite`, also accessible from Ubuntu at
 this one checkout. Execute and validate primarily in WSL2/Ubuntu; native Windows
 execution trials are deferred until the Linux pipeline is verified.
 
-The project is in **Phase 0 - Engineering Foundation**. Existing upstream pinning,
+**Phase 0 - Engineering Foundation** is closed. Existing upstream pinning,
 environment creation and historical evidence are preserved. WSL/CUDA, the repaired
 audit, Python tests and C++ Debug/Release checks pass. GitHub CI and fresh environment restoration pass.
-The Phase 0 learning assessment remains pending. See the
+Phase 1A is the next planned phase. See the
 [foundation commands](docs/verification/foundation_commands.md) and
 [R0 evidence](reports/phase_00/foundation_2026-11-30/R0.md).
 
@@ -44,8 +44,7 @@ ONNX visual encoder and versioned text/gallery artifacts -> Python ORT parity ->
 C++17/ORT CPU validation, parity and benchmark.
 
 Preprocessing stays outside ONNX under a shared versioned contract. Training losses
-and prompt-learning graphs are not part of C++ runtime. Critical modules require
-engineering evidence and demonstrated user understanding. See
+and prompt-learning graphs are not part of C++ runtime. Critical modules require engineering evidence. See
 [architecture](docs/ARCHITECTURE.md) and [controlled sources](docs/reference/README.md).
 
 ## Repository areas

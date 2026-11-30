@@ -1,7 +1,7 @@
 # Remaining Phase 0 delivery plan v2
 
 Date: 2026-11-30 (Europe/Istanbul).
-Status: **D1-D5 ENGINEERING COMPLETE; D6 LEARNING PENDING**.
+Status: **CLOSED**. ADR-0004 supersedes all learning assessment requirements in the historical delivery plan below.
 
 2026-11-30 update: the user authorized full Phase 0 implementation. See [R0](../../reports/phase_00/foundation_2026-11-30/R0.md) for current results. Historical D1-only authorization and missing-tool descriptions below reflect the earlier planning checkpoint.
 Authority: user chose direct Codex execution and resumed the approved first

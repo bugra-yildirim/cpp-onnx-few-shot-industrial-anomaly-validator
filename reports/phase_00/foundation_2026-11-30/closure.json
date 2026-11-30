@@ -40,10 +40,11 @@
     ".github\\workflows\\foundation.yml": "e353f8ee353fdcead4996f1f6a97177a55d7018ced97a750d7e045805c876add"
   },
   "remote_ci": "PASS",
-  "learning": "PENDING",
-  "closure": "PARTIAL",
+  "learning": "DISABLED",
+  "closure": "PASS",
   "engineering": "PASS",
   "validation": "PASS",
   "restoration": "PASS",
-  "ci_run_url": "https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682"
+  "ci_run_url": "https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682",
+  "owner_decision": "ADR-0004"
 }

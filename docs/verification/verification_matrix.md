@@ -12,8 +12,8 @@ remain OPEN until their designs, acceptance criteria and evidence are defined.
 | REQ-TEST-001 | Foundation verifier unittest now; Ruff/pytest/package/CMake/CI still future | Actual required smoke/static/build jobs green | 26 current tests, Ruff, installed package, C++ Debug/Release and actual GitHub CI pass | PASS engineering |
 | REQ-CPP-HARDEN-001 | Planned warning/static/sanitizer targets | Covered targets pass configured checks | No C++ targets yet | OPEN |
 | REQ-SEC-001 | Git exclusions, licenses, future scans/SBOM | No secrets/big data; reviewed dependencies/licenses; release integrity | Small source-history inventory; no dedicated security/release scan | PARTIAL |
-| REQ-LEARN-001 | User-first Explain/Trace/Implement/Debug, recall/transfer | Actual assessed capabilities meet relevant rubric | No scores or completed assessment | PENDING |
-| REQ-DOC-001 | Source plan, ADR, agent/status/handoff, governance docs | Evidence-backed R0 and complete phase records | R0 and controlled-plan review recorded; learning closure separate | PASS engineering |
+| REQ-LEARN-001 | User assessments | Retired by owner decision | ADR-0004 | DISABLED |
+| REQ-DOC-001 | Source plan, ADR, agent/status/handoff, governance docs | Evidence-backed R0 and complete phase records | R0 and controlled-plan review recorded | PASS engineering |
 
 The data/model/selector/Lite/ONNX/contract/C++/parity/release requirements remain
 OPEN for their own phases. Phase 0 documentation does not satisfy R1-R8 or the
@@ -21,4 +21,4 @@ final release. See PROJECT_STATUS for the operative work-package sequence.
 
 ## Phase 0 review
 
-Current engineering checks and fresh environment restoration PASS. Actual GitHub CI passes. See [R0](../../reports/phase_00/foundation_2026-11-30/R0.md) and its controlled-plan review. User learning/recall remains PENDING. Runtime sanitizer, parity, model and deployment evidence enter their later phases.
+Current engineering checks and fresh environment restoration PASS. Actual GitHub CI passes. See [R0](../../reports/phase_00/foundation_2026-11-30/R0.md) and its controlled-plan review. Phase 0 is closed under ADR-0004. Runtime sanitizer, parity, model and deployment evidence enter their later phases.

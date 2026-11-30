@@ -27,5 +27,4 @@ evidence-based decisions at their phase, not template defaults to freeze now.
 Aircraft demonstration is conditional on suitable licensed/provenanced data and
 is not a replacement for MVTec/VisA. No certification/safety-critical claim.
 
-Phase completion requires engineering + validation + learning + report + updated
-decision/risk evidence. Agent-produced code alone does not satisfy learning.
+Phase completion requires engineering, validation, a phase report and updated decision and risk records. User learning assessments are disabled under ADR-0004.

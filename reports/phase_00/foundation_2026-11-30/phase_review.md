@@ -12,10 +12,10 @@
 | Minimal CI | [Successful run](https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator/actions/runs/46416384682), step details and selected logs in this directory | PASS |
 | Environment specification | Conda builds/channels, pip versions and intent specification recorded | PASS; fresh restore version match, imports/CUDA, audit and 26 tests |
 | Documentation and risks | R0, operating commands, handoff and current status updated | PASS engineering documentation |
-| Learning | No assessed user implementation, debugging or recall evidence | PENDING |
+| User assessments | Disabled by owner decision under ADR-0004 | DISABLED |
 
 The implementation remains within Phase 0. Dataset preparation, model training, ONNX encoder export and CPU inference metrics enter later phases. The C++ executable checks the build loop. Reported numerical GPU arithmetic checks environment execution.
 
 The local work and this review were performed by the same Codex agent. Real CI supplies a fresh execution environment. No independent model or peer review is claimed.
 
-Phase 0 engineering completion and the overall phase gate are recorded separately. The required Learning Gate stays pending until actual user evidence is assessed. The user's push/completion authorization does not supply that evidence.
+Phase 0 closure was approved after engineering, validation, R0 and controlled-plan review were complete.
