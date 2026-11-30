@@ -25,3 +25,7 @@ mantığı değiştirilmedi. Sonraki uygulama/tahmin/debug görevi:
 Kullanıcıya sorulacak başlangıç recall başlıkları: aktif Python kimliği, Git
 return code vs stdout, submodule parent-repo fallback, code+env+config ayrımı.
 Gerçek cevap/uygulama kanıtı olmadan bu nottan skor veya mastery sonucu çıkarma.
+
+## 2026-11-30 uygulama kaydı
+
+Ortam raporu, Python ve C++ temelleri ajan tarafından uygulandı ve test edildi. Kullanıcıya Git hatası ile temiz durum ayrımı ve Debug/Release kullanımı soruldu. Yanıt ve uygulama/hatırlama kanıtı henüz değerlendirilmedi. Öğrenme PENDING.

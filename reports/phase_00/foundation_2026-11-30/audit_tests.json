@@ -1,0 +1,15 @@
+{
+  "command": [
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/mnt/d/Github/PromptAD_Lite/tests/foundation",
+    "-p",
+    "test_audit_environment.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "stdout": "Environment audit written to /tmp/tmpz_u06kz_/failed.json (error)\n",
+  "stderr": "test_failed_git_never_means_clean (test_audit_environment.AuditTests) ... ok\ntest_installed_broken_optional_package (test_audit_environment.AuditTests) ... ok\ntest_missing_nvidia_is_reported (test_audit_environment.AuditTests) ... ok\ntest_missing_optional_package (test_audit_environment.AuditTests) ... ok\ntest_missing_required_package (test_audit_environment.AuditTests) ... ok\ntest_report_preserves_existing_file (test_audit_environment.AuditTests) ... Cannot write audit: [Errno 17] File exists: '/tmp/tmpn7z29yl_/report.json'\nok\ntest_required_failure_has_nonzero_exit_and_report (test_audit_environment.AuditTests) ... ok\ntest_timeout_is_bounded_error (test_audit_environment.AuditTests) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.884s\n\nOK\n"
+}

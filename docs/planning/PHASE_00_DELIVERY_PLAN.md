@@ -1,7 +1,9 @@
 # Remaining Phase 0 delivery plan v2
 
 Date: 2026-11-30 (Europe/Istanbul).
-Status: **D1 ENGINEERING COMPLETE; D2 NEXT PLANNED DELIVERY**.
+Status: **D1-D4 ENGINEERING COMPLETE; D5 PARTIAL; D6 OPEN**.
+
+2026-11-30 update: the user authorized full Phase 0 implementation. See [R0](../../reports/phase_00/foundation_2026-11-30/R0.md) for current results. Historical D1-only authorization and missing-tool descriptions below reflect the earlier planning checkpoint.
 Authority: user chose direct Codex execution and resumed the approved first
 package with "devam edelim". D1 was implemented and validated in WSL.
 See [actual acceptance](../../reports/phase_00/wp0_3_verifier_2026-11-30/README.md).

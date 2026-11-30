@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.20)
+project(promptad_lite LANGUAGES CXX)
+
+include(CTest)
+add_executable(promptad_lite_smoke cpp/main.cpp)
+target_compile_features(promptad_lite_smoke PRIVATE cxx_std_17)
+set_target_properties(promptad_lite_smoke PROPERTIES CXX_EXTENSIONS OFF)
+if(MSVC)
+    target_compile_options(promptad_lite_smoke PRIVATE /W4 /WX)
+else()
+    target_compile_options(promptad_lite_smoke PRIVATE -Wall -Wextra -Wpedantic -Werror)
+endif()
+add_test(NAME foundation_smoke COMMAND promptad_lite_smoke)
+set_tests_properties(foundation_smoke PROPERTIES
+    PASS_REGULAR_EXPRESSION "PromptAD-Lite foundation ready")

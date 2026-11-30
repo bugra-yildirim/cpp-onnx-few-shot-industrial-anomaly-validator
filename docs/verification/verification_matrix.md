@@ -18,3 +18,7 @@ remain OPEN until their designs, acceptance criteria and evidence are defined.
 The data/model/selector/Lite/ONNX/contract/C++/parity/release requirements remain
 OPEN for their own phases. Phase 0 documentation does not satisfy R1-R8 or the
 final release. See PROJECT_STATUS for the operative work-package sequence.
+
+## Phase 0 implementation evidence update
+
+REQ-ENV-001 is PARTIAL for overall reproducibility: live imports, dependency checks, CUDA and entry-point compatibility pass; snapshots exist with restoration limitations. REQ-TEST-001 is PARTIAL overall: 26 Python tests, Ruff and both C++ build/CTest configurations pass, while remote CI is pending. REQ-DOC-001 remains PARTIAL until R0 review. REQ-LEARN-001 remains PENDING. See [R0 evidence](../../reports/phase_00/foundation_2026-11-30/R0.md). Earlier unimplemented-tool observations in the initial table are historical.

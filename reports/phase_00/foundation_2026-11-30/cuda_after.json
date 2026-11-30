@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-c",
+    "import torch,importlib.metadata as m; print(torch.__version__,torch.cuda.is_available(),torch.tensor([1,2,3],device='cuda').sum().item()); print('setuptools',m.version('setuptools'))"
+  ],
+  "returncode": 0,
+  "stdout": "2.3.0+cu118 True 6\nsetuptools 59.5.0\n",
+  "stderr": ""
+}

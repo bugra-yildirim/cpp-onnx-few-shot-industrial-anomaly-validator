@@ -1,0 +1,10 @@
+{
+  "command": [
+    "cmake",
+    "--preset",
+    "debug"
+  ],
+  "returncode": 0,
+  "stdout": "-- The CXX compiler identification is GNU 15.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- Configuring done (2.5s)\n-- Generating done (0.0s)\n-- Build files have been written to: /home/halit/.cache/promptad-lite/build/debug\n",
+  "stderr": ""
+}

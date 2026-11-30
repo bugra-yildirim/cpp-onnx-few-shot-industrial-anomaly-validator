@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==75.8.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptad-lite"
+version = "0.0.1"
+description = "Few-shot anomaly detection research and deployment validation"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/foundation"]
+pythonpath = ["src", "scripts"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+include = ["src/**/*.py", "scripts/audit_environment.py", "scripts/verify_upstream.py", "tests/foundation/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+

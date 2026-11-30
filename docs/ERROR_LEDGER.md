@@ -6,9 +6,9 @@ claimed by workspace organization.
 | ID | Problem / root cause | Detection | Fix / regression | Status |
 |---|---|---|---|---|
 | ENV-RECOVERY-001 | Ubuntu startup failed with hypervisor launch disabled | Elevated features/firmware enabled; Off and HCS failure | Approved Off-to-Auto, user-requested restart, then successful WSL/shared-path/import/CUDA checks on 2026-11-30 | RESOLVED for startup; full foundation remains open |
-| AUDIT-001 | Git failure appears clean: return codes ignored, empty stdout converted to false | Mock exit 128 -> empty SHAs and both dirty flags false | User-first explicit error/unknown handling; permanent regression needed | OPEN |
-| AUDIT-002 | Missing nvidia-smi aborts audit: executable lookup raises before return-code handling | Mock FileNotFoundError escapes | Structured unavailable result; missing-executable regression needed | OPEN |
-| AUDIT-003 | Optional ML packages imported unconditionally | Source/AST shows top-level ONNX/ORT/OpenCV/NumPy imports | Verify absence handling; classify import failure vs real broken dependency | OPEN, static finding |
+| AUDIT-001 | Git failure appears clean: return codes ignored, empty stdout converted to false | Mock exit 128 -> empty SHAs and both dirty flags false | Null unknown status, bounded commands, eight audit regressions and live report | RESOLVED |
+| AUDIT-002 | Missing nvidia-smi aborts audit: executable lookup raises before return-code handling | Mock FileNotFoundError escapes | Structured unavailable result and missing-executable regression pass | RESOLVED |
+| AUDIT-003 | Optional ML packages imported unconditionally | Source/AST shows top-level ONNX/ORT/OpenCV/NumPy imports | Lazy imports distinguish unavailable from broken installed dependency; regressions pass | RESOLVED |
 | STATUS-001 | README claimed environment creation was next, omitting September work | Commit/report comparison | README replaced with current status links; historical evidence retained | RESOLVED for workspace; keep current status updated |
 
 Evidence: [fault probes](../reports/recovery_2026-11-29/audit_fault_probes.json),
@@ -47,3 +47,5 @@ Closure: OC-005 selects the actual last assistant independently of visible text.
 empty-stop regressions both fail against the previous candidate. Evidence and
 ACCEPTED review: `reports/agent_runs/OC-005/controller_validation.md`. Historical
 reports remain unchanged; this resolution passes no application or learning gate.
+
+Phase 0 implementation update: AUDIT-001/002/003 are resolved by schema-2 audit with before/after evidence in [R0](../reports/phase_00/foundation_2026-11-30/R0.md). Earlier open observations above are historical.

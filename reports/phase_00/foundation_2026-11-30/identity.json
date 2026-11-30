@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-c",
+    "import importlib.metadata as m,torch,shutil,os; print(m.version('setuptools')); print(torch.__version__,torch.cuda.is_available()); print(torch.tensor([1,2,3],device='cuda').sum().item()); print('sudo',os.getuid()); print(shutil.which('sudo'))"
+  ],
+  "returncode": 0,
+  "stdout": "59.5.0\n2.3.0+cu118 True\n6\nsudo 1000\n/usr/bin/sudo\n",
+  "stderr": ""
+}

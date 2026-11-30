@@ -26,10 +26,11 @@ this one checkout. Execute and validate primarily in WSL2/Ubuntu; native Windows
 execution trials are deferred until the Linux pipeline is verified.
 
 The project is in **Phase 0 - Engineering Foundation**. Existing upstream pinning,
-environment creation and a historical audit are preserved. Python/C++ skeletons
-and CI are still unfinished. Linux runtime checks are blocked by a Windows
-hypervisor launch setting; see the status record. No model reproduction results
-or successful phase closure are claimed.
+environment creation and historical evidence are preserved. WSL/CUDA, the repaired
+audit, Python tests and C++ Debug/Release checks pass. CI configuration is ready;
+actual remote validation and phase closure remain pending. See the
+[foundation commands](docs/verification/foundation_commands.md) and
+[R0 evidence](reports/phase_00/foundation_2026-11-30/R0.md).
 
 Datasets, environments, caches and large model/build artifacts stay outside the
 checkout on Linux storage. [ADR-0001](docs/adr/0001-windows-workspace-wsl-execution.md)

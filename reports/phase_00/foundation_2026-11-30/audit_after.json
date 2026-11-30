@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "scripts/audit_environment.py",
+    "--output",
+    "reports/phase_00/foundation_2026-11-30/environment_after_tools.json"
+  ],
+  "returncode": 0,
+  "stdout": "Environment audit written to reports/phase_00/foundation_2026-11-30/environment_after_tools.json (ok)\n",
+  "stderr": ""
+}

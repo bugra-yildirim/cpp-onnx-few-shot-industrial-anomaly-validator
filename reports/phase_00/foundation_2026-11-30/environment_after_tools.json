@@ -1,0 +1,173 @@
+{
+  "schema_version": 2,
+  "captured_at": "2026-11-30T12:02:48.023174+00:00",
+  "platform": {
+    "system": "Linux",
+    "release": "6.18.58.1-microsoft-standard-WSL2",
+    "machine": "x86_64",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43"
+  },
+  "python": {
+    "version": "3.10.21 | packaged by conda-forge | (main, Aug 21 2026, 22:42:31) [GCC 14.4.0]",
+    "executable": "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "prefix": "/home/halit/miniforge3/envs/promptad-repro",
+    "implementation": "CPython"
+  },
+  "cpu": {
+    "model": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+    "logical_cpu_count": 16
+  },
+  "torch_cuda": {
+    "status": "ok",
+    "torch_version": "2.3.0+cu118",
+    "cuda_runtime": "11.8",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "gpus": [
+      "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+    ]
+  },
+  "nvidia": {
+    "status": "ok",
+    "returncode": 0,
+    "stdout": "Mon Nov 30 15:02:49 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 595.71.01              Driver Version: 596.36         CUDA Version: 13.2     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3050 ...    On  |   00000000:01:00.0  On |                  N/A |\n| N/A   51C    P0             18W /   82W |    1913MiB /   4096MiB |     14%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+    "stderr": "",
+    "available": true,
+    "driver_version": "596.36",
+    "reported_cuda_version": "13.2"
+  },
+  "packages": {
+    "numpy": {
+      "status": "ok",
+      "required": true,
+      "version": "1.26.4"
+    },
+    "opencv": {
+      "status": "ok",
+      "required": true,
+      "version": "4.9.0"
+    },
+    "torch": {
+      "status": "ok",
+      "required": true,
+      "version": "2.3.0+cu118"
+    },
+    "torchvision": {
+      "status": "ok",
+      "required": true,
+      "version": "0.18.0+cu118"
+    },
+    "timm": {
+      "status": "ok",
+      "required": true,
+      "version": "0.9.16"
+    },
+    "scikit_learn": {
+      "status": "ok",
+      "required": true,
+      "version": "1.4.2"
+    },
+    "scikit_image": {
+      "status": "ok",
+      "required": true,
+      "version": "0.23.2"
+    },
+    "pandas": {
+      "status": "ok",
+      "required": true,
+      "version": "2.2.2"
+    },
+    "scipy": {
+      "status": "ok",
+      "required": true,
+      "version": "1.13.0"
+    },
+    "loguru": {
+      "status": "ok",
+      "required": true,
+      "version": "0.7.2"
+    },
+    "tqdm": {
+      "status": "ok",
+      "required": true,
+      "version": "4.66.2"
+    },
+    "pillow": {
+      "status": "ok",
+      "required": true,
+      "version": "12.3.0"
+    },
+    "ftfy": {
+      "status": "ok",
+      "required": true,
+      "version": "6.3.1"
+    },
+    "regex": {
+      "status": "ok",
+      "required": true,
+      "version": "2026.9.3"
+    },
+    "onnx": {
+      "status": "ok",
+      "required": false,
+      "version": "1.16.0"
+    },
+    "onnxruntime": {
+      "status": "ok",
+      "required": false,
+      "version": "1.17.3"
+    },
+    "torchaudio": {
+      "status": "ok",
+      "required": false,
+      "version": "2.3.0+cu118"
+    },
+    "diffusers": {
+      "status": "ok",
+      "required": false,
+      "version": "0.27.2"
+    },
+    "transformers": {
+      "status": "ok",
+      "required": false,
+      "version": "4.40.1"
+    },
+    "open_clip_torch": {
+      "status": "ok",
+      "required": false,
+      "version": null
+    },
+    "huggingface_hub": {
+      "status": "ok",
+      "required": true,
+      "version": "0.22.2"
+    },
+    "accelerate": {
+      "status": "ok",
+      "required": false,
+      "version": "0.29.3"
+    },
+    "protobuf": {
+      "status": "ok",
+      "required": false,
+      "version": "4.25.3"
+    }
+  },
+  "git": {
+    "status": "ok",
+    "errors": [],
+    "project_sha": "2fcb032674a4c5a921f273ce7a8b6162120047fa",
+    "project_dirty": true,
+    "upstream_sha": "0f86ce0dc1ed59007d51348d8d566aed31360cf9",
+    "upstream_dirty": false
+  },
+  "tools": {
+    "git": "/usr/bin/git",
+    "gcc": "/usr/bin/gcc",
+    "g++": "/usr/bin/g++",
+    "cmake": "/usr/bin/cmake",
+    "ctest": "/usr/bin/ctest",
+    "ninja": null
+  },
+  "status": "ok"
+}

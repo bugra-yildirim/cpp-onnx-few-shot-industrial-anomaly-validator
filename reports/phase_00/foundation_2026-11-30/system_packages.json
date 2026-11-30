@@ -1,0 +1,14 @@
+{
+  "command": [
+    "dpkg-query",
+    "-W",
+    "build-essential",
+    "cmake",
+    "gcc",
+    "g++",
+    "libc6"
+  ],
+  "returncode": 0,
+  "stdout": "build-essential\t12.12ubuntu2.26.04.2\ncmake\t4.2.3-2ubuntu2\ng++\t4:15.2.0-5ubuntu1\ngcc\t4:15.2.0-5ubuntu1\nlibc6:amd64\t2.43-2ubuntu2.7\n",
+  "stderr": ""
+}

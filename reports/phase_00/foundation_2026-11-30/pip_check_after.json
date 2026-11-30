@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-m",
+    "pip",
+    "check"
+  ],
+  "returncode": 0,
+  "stdout": "No broken requirements found.\n",
+  "stderr": ""
+}

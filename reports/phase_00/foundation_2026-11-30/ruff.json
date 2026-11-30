@@ -1,0 +1,11 @@
+{
+  "command": [
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "returncode": 0,
+  "stdout": "All checks passed!\n",
+  "stderr": ""
+}

@@ -1,0 +1,22 @@
+name: Foundation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: python -m pip install -r requirements/tooling.txt .
+      - run: python -c "import promptad_lite; print(promptad_lite.__version__)"
+      - run: python -m ruff check .
+      - run: python -m pytest -q
+      - run: cmake --preset debug
+      - run: cmake --build --preset debug
+      - run: ctest --preset debug
+      - run: cmake --preset release
+      - run: cmake --build --preset release
+      - run: ctest --preset release

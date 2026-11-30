@@ -85,3 +85,7 @@ case-only names and assumptions about Windows case sensitivity.
 Future CMake presets should build outside Windows source on Linux storage.
 Exact presets/compiler/dependency paths belong to WP0.7. Native Windows validation
 comes later and needs separate environment and verification evidence.
+
+## Phase 0 implementation update
+
+Python package, pytest/Ruff, GNU C++ and CMake are now installed and verified. Follow [foundation commands](verification/foundation_commands.md). CMake builds outside the checkout in the Linux cache. [R0](../reports/phase_00/foundation_2026-11-30/R0.md) supersedes the earlier unavailable-tool observations.

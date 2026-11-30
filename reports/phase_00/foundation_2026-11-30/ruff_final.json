@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-m",
+    "ruff",
+    "check",
+    "."
+  ],
+  "returncode": 0,
+  "stdout": "All checks passed!\n",
+  "stderr": ""
+}

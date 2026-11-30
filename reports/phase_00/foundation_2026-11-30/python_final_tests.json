@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "returncode": 0,
+  "stdout": "..........................                                               [100%]\n26 passed in 3.70s\n",
+  "stderr": ""
+}

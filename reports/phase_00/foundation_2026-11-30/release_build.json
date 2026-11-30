@@ -1,0 +1,11 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "--preset",
+    "release"
+  ],
+  "returncode": 0,
+  "stdout": "[ 50%] Building CXX object CMakeFiles/promptad_lite_smoke.dir/cpp/main.cpp.o\n[100%] Linking CXX executable promptad_lite_smoke\n[100%] Built target promptad_lite_smoke\n",
+  "stderr": ""
+}

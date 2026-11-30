@@ -11,9 +11,9 @@ primary_execution: Ubuntu WSL2 at /mnt/d/Github/PromptAD_Lite
 windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
-next_work_package: D2 - WP0.4 dependency ownership/compatibility review, then WP0.5 audit repairs
-implementation_approval: D1 delivered; user learning assessment pending; later deliveries not started
-work_state: D1_ENGINEERING_COMPLETE; ready for the next delivery instruction
+next_work_package: D5 remote CI authorization/validation, then D6 learning and closure review
+implementation_approval: user authorized Phase 0 implementation on 2026-11-30
+work_state: D1-D4_ENGINEERING_COMPLETE; D5_PARTIAL; D6_OPEN
 implementation_mode: direct Codex design/code/tests in this chat; WSL execution
 external_agents: optional separately agreed review; OpenCode watcher remains stopped
 execution_blocker: none for WP0.3; remaining foundation checks are open
@@ -26,38 +26,27 @@ phase_report_R0: PENDING
 master_review_required_before_phase_1: true
 ```
 
-## Baseline and workspace decision
+## Current Phase 0 result
 
-Six original commits, the remote and initialized pinned submodule were recovered
-without resetting or changing the original Ubuntu checkout. GitHub main matched
-`bf49d26` at recovery. Setup branch was `chore/workspace-handoff`; D1 is on
-`feat/verify-upstream`. No push/merge/release.
-Determine current HEAD using Git rather than a self-referential document hash.
+The user authorized full Phase 0 implementation. D2 audit fixes, D3 Python foundation and D4 C++ foundation now pass locally. D5 CI configuration and environment records are prepared. Remote CI is NOT RUN pending explicit push authorization. D6 user learning and closure review remain PENDING. See [R0 and actual evidence](../reports/phase_00/foundation_2026-11-30/R0.md).
 
-The user accepted the Windows source/docs workspace + WSL execution arrangement
-on 2026-11-29, deferring Windows-native execution tests until the end.
-[ADR-0001](adr/0001-windows-workspace-wsl-execution.md) records the change from the
-plan's Linux source-location preference. Agent entry, handoff, controlled sources
-and progress records now live in this checkout.
+The source remains shared between Windows and WSL under ADR-0001. Existing repro environment was retained. Evren is inactive. The [phase plan](planning/PROJECT_PHASE_PLAN.md) remains the subsequent route, including the final simulated-board trial. Phase 1 is not started.
 
-## Work packages
+| WP | Status | Evidence / remaining work |
+|---|---|---|
+| 0.1 Host/WSL audit | PASS engineering | Live schema-2 audit including hardware and tool inventory |
+| 0.2 Repository/hygiene | PASS recorded baseline | Original history preserved, upstream unchanged |
+| 0.3 Upstream | PASS engineering | Existing verifier and fixture evidence retained |
+| 0.4 Repro environment | PASS current import/entry-point compatibility | pip check, upstream help, CUDA pass; model/data evidence belongs to Phase 1 |
+| 0.5 Audit | PASS engineering | Eight regression cases, live report; historical reports preserved |
+| 0.6 Python foundation | PASS engineering | Installed package import, 26 pytest cases and Ruff pass |
+| 0.7 C++ foundation | PASS engineering | Debug/Release build and CTest pass |
+| 0.8 Minimal CI | PARTIAL | Workflow ready and local checks pass; actual remote run pending |
+| 0.9 Documentation | PARTIAL | R0 draft/commands/status updated; closure review pending |
+| 0.10 Environment records | PARTIAL | Intent and Conda/pip snapshots captured; fresh restoration NOT RUN |
+| 0.11 Closure | OPEN | Learning, remote CI and Master review pending |
 
-| WP | Status | Evidence | Next missing work |
-|---|---|---|---|
-| 0.1 Host/WSL audit | PARTIAL | Historical host audit; live WSL/shared-path/CUDA checks pass | Integrate live tool inventory into complete foundation audit |
-| 0.2 Repository/hygiene | PASS for recorded baseline and shared-path recheck | `a3c1218`; history preserved; WSL parent/upstream clean | Retain one active checkout |
-| 0.3 Official upstream | PASS (engineering) | Pin/provenance plus recurring verifier; 18 Linux tests, 12 black-box cases, real pin passes | Preserve pin/read-only policy; user learning remains pending |
-| 0.4 Repro environment | PARTIAL | Live Python 3.10.21/torch 2.3.0+cu118 imports and CUDA arithmetic pass | Full compatibility/dependency-intent and Conda/pip ownership verification |
-| 0.5 Environment audit | PARTIAL | `0866bde`, `bf49d26`; two defects reproduced | User-first fixes/regression; optional imports; live rerun |
-| 0.6 Python foundation | OPEN | No package/pyproject; pytest/Ruff unavailable in activated repro env | Skeleton and actual smoke checks |
-| 0.7 C++/CMake foundation | OPEN | No targets/presets; gcc/g++/cmake/ctest/ninja not on activated PATH | Toolchain setup, Debug/Release + CTest |
-| 0.8 Minimal CI | OPEN | No workflow or successful CI evidence | Implement and observe actual successful jobs |
-| 0.9 Initial documentation | PARTIAL | Agent/docs index, ADR, upstream/dataset/standards and phase-0 matrix | Review against live env; relevant ADRs/learning evidence |
-| 0.10 Environment lock | OPEN | Inventory only, no working spec/lock | Verify compatibility, capture Conda AND pip |
-| 0.11 Phase closure | OPEN | No approved R0 closure or tag | Complete gates, R0 and Master review |
-
-Do not recreate the existing environment or repeat pinning. Workspace organization
-does not complete Python/C++ foundations or Phase 0.
+Live setuptools is 59.5.0 and pip-owned. No stale Conda metadata exists now. The historical ownership discrepancy did not reproduce. Tooling additions and Ubuntu compiler dependency updates are listed in R0.
 
 ## Tests and evidence
 
@@ -121,46 +110,6 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-The user's "devam edelim" resumed the approved direct D1 package. Codex implemented
-and verified WP0.3 here under [ADR-0003](adr/0003-direct-codex-execution.md).
-Do not repeat the implementation or earlier coordination/boot work. OC-006 is
-historical cancellation evidence; no external job ran in D1. Learning debt stays
-PENDING, and later deliveries have not started.
+Finish the pending remote CI step after explicit user authorization to push the reviewed local branch. Record actual run results. Complete user learning/recall evidence and Master review before Phase 0 closure. Use [R0](../reports/phase_00/foundation_2026-11-30/R0.md) and the [foundation commands](verification/foundation_commands.md).
 
-Next planned package is D2: inspect live Conda/pip ownership and upstream dependency
-intent (WP0.4), then repair the three known audit defects with regression evidence
-(WP0.5). Keep the existing repro environment; no blind upgrades/recreation. See
-[delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) for scope. Do not start Phase 1.
-
-Preparation for the Phase 0 trial is recorded in
-[execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
-files were prepared and then explicitly executed at the user's request. OC-004
-remains REVISION_REQUIRED historically; its explicit follow-up OC-005 is ACCEPTED.
-The tooling trial is complete. Resume the Linux-dependent sequence below; gates
-and boot authorization remain unchanged.
-
-2026-11-30 recheck: outside the managed sandbox, WSL enumerates Ubuntu as stopped
-WSL2, but `/bin/true` still fails with `HCS_E_HYPERV_NOT_INSTALLED`.
-[Evidence](../reports/resume_2026-11-30/wsl_startup.json). Initial sandbox
-enumeration access denial was an execution restriction, not proof of distro loss.
-The diagnosed boot setting comes from the prior elevated read-only audit; no
-boot configuration was changed during this recheck.
-
-Subsequent explicit user approval authorized the targeted repair. Elevated read
-confirmed current-entry Off; setting Auto succeeded (exit 0), and a second read
-confirmed Auto. [Repair evidence](../reports/resume_2026-11-30/boot_repair.json).
-No restart occurred. WSL/runtime acceptance remains pending after the user restarts.
-At the user's request, a pre-restart retry after the repair still returned the
-same HCS error; [actual output](../reports/resume_2026-11-30/wsl_after_repair_before_restart.json).
-
-Post-restart result: Ubuntu starts successfully; existing environment activation
-selects `/home/halit/miniforge3/envs/promptad-repro/bin/python`. CUDA is available
-on RTX 3050 Ti, and GPU sum `[1,2,3]` returns 6. Shared checkout/pin are correct
-and clean. The WSL startup blocker is resolved; this is not Phase 0 closure.
-
-1. Do not repeat boot repair/restart. Startup and initial runtime recheck passed.
-2. Keep using `/mnt/d/Github/PromptAD_Lite` and existing `promptad-repro`.
-3. WP0.3 engineering is complete; its deferred learning is separately recorded.
-   Next: revalidate WP0.4 and repair WP0.5 with regression evidence in D2.
-4. Continue WP0.6 onward in order. Update status/session/handoff after meaningful
-   work and keep all phase gates explicit.
+Do not replay D1-D4, boot recovery or coordinator trials. Existing baseline/coordination descriptions above are historical observations. Current full-phase implementation authorization supersedes earlier D1-only scope notes. No Phase 1 experiment starts automatically.

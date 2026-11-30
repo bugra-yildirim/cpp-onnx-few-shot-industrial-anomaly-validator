@@ -1,0 +1,9 @@
+# Human intent. Full observed versions are in pip-resolved.txt and the Conda snapshot.
+name: promptad-repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.21
+  - pip=26.2.1
+  - pip:
+      - -r pip-resolved.txt

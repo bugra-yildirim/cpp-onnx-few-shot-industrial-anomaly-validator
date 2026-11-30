@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "train_cls.py",
+    "--help"
+  ],
+  "returncode": 0,
+  "stdout": "usage: train_cls.py [-h] [--dataset {mvtec,visa}] [--class_name CLASS_NAME]\n                    [--img-resize IMG_RESIZE] [--img-cropsize IMG_CROPSIZE]\n                    [--resolution RESOLUTION] [--batch-size BATCH_SIZE]\n                    [--vis {True,False}] [--root-dir ROOT_DIR]\n                    [--load-memory LOAD_MEMORY] [--cal-pro CAL_PRO]\n                    [--seed SEED] [--gpu-id GPU_ID] [--pure-test PURE_TEST]\n                    [--k-shot K_SHOT]\n                    [--backbone {ViT-B-16-plus-240,ViT-B-16}]\n                    [--pretrained_dataset PRETRAINED_DATASET]\n                    [--use-cpu USE_CPU] [--n_ctx N_CTX] [--n_ctx_ab N_CTX_AB]\n                    [--n_pro N_PRO] [--n_pro_ab N_PRO_AB] [--Epoch EPOCH]\n                    [--lr LR] [--momentum MOMENTUM]\n                    [--weight_decay WEIGHT_DECAY] [--lambda1 LAMBDA1]\n\nAnomaly detection\n\noptions:\n  -h, --help            show this help message and exit\n  --dataset {mvtec,visa}\n  --class_name CLASS_NAME\n  --img-resize IMG_RESIZE\n  --img-cropsize IMG_CROPSIZE\n  --resolution RESOLUTION\n  --batch-size BATCH_SIZE\n  --vis {True,False}\n  --root-dir ROOT_DIR\n  --load-memory LOAD_MEMORY\n  --cal-pro CAL_PRO\n  --seed SEED\n  --gpu-id GPU_ID\n  --pure-test PURE_TEST\n  --k-shot K_SHOT\n  --backbone {ViT-B-16-plus-240,ViT-B-16}\n  --pretrained_dataset PRETRAINED_DATASET\n  --use-cpu USE_CPU\n  --n_ctx N_CTX\n  --n_ctx_ab N_CTX_AB\n  --n_pro N_PRO\n  --n_pro_ab N_PRO_AB\n  --Epoch EPOCH\n  --lr LR\n  --momentum MOMENTUM\n  --weight_decay WEIGHT_DECAY\n  --lambda1 LAMBDA1\n",
+  "stderr": ""
+}

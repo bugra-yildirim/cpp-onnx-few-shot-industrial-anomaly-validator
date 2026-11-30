@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-c",
+    "import sys;sys.path.insert(0,'/mnt/d/Github/PromptAD_Lite/third_party/PromptAD');import PromptAD; print('PromptAD import PASS')"
+  ],
+  "returncode": 0,
+  "stdout": "PromptAD import PASS\n",
+  "stderr": ""
+}

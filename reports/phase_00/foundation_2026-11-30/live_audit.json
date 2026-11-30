@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/mnt/d/Github/PromptAD_Lite/scripts/audit_environment.py",
+    "--output",
+    "/mnt/d/Github/PromptAD_Lite/reports/phase_00/foundation_2026-11-30/environment_before_tools.json"
+  ],
+  "returncode": 0,
+  "stdout": "Environment audit written to /mnt/d/Github/PromptAD_Lite/reports/phase_00/foundation_2026-11-30/environment_before_tools.json (ok)\n",
+  "stderr": ""
+}

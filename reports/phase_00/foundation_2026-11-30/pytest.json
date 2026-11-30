@@ -1,0 +1,10 @@
+{
+  "command": [
+    "-m",
+    "pytest",
+    "-q"
+  ],
+  "returncode": 0,
+  "stdout": "..........................                                               [100%]\n26 passed in 3.71s\n",
+  "stderr": ""
+}

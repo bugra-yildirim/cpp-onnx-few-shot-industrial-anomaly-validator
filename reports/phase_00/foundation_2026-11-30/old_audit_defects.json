@@ -1,0 +1,6 @@
+{
+  "source_commit": "2fcb032",
+  "returncode": 0,
+  "stdout": "{\"old_failed_git\": {\"project_sha\": \"\", \"project_dirty\": false, \"upstream_sha\": \"\", \"upstream_dirty\": false}}\nold_missing_nvidia: unhandled FileNotFoundError\n",
+  "stderr": ""
+}

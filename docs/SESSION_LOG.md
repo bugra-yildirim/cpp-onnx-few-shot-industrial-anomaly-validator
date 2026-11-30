@@ -308,3 +308,21 @@ Final record checks: Python 3.10 syntax parsing, tested source/oracle hashes,
 recorded acceptance outputs, 69 local Markdown links and diff whitespace pass.
 Real upstream HEAD/status remain unchanged/clean. No unrelated host-suite rerun
 or broader testing was added after the focused checks passed.
+
+## 2026-11-30 | Project-wide technical review before replanning
+
+Compared the Master Plan, existing acceptance evidence, CVPR paper and pinned training, data, scoring and encoder paths. Recorded checkpoint selection on test AUROC, support/evaluation channel differences, positional support selection, task-specific scoring and first-forward export concerns in the [technical review](planning/PROMPTAD_LITE_TECHNICAL_REVIEW.md). The next discussion will reconsider the plan using these findings. No model run, new performance evidence, phase transition or D2 implementation.
+
+The user added a final simulated-board trial after CPU validation. The review records the proposed reference score and map comparison. Target selection remains open.
+
+## 2026-11-30 | Full phase plan prepared for review
+
+The [phase plan](planning/PROJECT_PHASE_PLAN.md) records goals, inputs, tasks, training, checks and outputs through the final simulated-board trial and R8. It retains the controlled plan's phase/report mapping and carries forward the review findings. D2 awaits the user's start instruction. Work will proceed here with WSL validation and Evren inactive.
+
+## 2026-11-30 | Authorized Phase 0 implementation
+
+The user requested Phase 0 execution. Codex implemented D2-D4 directly and prepared D5/D6. Preserved earlier planning edits and upstream. Added schema-2 partial-safe audit with eight regressions, installable Python package, pinned pytest/Ruff, C++17/CMake Debug/Release smoke and lightweight CI. Before-fix evidence reproduces failed Git and missing NVIDIA utility defects. All 26 Python cases pass with pytest and without site packages; Ruff and both CTest configurations pass.
+
+Existing ML imports, both upstream help commands, pip check and CUDA arithmetic pass. Added tooling and Ubuntu compiler dependencies. Apt's required transaction also upgraded libc-bin, libc6, libc-gconv-modules-extra and locales. Conda/pip snapshots and human intent captured. Actual setuptools ownership is consistent at pip 59.5.0; historical conflict no longer reproduces.
+
+[R0](../reports/phase_00/foundation_2026-11-30/R0.md) links actual outputs and states remaining gates. Remote push/CI, fresh restoration, user learning and Master review remain pending. A short learning question was presented. No model run or Phase 1 work. No Evren dispatch.

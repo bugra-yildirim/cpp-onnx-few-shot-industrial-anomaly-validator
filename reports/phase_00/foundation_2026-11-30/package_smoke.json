@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-c",
+    "import promptad_lite; print(promptad_lite.__version__,promptad_lite.__file__)"
+  ],
+  "returncode": 0,
+  "stdout": "0.0.1 /home/halit/miniforge3/envs/promptad-repro/lib/python3.10/site-packages/promptad_lite/__init__.py\n",
+  "stderr": ""
+}
