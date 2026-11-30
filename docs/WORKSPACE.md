@@ -57,8 +57,13 @@ the known-defective audit before reviewing its failure/output handling.
 
 Default work is direct Codex design/code/tests in this chat with WSL project
 execution; see ADR-0003. The queue below is retained and inactive. Do not start
-or enqueue it for the user's generic "başla" command. External work is optional
-and separately agreed; current implementation waits for that start command.
+or enqueue it for the user's generic start/resume command. External work is
+optional and separately agreed; use PROJECT_STATUS for current delivery progress.
+
+Execution update: the user resumed D1, which is now complete under ADR-0003;
+no queue was started. Run `python -B scripts/verify_upstream.py` in the existing
+Linux repro environment for the implemented recurring upstream check. See
+reports/phase_00/wp0_3_verifier_2026-11-30/README.md for actual acceptance.
 
 Use `scripts/agent_queue.ps1 status`, `start`, `stop`, and `doctor` for the installed
 host coordinator. Read [AGENT_WORKFLOW](AGENT_WORKFLOW.md) before defining/enqueueing

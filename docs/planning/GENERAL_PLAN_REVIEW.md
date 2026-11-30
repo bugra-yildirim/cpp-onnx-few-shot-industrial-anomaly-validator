@@ -7,7 +7,7 @@ authorize implementation or replace the controlled source. ADR-0001/0002 remain.
 Historical discussion snapshot: WSL startup/import/CUDA readiness and the writing
 trial were subsequently verified. Model/data feasibility remains open. The current
 Phase 0 route is [delivery plan v2](PHASE_00_DELIVERY_PLAN.md): direct Codex
-implementation under ADR-0003, waiting for the user's "başla". Initial default
+implementation under ADR-0003, D1 engineering delivered and D2 planned next. Initial default
 external-executor assumptions below are historical. Do not replay resolved
 prerequisites or external jobs from this draft.
 

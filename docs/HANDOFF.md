@@ -5,7 +5,7 @@ Updated: 2026-11-30. Read root AGENTS.md and PROJECT_STATUS.md first.
 ## Active workspace
 
 Use `D:\Github\PromptAD_Lite` (Ubuntu: `/mnt/d/Github/PromptAD_Lite`). This is a
-real checkout with the original history. Setup branch: `chore/workspace-handoff`.
+real checkout with the original history. Current delivery branch: `feat/verify-upstream`.
 Use Git for current HEAD/status. Original remote:
 `https://github.com/bugra-yildirim/cpp-onnx-few-shot-industrial-anomaly-validator.git`.
 
@@ -39,21 +39,19 @@ pin are correct/clean, existing repro activation/imports work, CUDA is available
 and GPU tensor arithmetic passes. Evidence:
 reports/resume_2026-11-30/post_restart_check.json. Do not repeat the repair/restart.
 
-Initial startup/runtime/Git verification is complete. Follow WORKSPACE.md; complete
-`recovery/NEXT_WORK_PACKAGE.md`. Do not repeat pinning or recreate `promptad-repro`.
-Revalidate compatibility and fix AUDIT-001/002/003 using real regression evidence.
+Initial startup/runtime/Git verification and WP0.3 engineering are complete.
+The user resumed with "devam edelim"; verifier and focused fixtures were directly
+implemented and checked in WSL. Read
+reports/phase_00/wp0_3_verifier_2026-11-30/README.md: 18 tests and all 12 preauthored
+black-box cases passed; real pinned upstream passes; no dependency/upstream change.
+The oracle at reports/agent_runs/OC-006/controller_probe_draft.py was preserved
+unmodified, with actual run evidence in the new WP0.3 report directory.
 
-Latest request: update the plan for direct Codex implementation here, then wait
-for the user's "başla". See docs/planning/PHASE_00_DELIVERY_PLAN.md v2 and
-docs/adr/0003-direct-codex-execution.md. Documentation only until that command.
-
-On "başla", implement verifier and focused fixtures directly, validate with WSL,
-separately derived acceptance cases and the real clean upstream, then record and
-commit the result. The user delegated engineering; do not repeat that permission
-or require the deferred exercise before coding. Learning debt stays PENDING.
-Use reports/agent_runs/OC-006/controller_probe_draft.py as an unexecuted draft,
-not a passing test. No later delivery/install/remote write/phase transition is
-part of D1. Do not create a new OpenCode task for this direct work.
+Do not repeat D1, pinning, recovery or boot repair. Next planned delivery is D2:
+WP0.4 dependency/ownership review, then WP0.5 AUDIT-001/002/003 fixes. Keep existing
+promptad-repro and require real regressions; no blind upgrades. Later delivery
+implementation has not started. The user delegated engineering; learning debt
+stays PENDING with no invented scores. No OpenCode task or Phase 1 starts here.
 
 OC-006 remains cancelled with no source deliverable and remote inactive. Its
 BLOCKED queue state is historical cancellation, not a direct-execution blocker.

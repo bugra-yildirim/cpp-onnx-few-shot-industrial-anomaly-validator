@@ -1,9 +1,9 @@
 # Phase 0 preparation and bounded trial
 
 Prepared: 2026-11-29; updated: 2026-11-30 (Europe/Istanbul).
-Status: Step A ACCEPTED; Step B startup/initial runtime checks PASS; WP0.3 learning/implementation next.
+Status: Steps A/B and WP0.3 engineering complete; D2 planned next, learning pending.
 Current execution policy: delivery plan v2 / ADR-0003, direct Codex implementation,
-waiting for user "başla". OpenCode assignments below describe the historical
+with D1 now delivered. OpenCode assignments below describe the historical
 coordination trial; they are not the current D1 implementation route.
 The general roadmap remains a discussion draft. This plan does not close gates
 or approve boot changes, dependency replacement, push, merge or release.

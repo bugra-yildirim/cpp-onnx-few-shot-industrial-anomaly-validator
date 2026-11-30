@@ -50,3 +50,10 @@ ADR-0001 remains in force. This ADR supersedes the default executor assignment
 associated with ADR-0002, not its retained queue design or historical evidence.
 Reconsider external execution only with concrete need and observed benefit;
 retain one active writer per checkout.
+
+Implementation record: the user's subsequent "devam edelim" resumed approved
+D1. Direct implementation passed 18 Linux tests, 12 separately authored cases
+and real pinned-upstream verification. See
+[WP0.3 acceptance](../../reports/phase_00/wp0_3_verifier_2026-11-30/README.md).
+The start-wait statement above records the original decision-time boundary;
+do not replay it to block or repeat the completed package. Learning remains pending.

@@ -1,0 +1,192 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "/mnt/d/Github/PromptAD_Lite/reports/agent_runs/OC-006/controller_probe_draft.py",
+    "/mnt/d/Github/PromptAD_Lite/scripts/verify_upstream.py"
+  ],
+  "exit_code": 0,
+  "stderr": "",
+  "observations": {
+    "subject": "/mnt/d/Github/PromptAD_Lite/scripts/verify_upstream.py",
+    "cases": [
+      {
+        "case": "clean_pin",
+        "exit_code": 0,
+        "elapsed_seconds": 0.096,
+        "stdout": "[PASS] PromptAD verification: /tmp/promptad_controller_a3ap3_5r/project/third_party/PromptAD\nexpected: f1c9ce7dc50386d28f24832005f9d90ba16227e5\nactual:   f1c9ce7dc50386d28f24832005f9d90ba16227e5\nstatus:   clean\n",
+        "stderr": "",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true,
+          "both_shas": true,
+          "clean_summary": true
+        },
+        "pass": true
+      },
+      {
+        "case": "wrong_head",
+        "exit_code": 1,
+        "elapsed_seconds": 0.09,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Upstream SHA mismatch: expected f1c9ce7dc50386d28f24832005f9d90ba16227e5; actual b3ab2c75f4fefbf74998b688d0fff56ac94b90ea\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "tracked_dirty",
+        "exit_code": 1,
+        "elapsed_seconds": 0.089,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Upstream is dirty (tracked and/or untracked changes):\n M sample.txt\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "untracked_dirty",
+        "exit_code": 1,
+        "elapsed_seconds": 0.092,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Upstream is dirty (tracked and/or untracked changes):\n?? unexpected.txt\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "missing_path",
+        "exit_code": 1,
+        "elapsed_seconds": 0.087,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Upstream path is missing or not a directory: /tmp/promptad_controller_icyt6gfm/project/third_party/PromptAD\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "empty_parent_fallback",
+        "exit_code": 1,
+        "elapsed_seconds": 0.084,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Upstream does not own its repository; Git discovered /tmp/promptad_controller_yh6nwy1i/project\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "wrong_registration",
+        "exit_code": 1,
+        "elapsed_seconds": 0.08,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Expected one submodule registration for third_party/PromptAD; found 0\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "missing_committed_registration",
+        "exit_code": 1,
+        "elapsed_seconds": 0.08,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Git config --no-includes --null --blob HEAD:.gitmodules --get-regexp ^submodule\\..*\\.path$ failed (exit 1): error: unable to resolve config blob 'HEAD:.gitmodules'\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "not_a_project",
+        "exit_code": 1,
+        "elapsed_seconds": 0.075,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Git rev-parse --show-toplevel failed (exit 128): fatal: not a git repository (or any parent up to mount point /)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "missing_git",
+        "exit_code": 1,
+        "elapsed_seconds": 0.075,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Git executable not found; check Git installation and PATH\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "git_exit_128",
+        "exit_code": 1,
+        "elapsed_seconds": 0.074,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Git rev-parse --show-toplevel failed (exit 128): controller forced Git failure\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true
+        },
+        "pass": true
+      },
+      {
+        "case": "git_timeout",
+        "exit_code": 1,
+        "elapsed_seconds": 10.083,
+        "stdout": "",
+        "stderr": "[FAIL] PromptAD verification: Git command timed out after 10s: rev-parse --show-toplevel\n",
+        "checks": {
+          "return_code": true,
+          "diagnostic": true,
+          "no_traceback": true,
+          "no_file_mutation": true,
+          "bounded_timeout": true
+        },
+        "pass": true
+      }
+    ],
+    "passed": 12,
+    "total": 12
+  }
+}

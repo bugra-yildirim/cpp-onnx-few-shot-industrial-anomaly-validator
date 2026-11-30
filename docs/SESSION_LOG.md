@@ -276,3 +276,35 @@ Documentation verification: changed tracked files are Markdown only; local links
 resolve and diff whitespace check passes. Verifier/test files remain absent;
 runtime records contain no queued/running/dispatched external job and OC-006's
 remote lease is inactive. No application or coordinator test suite was rerun.
+
+## 2026-11-30 - Complete WP0.3 directly with Linux acceptance
+
+The user's "devam edelim" resumed the approved direct D1 implementation. Read
+status/handoff/workspace/plan and preserved clean parent/upstream. Created the
+short-lived feat/verify-upstream branch in the same checkout from ad2ebfe; no
+worktree, external worker, provider call, install or upstream change.
+
+Added standard-library verifier and focused Git fixture tests. Expected pin is
+read from committed HEAD, independent of the staging index. Checks cover mode,
+registration, initialization, own repository root, SHA and tracked/untracked dirt.
+Commands are bounded/read-only; inherited Git redirection cannot retarget checks.
+Failure is an explicit nonzero diagnostic, never a successful clean result.
+
+The positive test failed before implementation (absent verifier). Afterward all
+18 focused Linux tests passed, with no skips, in existing promptad-repro. Ran the
+previous 12-case black-box oracle unmodified: 12/12 passed, including actual
+missing Git/exit 128 and a sleeping Git shim timing out after about 10.08 seconds.
+Every fixture's file hashes stayed unchanged. Actual shared pinned upstream
+passed at 0f86ce0dc1ed59007d51348d8d566aed31360cf9. Outputs and source hashes are
+in reports/phase_00/wp0_3_verifier_2026-11-30/. Separately derived acceptance is
+not claimed as independent model/peer review.
+
+Updated upstream instructions, status/handoff, plan, requirement matrix and
+learning record. WP0.3 engineering PASS; learning/recall remains PENDING with
+no invented user attempt or score. Existing audit defects and Phase 0 gates
+remain open. Next planned package is D2/WP0.4-WP0.5; it was not started here.
+
+Final record checks: Python 3.10 syntax parsing, tested source/oracle hashes,
+recorded acceptance outputs, 69 local Markdown links and diff whitespace pass.
+Real upstream HEAD/status remain unchanged/clean. No unrelated host-suite rerun
+or broader testing was added after the focused checks passed.

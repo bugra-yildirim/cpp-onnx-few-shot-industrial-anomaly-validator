@@ -39,8 +39,8 @@ plan's original Linux source-location preference; other architecture/gates stay.
   user changes; never clean/reset/stash them merely to obtain green status.
 - Continue the first unfinished task in PROJECT_STATUS; do not repeat proven work.
 - Default implementation is direct Codex work in this chat, including code and
-  WSL tests; see `docs/adr/0003-direct-codex-execution.md`. The current plan update
-  is documentation only: wait for the user's "başla" before WP0.3 implementation.
+  WSL tests; see `docs/adr/0003-direct-codex-execution.md`. Follow current task
+  authorization and PROJECT_STATUS; do not replay completed work from old plans.
   OpenCode/Evren is optional and separately agreed; do not auto-enqueue on start.
 - Do not spawn sub-agents unless the user or a separately applicable instruction
   explicitly requests delegation. These files also support future independent agents.

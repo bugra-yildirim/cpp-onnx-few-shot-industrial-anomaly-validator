@@ -6,10 +6,10 @@ remain OPEN until their designs, acceptance criteria and evidence are defined.
 
 | Requirement | Design/implementation | Acceptance | Method/evidence | Status |
 |---|---|---|---|---|
-| REQ-UPSTREAM-001 | Pinned submodule, provenance, planned recurring verifier | Expected/actual pin match, initialized clean independent repo, verifier fails correctly | Recovery/setup and post-restart shared Linux Git checks; verifier absent | PARTIAL |
+| REQ-UPSTREAM-001 | Pinned submodule/provenance and implemented recurring verifier | Expected/actual pin match, initialized clean own repository, explicit invalid/error handling | WP0.3: 18 Linux tests, 12 black-box cases, real pin passes; no fixture mutation | PASS (engineering) |
 | REQ-ENV-001 | Existing Linux repro env; future dev after baseline | Repro usable/isolated; spec + exact Conda/pip record and smoke | Live activation/import/CUDA smoke passes; dependency ownership/spec/lock incomplete | PARTIAL |
 | REQ-REPRO-001 | Foundation audit and source identity | Code/env/config/protocol identity for confirmatory runs | No experiments yet; baseline protocol remains open | OPEN |
-| REQ-TEST-001 | Future Ruff/pytest, CMake/CTest, minimal CI | Actual required smoke/static/build jobs green | 30 host coordinator tests and 9 controller cases are separate; application foundation/CI absent | OPEN |
+| REQ-TEST-001 | Foundation verifier unittest now; Ruff/pytest/package/CMake/CI still future | Actual required smoke/static/build jobs green | 18 verifier tests/12 cases pass; 30 host tests separate; package/C++/CI smoke incomplete | PARTIAL |
 | REQ-CPP-HARDEN-001 | Planned warning/static/sanitizer targets | Covered targets pass configured checks | No C++ targets yet | OPEN |
 | REQ-SEC-001 | Git exclusions, licenses, future scans/SBOM | No secrets/big data; reviewed dependencies/licenses; release integrity | Small source-history inventory; no dedicated security/release scan | PARTIAL |
 | REQ-LEARN-001 | User-first Explain/Trace/Implement/Debug, recall/transfer | Actual assessed capabilities meet relevant rubric | No scores or completed assessment | PENDING |

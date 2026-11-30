@@ -15,6 +15,11 @@ Evidence: [fault probes](../reports/recovery_2026-11-29/audit_fault_probes.json)
 [host diagnostics](../reports/recovery_2026-11-29/host_evidence_admin.json).
 Residual risk: probes are offline/mocked, not live Linux regression tests.
 
+WP0.3 update: the separate upstream verifier now rejects command failure, missing
+Git, timeout, wrong identity/pin and dirty state with real Linux regression/black-
+box evidence under reports/phase_00/wp0_3_verifier_2026-11-30/. This does not fix
+AUDIT-001/002/003 in scripts/audit_environment.py; those rows remain OPEN for D2.
+
 ## OC-REPORT-001 - Truncated reply continuation omitted from collected report
 
 Observed: 2026-11-29 during OC-003 general-plan critique. The session contained

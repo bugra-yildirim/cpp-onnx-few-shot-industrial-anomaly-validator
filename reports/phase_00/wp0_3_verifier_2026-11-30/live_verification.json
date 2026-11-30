@@ -1,0 +1,14 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "/mnt/d/Github/PromptAD_Lite/scripts/verify_upstream.py"
+  ],
+  "exit_code": 0,
+  "stdout": "[PASS] PromptAD verification: /mnt/d/Github/PromptAD_Lite/third_party/PromptAD\nexpected: 0f86ce0dc1ed59007d51348d8d566aed31360cf9\nactual:   0f86ce0dc1ed59007d51348d8d566aed31360cf9\nstatus:   clean\n",
+  "stderr": ""
+}

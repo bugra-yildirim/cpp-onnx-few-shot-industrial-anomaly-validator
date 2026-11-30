@@ -1,10 +1,10 @@
 # Remaining Phase 0 delivery plan v2
 
 Date: 2026-11-30 (Europe/Istanbul).
-Status: **UPDATED; WAITING FOR USER "başla"**.
-Authority: user chose direct Codex execution and requested updating the plan
-before a later start command. This session changes documentation only.
-Current implementation scope remains D1; it has not started under this revision.
+Status: **D1 ENGINEERING COMPLETE; D2 NEXT PLANNED DELIVERY**.
+Authority: user chose direct Codex execution and resumed the approved first
+package with "devam edelim". D1 was implemented and validated in WSL.
+See [actual acceptance](../../reports/phase_00/wp0_3_verifier_2026-11-30/README.md).
 D2-D6 remain the subsequent roadmap, not work to start in this package.
 The user delegated engineering implementation; learning evidence remains pending.
 Execution decision: [ADR-0003](../adr/0003-direct-codex-execution.md).
@@ -34,7 +34,7 @@ tests and 9 controller cases. See [trial assessment](../../reports/agent_runs/OC
 
 Do not repeat recovery, workspace setup, pinning, boot repair or the coordination
 trial. Remaining work is in [PROJECT_STATUS](../PROJECT_STATUS.md). Verifier is
-absent; audit has three recorded defects; application package/build/CI/lock/R0
+now implemented and accepted; audit has three recorded defects; package/build/CI/lock/R0
 are unfinished. pytest/Ruff are unavailable and compiler/CMake tools were not
 found on activated PATH. These observations do not prove absence from all storage.
 
@@ -84,17 +84,17 @@ python -m unittest discover -s tests/foundation -p test_verify_upstream.py -v
 python scripts/verify_upstream.py
 ```
 
-These are future commands, **NOT RUN**: the files do not yet exist. The initial
-suite uses unittest because pytest is not installed. WP0.6 can discover the same
+These commands now **PASS** in WSL: 18 tests and real pinned-upstream success.
+The initial suite uses unittest because pytest is not installed. WP0.6 can discover the same
 cases with pytest; do not duplicate/rewrite working tests merely for tooling.
 Codex adds separately derived fixtures, checks actual return codes and diff,
 and verifies the original upstream SHA/cleanliness before acceptance.
 
 The user has already delegated the engineering implementation. Do not make the
-same exercise/authorization a prerequisite again. On "başla", review the existing
-12-case oracle draft, implement verifier and focused tests directly, validate in
-WSL, correct any failures, and record the engineering outcome and learning debt
-separately. The draft has never run and must not be treated as passing evidence.
+same exercise/authorization a prerequisite again. D1 reviewed and executed the
+existing 12-case oracle unmodified: 12/12 passed, including real Git timeout and
+file-hash preservation. The original draft remains historical source; new actual
+evidence belongs to the WP0.3 acceptance directory. Learning debt remains separate.
 
 ## Environment, tooling and D2-D5 decisions
 
@@ -169,14 +169,14 @@ risks/deviations and learning evidence. Existing 30 host tests do not replace
 application Python/C++ smoke. Phase 0 remains IN_PROGRESS until its gates and
 Master review are complete; a checkpoint/tag is not fabricated from file presence.
 
-Current scope: D1 engineering is approved, but the user requires the later
-"başla" command before implementation. On that command, complete D1 directly
-and report its actual result. D2-D6 remain subsequent deliveries, not automatic
-scope expansion within D1. Routine in-scope fixes, tests and local commits need
-no repeated approval. D1 needs no dependency installation or external dispatch.
+Current outcome: D1 engineering is delivered after the user's resume instruction.
+D2-D6 remain subsequent deliveries, not automatic scope expansion within D1.
+Routine in-scope fixes/tests/local commits need no repeated approval. D1 used
+no dependency installation or external dispatch.
 
 Preserve the existing learning delegation and record debt separately. Real user
 assessment is still required for phase closure. Push/merge/publication, unrelated
 OS changes, Phase 1 experiments and Phase 0 closure/tag retain their separate
-review/authorization. This revision starts no code, test execution, installation,
-worker or experiment. The queued-task cancellation remains historical evidence.
+review/authorization. D1 did not run model experiments, native Windows trials,
+a worker or later-package installations. The queued-task cancellation remains
+historical evidence.

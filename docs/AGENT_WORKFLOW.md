@@ -2,9 +2,9 @@
 
 Current policy (2026-11-30): retained optional infrastructure, not the default
 implementation route. [ADR-0003](adr/0003-direct-codex-execution.md) assigns code,
-tests and WSL acceptance directly to Codex in this chat. The current session
-updates documentation only and waits for the user's "başla". That command starts
-direct D1 work; it does not authorize queue startup or an external task. Keep the
+tests and WSL acceptance directly to Codex in this chat. Direct D1 implementation
+is now accepted; use PROJECT_STATUS for the next delivery. A generic start/resume
+does not authorize queue startup or an external task. Keep the
 watcher stopped unless external work is separately agreed. The commands below
 document the optional queue, not actions required to resume the project.
 

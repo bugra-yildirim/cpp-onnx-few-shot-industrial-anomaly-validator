@@ -26,3 +26,10 @@ yalnızca ayrıca kararlaştırılan isteğe bağlı inceleme için korunuyor. P
 ADR-0003 güncellendi. Kullanıcı “başla” demeden uygulama başlamayacak. Mühendislik
 yetkisi korunuyor; önceki mini alıştırma tekrar şart koşulmayacak ve öğrenme
 kanıtı olmadan PASS/puan verilmeyecek.
+
+Uygulama sonucu: Kullanıcının “devam edelim” talebiyle WP0.3 mühendislik kısmı
+doğrudan Codex tarafından tamamlandı. 18 Linux testi, önceden hazırlanmış 12
+kara kutu senaryosu ve gerçek upstream doğrulaması başarılı. Bu sonuçlar kullanıcı
+implementasyonu/Debug becerisi kanıtı değildir. Explain/Trace/Implement/Debug,
+transfer ve cold recall hâlâ PENDING; puan verilmedi. Mühendislik kanıtları:
+reports/phase_00/wp0_3_verifier_2026-11-30/README.md.

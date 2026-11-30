@@ -1,0 +1,21 @@
+{
+  "command": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu",
+    "--exec",
+    "/home/halit/miniforge3/envs/promptad-repro/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/mnt/d/Github/PromptAD_Lite/tests/foundation",
+    "-p",
+    "test_verify_upstream.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "test_clean_pin_and_paths_with_spaces (test_verify_upstream.VerifierTests) ... ok\ntest_duplicate_path_registration_fails (test_verify_upstream.VerifierTests) ... ok\ntest_expected_pin_comes_from_head_not_staged_index (test_verify_upstream.VerifierTests) ... ok\ntest_git_environment_cannot_redirect_repository_or_index (test_verify_upstream.VerifierTests) ... ok\ntest_ignored_artifacts_and_unrelated_parent_dirt_are_allowed (test_verify_upstream.VerifierTests) ... ok\ntest_missing_and_empty_upstream_fail (test_verify_upstream.VerifierTests) ... ok\ntest_missing_committed_registration_fails (test_verify_upstream.VerifierTests) ... ok\ntest_missing_git_timeout_and_nonzero_status_never_report_clean (test_verify_upstream.VerifierTests) ... ok\ntest_missing_gitlink_fails (test_verify_upstream.VerifierTests) ... ok\ntest_missing_or_changed_working_registration_fails (test_verify_upstream.VerifierTests) ... ok\ntest_missing_project_and_non_repository_fail (test_verify_upstream.VerifierTests) ... ok\ntest_non_gitlink_tree_entry_fails (test_verify_upstream.VerifierTests) ... ok\ntest_project_root_cannot_fall_back_to_parent (test_verify_upstream.VerifierTests) ... ok\ntest_tracked_staged_and_untracked_dirt_fail (test_verify_upstream.VerifierTests) ... ok\ntest_uninitialized_local_registration_fails (test_verify_upstream.VerifierTests) ... ok\ntest_upstream_symlink_cannot_escape_checkout (test_verify_upstream.VerifierTests) ... ok\ntest_verification_does_not_change_worktree_or_git_files (test_verify_upstream.VerifierTests) ... ok\ntest_wrong_head_fails (test_verify_upstream.VerifierTests) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 2.878s\n\nOK\n"
+}

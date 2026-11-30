@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Europe/Istanbul",
+  "work_package": "WP0.3 / D1",
+  "engineering": "PASS",
+  "learning": "PENDING; user delegated implementation, no assessment",
+  "execution": "Direct Codex; Linux promptad-repro; no external worker",
+  "base_commit": "ad2ebfef711c81ee3a5b2a8fb4212c55d3c2a2d3",
+  "branch": "feat/verify-upstream",
+  "foundation_tests": 18,
+  "black_box_cases": 12,
+  "black_box_source": "reports/agent_runs/OC-006/controller_probe_draft.py",
+  "model_inference": "NOT RUN",
+  "native_windows_trials": "NOT RUN",
+  "source_sha256": {
+    "scripts/verify_upstream.py": "91ed11b3bc44a646e6cbedd43c035927317f204ad88ce586facba7613ad6ec28",
+    "tests/foundation/test_verify_upstream.py": "99ad33d1c39f715f171945f456d1e91f3e2060ee1308746bc015e80a07e8610e",
+    "reports/agent_runs/OC-006/controller_probe_draft.py": "31a0caae5e90b901735b54180305e0b559d274216fd3eeb595595fa5560877e3"
+  }
+}

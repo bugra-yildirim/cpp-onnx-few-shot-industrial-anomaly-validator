@@ -11,9 +11,9 @@ primary_execution: Ubuntu WSL2 at /mnt/d/Github/PromptAD_Lite
 windows_native_trials: deferred until Linux validation
 verified_pre_recovery_checkpoint: bf49d26d9de98bb0c4d18d8ff425df98aab1fcf0
 upstream_sha: 0f86ce0dc1ed59007d51348d8d566aed31360cf9
-next_work_package: WP0.3 recurring upstream verifier gap
-implementation_approval: D1/WP0.3 APPROVED; user delegated agent-led engineering, learning assessment pending
-work_state: WAITING_FOR_USER_BASLA; plan update only, no implementation until start command
+next_work_package: D2 - WP0.4 dependency ownership/compatibility review, then WP0.5 audit repairs
+implementation_approval: D1 delivered; user learning assessment pending; later deliveries not started
+work_state: D1_ENGINEERING_COMPLETE; ready for the next delivery instruction
 implementation_mode: direct Codex design/code/tests in this chat; WSL execution
 external_agents: optional separately agreed review; OpenCode watcher remains stopped
 execution_blocker: none for WP0.3; remaining foundation checks are open
@@ -30,7 +30,8 @@ master_review_required_before_phase_1: true
 
 Six original commits, the remote and initialized pinned submodule were recovered
 without resetting or changing the original Ubuntu checkout. GitHub main matched
-`bf49d26` at recovery. Setup branch: `chore/workspace-handoff`; no push/merge/release.
+`bf49d26` at recovery. Setup branch was `chore/workspace-handoff`; D1 is on
+`feat/verify-upstream`. No push/merge/release.
 Determine current HEAD using Git rather than a self-referential document hash.
 
 The user accepted the Windows source/docs workspace + WSL execution arrangement
@@ -45,7 +46,7 @@ and progress records now live in this checkout.
 |---|---|---|---|
 | 0.1 Host/WSL audit | PARTIAL | Historical host audit; live WSL/shared-path/CUDA checks pass | Integrate live tool inventory into complete foundation audit |
 | 0.2 Repository/hygiene | PASS for recorded baseline and shared-path recheck | `a3c1218`; history preserved; WSL parent/upstream clean | Retain one active checkout |
-| 0.3 Official upstream | PARTIAL | `fdb5635`, `e42fbec`; gitlink/HEAD match; license/provenance | Recurring `scripts/verify_upstream.py`, no repinning |
+| 0.3 Official upstream | PASS (engineering) | Pin/provenance plus recurring verifier; 18 Linux tests, 12 black-box cases, real pin passes | Preserve pin/read-only policy; user learning remains pending |
 | 0.4 Repro environment | PARTIAL | Live Python 3.10.21/torch 2.3.0+cu118 imports and CUDA arithmetic pass | Full compatibility/dependency-intent and Conda/pip ownership verification |
 | 0.5 Environment audit | PARTIAL | `0866bde`, `bf49d26`; two defects reproduced | User-first fixes/regression; optional imports; live rerun |
 | 0.6 Python foundation | OPEN | No package/pyproject; pytest/Ruff unavailable in activated repro env | Skeleton and actual smoke checks |
@@ -72,6 +73,13 @@ shared Git path/pin, existing environment activation, six package imports and
 CUDA tensor arithmetic **PASS**. [Actual evidence](../reports/resume_2026-11-30/post_restart_check.json).
 Upstream model smoke, project pytest/Ruff and CMake/CTest remain **NOT RUN**.
 No package/tool installation occurred. Learning scores remain unassigned.
+
+D1/WP0.3 engineering now **PASS**: [acceptance evidence](../reports/phase_00/wp0_3_verifier_2026-11-30/README.md).
+The positive CLI test failed before implementation; afterward 18 focused Linux
+tests and 12 separately authored black-box cases passed, including real command
+timeout and unchanged fixture file hashes. The real pinned upstream passes.
+This is separate from the 30 host coordinator tests and from unbuilt package/C++
+smoke. Existing audit defects remain open; no learning or Phase 0 closure claimed.
 
 ## External-agent trial (separate from phase gates)
 
@@ -113,16 +121,16 @@ the Phase 0 engineering/validation/learning gates.
 
 ## Resume sequence
 
-The user chose direct Codex execution and requested the plan update before a
-later "başla" command. [Delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) and
-[ADR-0003](adr/0003-direct-codex-execution.md) record the change. This session is
-documentation only; wait for that start command before code/tests/installations.
+The user's "devam edelim" resumed the approved direct D1 package. Codex implemented
+and verified WP0.3 here under [ADR-0003](adr/0003-direct-codex-execution.md).
+Do not repeat the implementation or earlier coordination/boot work. OC-006 is
+historical cancellation evidence; no external job ran in D1. Learning debt stays
+PENDING, and later deliveries have not started.
 
-On "başla", complete D1/WP0.3 directly in this chat with focused tests and WSL
-acceptance. Review the retained draft oracle, which has not run. No new OpenCode
-task, queue review, fixture-only worker or repeated implementation permission is
-needed. OC-006 is historical cancellation evidence, remote inactive and watcher
-stopped. Learning evidence/debt stays PENDING; later deliveries are outside D1.
+Next planned package is D2: inspect live Conda/pip ownership and upstream dependency
+intent (WP0.4), then repair the three known audit defects with regression evidence
+(WP0.5). Keep the existing repro environment; no blind upgrades/recreation. See
+[delivery plan v2](planning/PHASE_00_DELIVERY_PLAN.md) for scope. Do not start Phase 1.
 
 Preparation for the Phase 0 trial is recorded in
 [execution plan](planning/PHASE_00_EXECUTION_PLAN.md). OC-004's prompt/permission
@@ -152,7 +160,7 @@ and clean. The WSL startup blocker is resolved; this is not Phase 0 closure.
 
 1. Do not repeat boot repair/restart. Startup and initial runtime recheck passed.
 2. Keep using `/mnt/d/Github/PromptAD_Lite` and existing `promptad-repro`.
-3. Complete [WP0.3 contract/learning task](../recovery/NEXT_WORK_PACKAGE.md).
-   Revalidate WP0.4; repair WP0.5 with regression evidence.
+3. WP0.3 engineering is complete; its deferred learning is separately recorded.
+   Next: revalidate WP0.4 and repair WP0.5 with regression evidence in D2.
 4. Continue WP0.6 onward in order. Update status/session/handoff after meaningful
    work and keep all phase gates explicit.

@@ -1,0 +1,6 @@
+{
+  "command": "Linux unittest: VerifierTests.test_clean_pin_and_paths_with_spaces before implementation",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "test_clean_pin_and_paths_with_spaces (__main__.VerifierTests) ... FAIL\n\n======================================================================\nFAIL: test_clean_pin_and_paths_with_spaces (__main__.VerifierTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/d/Github/PromptAD_Lite/tests/foundation/test_verify_upstream.py\", line 83, in test_clean_pin_and_paths_with_spaces\n    self.assertEqual(result.returncode, 0, result.stderr)\nAssertionError: 2 != 0 : /home/halit/miniforge3/envs/promptad-repro/bin/python: can't open file '/mnt/d/Github/PromptAD_Lite/scripts/verify_upstream.py': [Errno 2] No such file or directory\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.088s\n\nFAILED (failures=1)\n"
+}

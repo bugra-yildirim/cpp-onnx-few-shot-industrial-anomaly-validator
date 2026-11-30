@@ -1,4 +1,10 @@
-# Next work package: complete WP0.3 recurring upstream verification
+# WP0.3 contract and deferred learning - engineering complete
+
+2026-11-30: D1 engineering PASS after direct implementation, 18 Linux tests,
+12 preauthored black-box cases and real pinned-upstream success. Actual evidence:
+reports/phase_00/wp0_3_verifier_2026-11-30/README.md. Do not repeat this work.
+Next planned delivery is D2 (WP0.4 review, then WP0.5 audit repairs); see current
+PROJECT_STATUS and delivery plan. Learning remains PENDING.
 
 Prerequisite satisfied 2026-11-30: WSL startup, active shared Git path/pin and
 initial repro/CUDA smoke passed; see reports/resume_2026-11-30/post_restart_check.json.
@@ -10,8 +16,8 @@ Existing pinning and provenance are verified. This task adds the missing
 verifier; it does not reinitialize, update, fetch or repin PromptAD.
 
 Current execution: Codex implements directly in this chat and validates in WSL
-under docs/adr/0003-direct-codex-execution.md. Wait for the user's "başla" before
-code/tests. No new OpenCode job is needed. The user delegated agent-led engineering;
+under docs/adr/0003-direct-codex-execution.md. The user's "devam edelim" resumed
+D1, which is now delivered. No new OpenCode job is needed. The user delegated engineering;
 do not require repeating that permission or the deferred learning exercise before
 implementation. Keep actual user learning assessment PENDING until evidenced.
 
